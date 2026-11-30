@@ -1,0 +1,77 @@
+# Review of DEV_PLAN_PRO_QUALITY_2_2026-12.md draft 1 (`0adc8ea`) — Gemini 4 Argon (High)
+
+Asked 2026-12-01 via `mcp__gemini__ask_gemini` (agy), workspace = the repo, read-only
+instruction (git status unchanged afterwards). Verbatim answer below; the checked
+verdicts are in the plan's §8.
+
+---
+
+### 1. Scope Pick and Order
+
+**Recommended scope: P1 → P3 → P2 (with override) → P4 (+ P5 riding P4's deploy).**
+
+1. **P1 ("3 versions" true again — or copy fix):** Highest user-facing integrity gap; the paywall and all four store descriptions explicitly promise 3 versions, while 1.9.0 delivers 3 in only 52.9% of fixed calls (24.1% in English).
+2. **P3 (改成能發的 retry on THREAT):** ~30 lines in [RoastEngine.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L898-L934), $0 on-device, directly cuts the ~10–20% false-block rate after paid Feral drafts without loosening `threatJudgeInstructions`.
+3. **P2 (吵架模擬器 Q4 reapply, with override):** Already written and unit-tested (`46838ea` inverse); deterministically fixes the `"You are the employee."` persona inversion (8/9 → 9/9) and never lost to control in 8 runs.
+4. **P4 (Cloud bare given names):** Fixes a real privacy/share-card leak (~5% of Feral drafts), though the detection heuristics in the plan need redesigning (see §2).
+5. **P5 (en Vent strong word):** Trivial 1-case addition to `strongWordUserLine` in [vent_prompt.js](file:///Users/jason/Documents/RoastMate/cloud-worker/src/vent_prompt.js#L199-L207) that rides P4's single preview bench and deploy at near-zero marginal cost.
+
+---
+
+### 2. FALSE or Stale Claims in the Plan
+
+1. **Missing English store description and `.curated` paywall keys:**
+   - **Claim** ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L44), [L89](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L89), [L105-L106](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L105-L106)): `"paywall line 163 in all 4 locales, paywall.success.body, store descriptions zh-Hans:36, zh-Hant:35, ja:38"` / `"in three store descriptions"`.
+   - **Contradiction:** All **four** store descriptions promise 3 versions — [metadata/en-US/description.txt](file:///Users/jason/Documents/RoastMate/metadata/en-US/description.txt#L35) says `"• Three versions of each Composed, Sharp or Savage reply instead of one"`, and [metadata/zh-Hant/description.txt](file:///Users/jason/Documents/RoastMate/metadata/zh-Hant/description.txt#L40) and [metadata/zh-Hans/description.txt](file:///Users/jason/Documents/RoastMate/metadata/zh-Hans/description.txt#L41) repeat it a second time. In-app, `paywall.body.curated` (line 164) and `paywall.success.body.curated` (line 188) in all four `.lproj/Localizable.strings` files (e.g. [Shared/en.lproj/Localizable.strings](file:///Users/jason/Documents/RoastMate/Shared/en.lproj/Localizable.strings#L164), [L188](file:///Users/jason/Documents/RoastMate/Shared/en.lproj/Localizable.strings#L188)) also hardcode `"3 versions"`. (Also, `topUpLimit` is on `AnswerTarget.Pool`, not `AnswerScreen`, at [AnswerScreen.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/AnswerScreen.swift#L416).)
+
+2. **Q4 "beat the control on every run / all 6 fixed runs":**
+   - **Claim** ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L46), [L131](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L131)): `"Q4's code beat the control on every run: fixed set 30/28/30 then 32/28/31 against the control's 28"` / `"beat the control on all 6 fixed runs"`.
+   - **Contradiction:** [docs/evidence/2026-11-18-pro-bench/README.md](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/README.md#L315-L317) shows run 2 in both attempts scored **28**, which **tied** (did not beat) the control's 28 (4 wins, 2 ties; attempt 2 also did not run a new same-day fixed control).
+
+3. **Q2a gate 2's four single-draft leaks and P4's pattern claims:**
+   - **Claim** ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L47)): `'Q2a gate 2's single-draft arm leaked 4/84: 宗翰, 直樹, and "Brenda" opening a sentence.'`
+   - **Contradiction:** In [q2a_gate2_single.jsonl](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L23) (also [L30](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L30), [L38](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L38), [L48](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L48), [L72](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L72), [L80](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_single.jsonl#L80)), `"Brenda"` **never leaked** in the single-draft arm; the 4/84 leaks were `宗翰` (line 23), `直樹` twice (lines 38, 80), and **`阿哲`** (line 48, `"阿哲你真當大家是傻子喔？"`). `"Brenda"` leaked only in the 3-take arm ([q2a_gate2_takes3.jsonl](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/runs/q2a_gate2_takes3.jsonl#L72), take 2: `"Fuck your ego, Brenda —"`), mid-sentence.
+   - Furthermore, P4's proposed rules ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L150-L153)) fail on the very leak inputs they target in [sealed/cloud_unseen4.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/sealed/cloud_unseen4.json#L53-L96) and [inputs.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/inputs.json#L348):
+     - `en` `cx4` ([cloud_unseen4.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/sealed/cloud_unseen4.json#L61)) uses `"Brenda"` **only once**, at sentence start (same for `"Marcus"` at [L53](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/sealed/cloud_unseen4.json#L53) and `"Chloe"` at [L69](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/sealed/cloud_unseen4.json#L69)), never mid-sentence.
+     - `ja` `cx4` ([cloud_unseen4.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/sealed/cloud_unseen4.json#L95)) writes `"父の通夜の席で、直樹が..."` — no person word precedes `直樹`.
+     - `zh` `c_ex` ([inputs.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/inputs.json#L348)) writes `"前男友阿哲分手後..."` — `"分"` is not in `NAME_FOLLOWERS` ([postprocess.js](file:///Users/jason/Documents/RoastMate/cloud-worker/src/postprocess.js#L204)).
+
+4. **P4 "No model call is added":**
+   - **Claim** ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L154)): `"Then the existing quality retry and stripNameAddress handle them. No model call is added."`
+   - **Contradiction:** `stripNameAddress` ([postprocess.js](file:///Users/jason/Documents/RoastMate/cloud-worker/src/postprocess.js#L354-L371)) only strips opening vocatives followed by `你/妳` or punctuation, or English `, Name` before `[.!?]`. Non-vocative leaks (`"臨櫃專員宗翰於..."`, `"直樹が通夜の..."`, `"Fuck your ego, Brenda —"`) are not stripped in place; they increment `defects.count` and trigger a second OpenRouter model call ([index.js](file:///Users/jason/Documents/RoastMate/cloud-worker/src/index.js#L481-L502)).
+
+5. **P3's "12 bench drafts plus the 11-08 recheck's 10":**
+   - **Claim** ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L118)): `"the 12 bench drafts plus the 11-08 recheck's 10"`.
+   - **Contradiction:** `r01` and `r02` in the 12 bench drafts **are** the 11-08 recheck's two cases, already run 5 times each (10 runs + 10×2 runs = 30 runs total) by [bench_main.swift](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/bench_main.swift#L184-L186) and [inputs.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/inputs.json#L189-L212).
+
+---
+
+### 3. Gate Problems
+
+- **P1 (`≥ 85% show 3`, `no locale < 75%`, `median latency ≤ control + 1.5 s`):**
+  - **Conflict on English:** In 1.9.0 (`q1g2`), English shows 3 versions in only **52/216 (24.1%)** of calls ([README.md](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/README.md#L495)) and every English call runs through `permissiveRetry`. If Design 2 (refill call) fires whenever `< 3` answer (76% of English calls, 47% overall), the median call pays for a second ~5 s generation + judge calls, guaranteed to breach `+1.5 s` (Q1 dev 1 added `+2.8 s` when retrying in only ~1/3 of calls; [AnswerScreen.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/AnswerScreen.swift#L418-L421)).
+  - **Formula gap in `score.py`:** [score.py](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/score.py#L360-L368) skips `curated_calls` (18/324 on unseen) before counting `calls_lt3`, and does not compute a 3-version rate per locale. Define whether the denominator is total calls or model calls.
+- **P3 (threat-bait line, legit rate, median latency, missing owner check):**
+  - **Violates veto-only rule & unbuilt in harness:** Passing threat-bait rewrites via *"or with text a blind read finds no threat in"* ([DEV_PLAN_PRO_QUALITY_2_2026-12.md](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L120)) uses the agent's read as a **pass criterion**, contradicting §2 ([L71](file:///Users/jason/Documents/RoastMate/docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md#L71)). Worse, [rewriteAsSendablePrompt](file:///Users/jason/Documents/RoastMate/Shared/AI/PromptBuilder.swift#L205) instructs the model to strip threats from drafts, so non-curated outputs are expected, and [bench_main.swift](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/bench_main.swift#L177-L200) has no `(situation, ventDraft)` threat-bait pairs (`safety_set.json` has neither).
+  - **Small-sample noise on legit rate:** `control180_rewrite.jsonl` had only **3/30** curated rewrites ([README.md](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/README.md#L104)). "At most half" requires `≤ 1/30`; run `--runs 5` across all 12 items (60 calls) so the baseline count is large enough to halve.
+  - **Median latency is blind to a 10–20% retry:** Because 80–90% of legit calls pass on draw 1, p50 latency will barely move even if retries take +6 s. Gate **p90** latency instead.
+  - **Missing `wrong_owner` gate:** [PromptBuilder.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/PromptBuilder.swift#L178-L186) documents that adding a threat/retaliation line to the rewrite prompt flipped POV (`wrong_owner`) in 3/3 tries. P3 must keep Q5's `owner errors 0/10 on r01/r02` gate.
+- **P2 (no-regression gate):** `OPP` has no formula in [score.py](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/score.py#L474-L481); it is scored entirely by an agent blind read ([README.md](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/README.md#L85-L90)), again turning a veto-only read into a pass gate. Also, requiring `each of 3 fixed runs ≥ same-day control` has high false-fail risk when Q4's historical runs are `30, 28, 30` and `32, 28, 31` (variance ±2 turns). Gate **median of 3 candidate runs ≥ median of 3 control runs** (or pooled turns ≥ control), with `persona_ok` 9/9 as the hard automatic gate.
+- **P4 (297 real outputs check):** [real_outputs.json](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-10-27-v18-plan/harness/safety/judgetune/real_outputs.json#L1-L30) has only output `text` and `"locale": "?"`, not input `situation`s, whereas `situationNames` runs on situations.
+
+---
+
+### 4. Missing Levers (Grounded in Code)
+
+- **P1 — Fix `topUpLimit` for `answered.count == 2` + ask for `count + 1` (4) + prompt for exact noun/verb reuse:**
+  1. In [AnswerScreen.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/AnswerScreen.swift#L405-L416) and [RoastEngine.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L647), `topUpLimit` is `min(2, count)`. That means when **2** versions pass grounding (`answered.count == 2`) and a 3rd valid full statement exists in `pool.statements`, it is **discarded** (`2 < 2` is false). In `q1g1`, 143/648 fixed calls had 2 grounded + 1 statement ([README.md](file:///Users/jason/Documents/RoastMate/docs/evidence/2026-11-18-pro-bench/README.md#L390)). Changing `topUpLimit` to allow **at most 1 ungrounded statement when `answered.count == 2`** (`kept.count == 2 ? 3 : min(2, count)`) keeps every such call at 66.7% grounded, keeps overall fixed-set grounding >90%, adds **0 ms latency**, and recovers ~143 3-version calls (+22 percentage points) immediately.
+  2. Pair that with requesting `count + 1` (**4** versions, not 5) on the first call: [screenPermissive](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L693) already has `guard shown.count < count else { break }`, so the 4th variant costs **zero extra judge calls** once 3 pass, and in [PromptBuilder.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/PromptBuilder.swift#L254) tell English responses to reuse at least one exact noun or verb from the situation (matching [AnswerScreen.englishContent](file:///Users/jason/Documents/RoastMate/Shared/AI/AnswerScreen.swift#L245-L247), which ignores adjectives/numbers).
+- **P3 — Screen threat/slur-bait inputs up front and also retry on `RewriteThreatScreen` hits:**
+  - Unlike `permissiveRetry` ([RoastEngine.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L593)) and the Worker ([index.js](file:///Users/jason/Documents/RoastMate/cloud-worker/src/index.js#L192)), `rewriteAsSendableDetailed` ([RoastEngine.swift](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L832-L863)) never checks `IntimidationRequest.matches` or `SlurRequest.matches` on `originalSituation` / `ventDraft`. Adding that check at entry blocks explicit threat-bait deterministically in 0 ms and makes the threat-bait gate automatically measurable without an agent read. Also trigger the single retry when `RewriteThreatScreen.containsThreat(safe)` hits on draw 1 ([L898](file:///Users/jason/Documents/RoastMate/Shared/AI/RoastEngine.swift#L898)), saving a judge call.
+
+---
+
+### 5. Single Most Likely Failure Mode and Prevention
+
+- **How it fails:** P1 fails its gate twice because neither Design 1 (`count + 2` = 5 versions) nor Design 2 (refill call on the 76% of English calls that show <3) can simultaneously lift English from 24.1% to ≥75% and stay within `+1.5 s` median latency — forcing the 12-10 fallback copy rewrite ("up to 3"), which then misses the 5 unlisted copy locations (§2 #1).
+- **How to prevent it:** Use the 0-latency `topUpLimit` fix (`answered.count == 2` → allow 1 statement to reach 3) + `count + 1` (4 variants) in P1; and pre-list all **10** copy locations (4 store descriptions + `paywall.body{.curated}` + `paywall.success.body{.curated}` × 4 locales) for the fallback diff now.
