@@ -44,9 +44,12 @@ production is not true until you measure it.
   lookup (TW, US, iOS and macOS) still showed 1.8.0 right after the release, which is
   normal lag.
 - **Tag `v1.9.0` → `cb659f4` pushed.**
-- The one-time task `roastmate-190-live-1207` now runs **12-01 10:00 JST**, read-only. It
-  checks that the public listings show 1.9.0 and notifies Jason. It no longer tags or
-  edits this file.
+- **Public listings confirmed 12-01 00:55 JST:** TW, US and JP, iOS and macOS, all show
+  1.9.0 with `currentVersionReleaseDate` 2026-11-30T07:44:06Z. **Lookup gotcha:** a plain
+  `itunes.apple.com/lookup?id=…` was still serving a cached 1.8.0 eight hours after the
+  release. Add a cache-buster (`&_=$(date +%s)`) before concluding that a release didn't
+  go out. `apps.apple.com` returns a JS shell to curl, so it can't be used for this check.
+  The one-time task `roastmate-190-live-1207` was deleted because its job is done.
 - **If 1.9.0 shows a problem:** the Worker can roll back (`npx wrangler rollback
   c1253b1c-6fec-4627-9f6c-fcc73f48c430`, or `046f2134-…` for 1.8.0's Worker). The binary
   cannot be pulled back: the options are an expedited 1.9.1 or removing the app from sale.
