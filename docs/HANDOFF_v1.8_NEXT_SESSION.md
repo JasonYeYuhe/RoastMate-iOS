@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-11-30"
+1. this file — start at "Update 2026-12-01"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,32 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-01 — Pro quality plan 2 (1.9.1) CHOSEN
+
+- **Jason chose on 12-01, in AskUserQuestion,** to keep improving the paid features. The
+  other two options were "stay in maintenance until 01-31" (the recommendation) and "a
+  distribution-first plan". He was told: 3 first-time downloads since 1.8.0, 0 payers,
+  and the 01-31 read will likely be "traffic-limited → KILL".
+- **Plan: `docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md`.**
+  - Draft 1 was reviewed separately, read-only, by Gemini 4 Argon (High) and Gemini 3.8
+    Flash (High). Their raw answers are in `docs/evidence/2026-12-01-pro-quality-plan-2/`.
+  - Every claim was checked; §8 is the accepted/rejected table.
+- **Scope chosen: P1 + P3 + P2 + P4 + P5.**
+  - **P1:** make "3 versions per comeback" true again. 1.9.0 shows 3 in 343/648 model
+    calls (en 52/216). If P1 is cut, the 22 places that promise 3 change to "up to 3",
+    with Jason's approval of every word.
+  - **P3:** one retry when 改成能發的 is judged a threat.
+  - **P2:** ship Q4's simulator code. **Jason overrode the two-failure rule for this
+    one item**, with a no-regression gate.
+  - **P4:** catch bare given names in cloud drafts.
+  - **P5:** a strong word in en Vent drafts. It ships in P4's production deploy (at most
+    2 deploys).
+- **1.9.1 releases after approval.** Cutoff 12-10, submit 12-11. Apple's year-end dates
+  are unverified.
+- **Next session's prompt:** `docs/evidence/2026-12-01-pro-quality-plan-2/next-session-prompt.md`.
+- Unchanged: the 01-31 read (task 2027-02-04), D's maintenance duties, every guardrail,
+  Q3 = none.
 
 ## Update 2026-11-30 — 1.9.0 LIVE on iOS and macOS (build 30), released early
 

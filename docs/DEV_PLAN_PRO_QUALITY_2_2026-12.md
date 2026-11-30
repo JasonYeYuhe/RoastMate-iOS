@@ -1,7 +1,16 @@
 # RoastMate — Pro quality plan 2, binary 1.9.1 (2026-12-01 → ~12-12)
 
-**Status: DRAFT 2 (2026-12-01), after review. Jason picks the scope (§7).** Nothing here
-is chosen yet.
+**Status: CHOSEN (Jason, 2026-12-01, AskUserQuestion), draft 2 below unchanged.**
+- **Scope: P1 + P3 + P2 + P4 + P5.** Order P1 → P3 → P2 → P4 (+P5), dates as §4.
+- **P2: the override is granted.** Choosing P2 in the question meant agreeing to override
+  the two-failure rule for Q4's code, for this one item. The gate is the no-regression
+  gate in §3 P2.
+- **P5: in, deployed together with P4.** Jason took Argon's view over the recommendation
+  to leave it out. P5 therefore shares P4's production deploy. If P5 fails its gate,
+  P4 deploys without it; the deploy budget stays 2.
+- **Release type for 1.9.1: after approval** (`AFTER_APPROVAL`).
+- The rest of this header is draft 2's.
+
 - Draft 1 (`0adc8ea`) was reviewed separately and read-only by Gemini 4 Argon (High)
   and Gemini 3.8 Flash (High).
 - Their raw answers are in `docs/evidence/2026-12-01-pro-quality-plan-2/`.
@@ -225,7 +234,7 @@ Not reopened:
     production-equivalent preview;
   - Worker tests green; threat/slur bait unchanged.
 
-### P5 — 發洩 en strong word (cloud Worker; ~0.5 day) — recommended OUT
+### P5 — 發洩 en strong word (cloud Worker; ~0.5 day) — recommended out; **Jason chose IN (12-01)**
 
 - **What:** an `en` case in `strongWordUserLine`, the same shape as zh-Hant/ja.
 - **Why out** (Gemini 3.8 Flash; Argon would let it ride P4's deploy):
@@ -235,7 +244,7 @@ Not reopened:
   - it is listed so Jason can add it.
 
 **Recommended scope: P1 + P3 + P2 (with the override) + P4. P5 out.** If P1 is cut, the
-copy change replaces it.
+copy change replaces it. **Chosen (12-01): P1 + P3 + P2 + P4 + P5.**
 
 ## 4. Order and dates (Apple's 2026 year-end slowdown dates are UNVERIFIED)
 
