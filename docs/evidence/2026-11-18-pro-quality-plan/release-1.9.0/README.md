@@ -59,5 +59,6 @@ tagger models), a real iOS 18 device, and the macOS Release paywall.
 - `asc_submit_review.py`: iOS submitted 13:55:10Z, macOS 13:55:25Z. Read-back: both 1.9.0
   `WAITING_FOR_REVIEW`, SCHEDULED, build 30; both 1.8.0 still `READY_FOR_SALE`.
 
-Still to do: on a rejection, reply in Resolution Center before resubmitting; once 1.9.0
-is live, `git tag v1.9.0` on `cb659f4`.
+Approved on both platforms (11-26). **Released early on 11-30** at Jason's request
+(about 07:44Z, ASC API `appStoreVersionReleaseRequests`, iOS and macOS both 201). Read-back:
+both `READY_FOR_SALE`. Tag `v1.9.0` → `cb659f4` pushed.

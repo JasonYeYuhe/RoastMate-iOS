@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-11-21"
+1. this file — start at "Update 2026-11-30"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,34 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-11-30 — 1.9.0 LIVE on iOS and macOS (build 30), released early
+
+- **Jason asked on 11-30 to release now** instead of waiting for the scheduled 12-07
+  00:00 JST. Before releasing, both 1.9.0 rows were `PENDING_DEVELOPER_RELEASE`, SCHEDULED,
+  build 30, and all 24 store-text checks (2 platforms × 4 locales × description, promo text,
+  keywords) matched `metadata/`.
+- **Released through the ASC API** at about 07:44Z (16:44 JST): one
+  `POST /v1/appStoreVersionReleaseRequests` per version (iOS `d1888385-…`, macOS
+  `e62b467f-…`), both 201. This works on a SCHEDULED version before its date; releaseType
+  did not need changing first. Read-back: both 1.9.0 rows `READY_FOR_SALE`. The public
+  lookup (TW, US, iOS and macOS) still showed 1.8.0 right after the release, which is
+  normal lag.
+- **Tag `v1.9.0` → `cb659f4` pushed.**
+- The one-time task `roastmate-190-live-1207` now runs **12-01 10:00 JST**, read-only. It
+  checks that the public listings show 1.9.0 and notifies Jason. It no longer tags or
+  edits this file.
+- **If 1.9.0 shows a problem:** the Worker can roll back (`npx wrangler rollback
+  c1253b1c-6fec-4627-9f6c-fcc73f48c430`, or `046f2134-…` for 1.8.0's Worker). The binary
+  cannot be pulled back: the options are an expedited 1.9.1 or removing the app from sale.
+  The live 1.8.0 archives are in `build/`.
+- **What stays the same:**
+  - path D maintenance: the weekly readout and balance tasks on Mondays, the §2.4
+    same-day kill switch, and one OS-compatibility binary a year;
+  - the final §2.3 read, scheduled from 2027-02-04 (`roastmate-final-read-0131`).
+
+  The 1.9.0 plan does not extend itself (DEV_PLAN_PRO_QUALITY §0). There is no new feature
+  plan unless Jason starts one.
 
 ## Update 2026-11-21 — 1.9.0 build 30 submitted (iOS + macOS), scheduled release 12-07
 
