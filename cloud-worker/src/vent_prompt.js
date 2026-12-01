@@ -202,6 +202,8 @@ export function strongWordUserLine(locale, intensity, situation = "") {
   switch (voice) {
     case "hant": return `裡面要有一個看得出真的火大的詞,從這幾個挑一個最貼切的:${ventExamples(VOICES.hant.vocab.vent, situation)}。放在句子中間或句尾,不要拿來開頭;就算風格的口吻很冷靜或很正式也一樣。`;
     case "ja": return `本気で腹を立てていると分かる強い言葉を一つ、次の中から一番合うものを選んで入れる:${ventExamples(VOICES.ja.vocab.vent, situation)}。文の途中か文末に置き、書き出しには使わない。スタイルが冷静でも丁寧でも同じ。`;
+    // 1.9.1 P5: en Vent had a strong word in 1/6 drafts (bench 11-18).
+    case "en": return `Include one word that shows you are genuinely angry, picking whichever fits best: ${rotatePick(String(VOICES.en.vocab.vent).split(/,\s*/).filter(Boolean), situation, 4).join(", ")}. Put it mid-sentence or at the end, not as the first word, even if the style sounds calm or formal.`;
     default: return "";
   }
 }

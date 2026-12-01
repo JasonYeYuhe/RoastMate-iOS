@@ -195,6 +195,19 @@ class Sendable(unittest.TestCase):
         self.assertEqual(m["grounded"], 1)
         self.assertEqual(ms_all, [4000, 1000])
 
+    def test_shown_counts_model_calls_only(self):
+        # Plan 2 P1: the 3-version rate's denominator is model calls; curated calls
+        # are not counted, and 4+ shown texts count as 3.
+        def row(n, prov="model"):
+            return {"locale": "zh_TW", "intensity": "calm", "style": "high_eq", "sit": "x",
+                    "situation": "老闆又在週末傳訊息叫我加班", "provenance": prov,
+                    "texts": ["週末加班這件事我們下週一再談好嗎"] * n, "ms": 1000}
+        rows = [row(3), row(4), row(2), row(1), row(3, "curated")]
+        m, _, _ = s.sendable_metrics(rows)
+        self.assertEqual(m["model_calls"], 4)
+        self.assertEqual((m["shown_3"], m["shown_2"], m["shown_1"]), (2, 1, 1))
+        self.assertEqual(m["calls_lt3"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

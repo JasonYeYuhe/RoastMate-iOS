@@ -454,6 +454,8 @@ test("roommate, roast, and vent with no, an unknown or a free style: prompts byt
   assert.match(fixture.generated_from, /Q2b .*52 zh-Hant\/ja Vent system prompts only/);
   // 1.9.0 safety changed every vent-mode system prompt (one rule line); roommate and roast stay byte-identical.
   assert.match(fixture.generated_from, /safety .*every vent-mode system prompt.*roommate and roast unchanged/);
+  // 1.9.1 P5 added one line to the en Vent user prompt (one strong word); nothing else changed.
+  assert.match(fixture.generated_from, /P5 .*23 en Vent user prompts only/);
   const kinds = new Set(fixture.cases.map((c) => c.id.split("/")[0]));
   assert.deepEqual([...kinds].sort(), ["roast", "roommate", "vent"]);
   // The fixture's roommate / roast cases include styled requests (台劇腔 by id

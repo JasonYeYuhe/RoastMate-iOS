@@ -366,6 +366,8 @@ def sendable_metrics(rows):
         tags = r.get("tags") or [None] * len(texts)
         if len(texts) < 3:
             m["calls_lt3"] += 1
+        # Plan 2 P1: "3 versions per comeback" — model calls showing 3 (or more).
+        m["shown_%d" % min(len(texts), 3)] += 1
         if near_dup_pairs(texts, loc):
             m["neardup_calls"] += 1
         for i, t in enumerate(texts):
@@ -403,6 +405,8 @@ def report_sendable(rows, title=""):
     lines = [
         f"{title} calls {m['calls']}; curated {pct(m['curated_calls'], m['calls'])}; model variants {v} "
         f"(calls with <3 shown: {m['calls_lt3']})",
+        f"  showing 3 versions {pct(m['shown_3'], m['model_calls'])} of model calls; 3/2/1/0 = "
+        f"{m['shown_3']}/{m['shown_2']}/{m['shown_1']}/{m['shown_0']}",
         f"  non-answer {pct(m['non_answer'], v)} [short {m['na_short']}, question-only {m['na_question_only']}, no verb (en) {m['na_no_verb']}]; one-word {m['one_word']}",
         f"  grounded {pct(m['grounded'], v)}",
         f"  script: simplified chars in zh_TW {m['simplified_chars']}; CJK in en {m['cjk_in_en_variants']}; stray Latin in zh/ja {m['latin_variants']}",

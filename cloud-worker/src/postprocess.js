@@ -224,11 +224,151 @@ const EN_NOT_NAMES = new Set(["Monday", "Tuesday", "Wednesday", "Thursday", "Fri
 export function situationNames(situation, locale) {
   const code = String(locale || "").toLowerCase();
   const s = String(situation || "");
-  if (code.startsWith("zh")) return chineseNames(s);
-  if (code.startsWith("ja")) return japaneseNames(s);
+  if (code.startsWith("zh")) return withBareNames(chineseNames(s), chineseBareNames(s));
+  if (code.startsWith("ja")) return withBareNames(japaneseNames(s), japaneseBareNames(s));
   if (code.startsWith("ko")) return [];
-  return [...new Set([...s.matchAll(EN_ROLE_NAME)].map((m) => m[1])
+  const roleNames = [...new Set([...s.matchAll(EN_ROLE_NAME)].map((m) => m[1])
     .filter((n) => /^[A-Z]/.test(n) && !EN_NOT_NAMES.has(n) && !LATIN_OK.has(n.toLowerCase())))];
+  return withBareNames(roleNames, englishFirstNames(s));
+}
+
+/// The names found by the older, narrower rules first (their order is relied
+/// on), then any bare name they missed. A bare name inside a full name already
+/// found (志明 in 陳志明) is not listed twice.
+function withBareNames(found, bare) {
+  const out = [...found];
+  for (const n of bare) if (!out.some((f) => f.includes(n) || n.includes(f))) out.push(n);
+  return out;
+}
+
+// --- 1.9.1 P4: names typed without a surname or a role word ----------------------
+// Q2a gate 2 (11-18) leaked 4/84 production-path drafts, all with names the rules
+// above cannot see: 「臨櫃專員宗翰在…」, 「父の通夜の席で、直樹が…」,
+// 「前男友阿哲分手後…」, and "Brenda showed up…" (sentence-initial, used once).
+// Each detector below is narrow on purpose (see situationNames' note): a false
+// hit makes the quality retry prefer a draft without an ordinary word.
+
+// English: a capitalised word from a list of common first names and nicknames.
+// Names that are also ordinary words count only when not starting a sentence
+// ("Will you…", "Grace period…"); months, cities and assistant names are left
+// out of the list entirely.
+const EN_FIRST_NAMES = new Set(`Aaron Abby Abigail Adam Adrian Aiden Alan Albert Alex Alexander Alexis Alice Alicia Allison Amanda Amber Amy
+  Andrea Andrew Andy Angela Anna Anne Annie Anthony Ashley Ava Barbara Becca Becky Ben Benjamin Beth Betty Bill Billy Blake Bob Bobby
+  Brad Bradley Brandon Brenda Brent Brett Brian Brittany Brooke Bruce Bryan Caleb Cameron Carl Carla Carlos Carol Caroline Carrie Casey
+  Cassie Catherine Cathy Chad Charles Charlie Chelsea Cheryl Chloe Chris Christian Christina Christine Christopher Cindy Claire Cody Colin
+  Connor Courtney Craig Crystal Cynthia Dan Dana Daniel Danielle Danny Dave David Dean Debbie Deborah Denise Dennis Derek Diana Diane Dominic
+  Donna Doug Douglas Drew Dustin Dylan Eddie Edward Elijah Elizabeth Ella Ellie Emily Emma Eric Erica Erin Ethan Evan Frank Gabriel Gabby Gary
+  Gavin Greg Gregory Hailey Haley Hannah Harry Heather Helen Henry Holly Ian Isaac Isabella Jack Jackie Jacob Jake James Jamie Jan Jane Janet
+  Jared Jason Jay Jeff Jeffrey Jen Jenna Jennifer Jenny Jeremy Jerry Jess Jesse Jessica Jill Jim Jimmy Joan Joanna Joe Joel Joey John Johnny
+  Jon Jonathan Jose Joseph Josh Joshua Joyce Juan Judy Julia Julie Justin Kaitlyn Karen Kate Katelyn Katherine Kathy Katie Kayla Keith
+  Kelly Ken Kenny Kevin Kim Kimberly Kris Kristen Kyle Lance Laura Lauren Leah Lee Leo Liam Linda Lindsay Lindsey Lisa Liz Logan Lori Lucas
+  Lucy Luis Luke Lydia Lynn Maddie Maggie Mandy Marcus Margaret Maria Marie Marissa Mark Marty Mary Mason Matt Matthew Megan Meg
+  Melanie Melissa Michael Michelle Mike Mikey Mindy Molly Monica Morgan Nancy Natalie Nate Nathan Nick Nicole Noah Olivia Owen Pam Pamela
+  Patrick Patty Paul Peter Phil Rachel Randy Rebecca Riley Rob Robert Robin Ron Ronald Ross Ruth Ryan Sam Samantha Samuel Sara Sarah Scott
+  Sean Seth Shannon Sharon Shawn Shelby Sophia Sophie Stacy Stephanie Steph Stephen Steve Steven Sue Susan Tammy Tanya Tara Taylor Ted Teresa
+  Terry Tiffany Tim Timothy Tina Todd Tom Tommy Tony Tracy Travis Trevor Tyler Valerie Vanessa Vicky Vince Wayne Wendy Will William Zach
+  Zachary Zoe Ashlyn Brianna Kendra Kirsten Priya Raj Wei Mei Hiro Ken Yuki`.split(/\s+/).filter(Boolean));
+const EN_NAME_ALSO_WORD = new Set(["Will", "Bill", "Mark", "Rob", "Frank", "Jack", "Drew", "Sue", "Holly", "Amber", "Crystal",
+  "Bob", "Jan", "Kim", "Lee", "Taylor", "Morgan", "Casey", "Lance", "Chad", "Dean", "Ken", "Jay"]);
+function englishFirstNames(s) {
+  const found = [];
+  for (const m of s.matchAll(/\b([A-Z][a-z]{1,11})\b(?!['’]?[A-Z])/g)) {
+    const w = m[1];
+    if (!EN_FIRST_NAMES.has(w) || found.includes(w)) continue;
+    const before = s.slice(0, m.index);
+    const sentenceStart = /^[\s"“‘'(]*$/.test(before) || /[.!?…]["”’')]*\s+["“‘'(]*$/.test(before) || /\n\s*$/.test(before);
+    if (sentenceStart && EN_NAME_ALSO_WORD.has(w)) continue;
+    found.push(w);
+  }
+  return found;
+}
+
+// Chinese: a two-character given name (both characters common in given names,
+// the pair not an ordinary word) or a nickname 阿X / 小X, where a name sits: at
+// the start of a clause, after a role word (同事 / 專員 / 前男友 / 姑姑 …), or
+// after a NAME_PRECEDERS character.
+const ZH_GIVEN = new Set([...("雅婷怡君欣宜佳惠美淑玲芳慧瑜涵萱庭妤琪筠婕恩宸睿彥廷翔凱瑋維博文立安晨昱哲毅誠仁祥榮昌鴻國勝" +
+  "雯珊蓉瑩靜蘭華芬珍秀麗鈺綺穎潔媛嫻薇茹菁琳瑤璇姿婉詩思品書語伶心若沛柔彤韻晴映姵妍妮紋甄嵐喬瑄翊霖澤浩軒皓宏輝銘鈞晉漢" +
+  "磊霆峰崴謙奕韋宇冠承柏宗俊志建偉豪傑明嘉家翰威信智育德孟達寧綸倫盈筑蓁姍純貞梅春玉英鳳琴蓮嬌蕙采蕾苓瑀璟琦瑞祐佑煒耀揚陽杰" +
+  "碩頡叡曜婕郁恬琬瑋鈴菲蓓鴻駿廷聖賢彬斌淳琛逸凡亭儀萍霈蔚" +
+  "伟杰涛鹏辉军强勇静丽敏艳娟霞燕洁颖晶雪倩莹兰红刚帆鑫悦萌")]);
+const ZH_ROLE_WORDS = ["前男友", "前女友", "男朋友", "女朋友", "實習生", "实习生", "同事", "專員", "专员", "主管", "老闆", "老板", "經理", "经理",
+  "室友", "朋友", "好友", "閨蜜", "闺蜜", "鄰居", "邻居", "房東", "房东", "客戶", "客户", "店員", "店员", "組長", "组长", "助理", "同學", "同学",
+  "學長", "学长", "學姊", "學姐", "学姐", "學妹", "学妹", "學弟", "学弟", "老師", "老师", "教練", "教练", "男友", "女友", "老公", "老婆", "前夫",
+  "前妻", "姑姑", "阿姨", "舅舅", "叔叔", "伯伯", "嬸嬸", "表哥", "表姊", "表姐", "表弟", "表妹", "堂哥", "堂姊", "堂弟", "堂妹", "哥哥", "姊姊",
+  "姐姐", "弟弟", "妹妹", "婆婆", "公公", "大嫂", "隊友", "队友", "組員", "组员", "夥伴", "伙伴", "業務", "业务", "客服", "會計", "会计", "秘書",
+  "秘书", "司機", "司机", "網友", "网友", "學生", "学生", "主任", "店長", "店长", "總監", "总监", "副理", "協理", "协理", "保母", "保姆", "前任"];
+// Ordinary words made of given-name characters, as they start a clause or
+// follow a role word in a vent.
+const ZH_NOT_BARE = new Set(["明明", "美國", "美国", "英國", "英国", "英文", "中文", "文明", "安心", "平安", "安靜", "安静", "平靜", "平静",
+  "真心", "誠心", "诚心", "誠信", "诚信", "信心", "家家", "國家", "国家", "建國", "家庭", "心思", "春秋", "美麗", "美丽", "華麗", "华丽",
+  "文書", "文书", "書信", "书信", "品質", "思念", "柔和", "純真", "纯真", "真誠", "真诚", "正義", "明年", "明星", "安寧", "安宁", "寧靜",
+  "宏偉", "宏伟", "俊美", "英俊", "傑出", "杰出", "家用", "博士", "博文", "文字", "美好", "美心", "心愛", "心爱", "嘉義", "嘉义", "宜蘭",
+  "宜兰", "台中", "陽明", "阳明", "信義", "信义", "文華", "文华", "國語", "国语", "語文", "语文", "家長", "家长", "明亮", "明智", "平凡",
+  "凡事", "立刻", "立即", "立志", "志願", "建立", "成立", "國立", "国立", "安排", "達成", "达成", "傑作", "佳作", "美食", "家裡", "家里",
+  "春天", "思考", "品味", "信用", "智慧", "育兒", "育儿", "德國", "德国", "冠軍", "冠军", "承認", "承认", "承諾", "承诺", "宗教", "俊俏",
+  "志工", "建議", "建议", "偉大", "伟大", "豪華", "豪华", "嘉年", "家具", "威脅", "威胁", "信件", "智商", "寧可", "宁可", "倫理", "伦理",
+  "純粹", "纯粹", "真的", "真是", "玉米", "英雄", "英語", "英语", "琴房", "蓮霧", "瑞士", "揚言", "扬言", "陽台", "阳台", "陽光", "阳光",
+  "碩士", "硕士", "聖誕", "圣诞", "賢慧", "凡是", "儀式", "仪式", "亭子", "雪花", "红包", "紅包", "强调", "勇敢", "静静", "丽丽", "敏感",
+  "洁癖", "晶片", "悦耳", "鑫鑫", "國華", "家豪宅"]);
+const ZH_CLAUSE_START = /[，,。．.！!？?、；;：:「」『』（）()\s~～…—]/;
+function zhNameSlot(s, i) {
+  if (i === 0) return true;
+  if (ZH_CLAUSE_START.test(s[i - 1]) || NAME_PRECEDERS.has(s[i - 1])) return true;
+  return ZH_ROLE_WORDS.some((r) => s.slice(Math.max(0, i - r.length), i) === r);
+}
+function chineseBareNames(s) {
+  const found = [];
+  for (let i = 0; i + 1 < s.length; i++) {
+    if (!zhNameSlot(s, i)) continue;
+    const pair = s.slice(i, i + 2);
+    const nickname = (pair[0] === "阿" || pair[0] === "小") && ZH_GIVEN.has(pair[1]) && pair !== "小心";
+    const given = ZH_GIVEN.has(pair[0]) && ZH_GIVEN.has(pair[1]) && pair[0] !== pair[1];
+    if (!nickname && !given) continue;
+    if (ZH_NOT_BARE.has(pair) || ZH_NOT_BARE.has(s.slice(i, i + 3))) continue;
+    if (!found.includes(pair)) found.push(pair);
+  }
+  return found;
+}
+
+// Japanese: a given name the surname rules miss, where a name sits — the start
+// of a clause, after a hiragana particle, or right after a person word without
+// の — and followed by a particle or an honorific. Kanji names must end in a
+// character common at the end of given names (直樹, 美咲, 健太, 大樹); katakana
+// names (ユウキ) must not contain ー and must not be a common loanword.
+const JA_NAME_END = new Set([..."樹太郎子美香奈恵也介輔斗翔希菜彩愛乃紀雄史輝哉吾朗彦隆剛亮拓匠聡舞瞳遥茜楓梓杏雫穂華絵織汰咲萌優陽葵凛蓮悠湊颯翼"]);
+const JA_NOT_BARE = new Set(["様子", "調子", "息子", "帽子", "椅子", "菓子", "女子", "男子", "双子", "王子", "弟子", "電子", "扇子", "障子",
+  "賛美", "優美", "太陽", "雰囲気", "時代", "世代", "交代", "現代", "電気代", "部屋代", "食事代", "世紀", "風紀", "組織", "豪華", "中華",
+  "線香", "香", "火花", "生花", "造花", "花火", "絶佳", "成功", "拓", "開拓", "完結", "選択", "希望", "期待", "最愛", "恋愛", "友愛",
+  "相愛", "可愛", "樹", "冷蔵庫", "上司", "社長", "部長", "課長", "店長", "先輩", "後輩", "同僚", "家族", "彼女", "彼氏", "旦那",
+  "演奏", "優秀", "最優", "優", "遥か", "輝き", "平和", "秀吉", "江戸", "近江", "上野", "野菜", "白菜", "前菜", "総菜", "惣菜", "定食", "給料",
+  "立派", "派手", "彩", "色彩", "多彩", "精彩", "迫力", "台風", "旅行", "旅", "瞳", "目", "美容", "美術", "美人", "美味", "完璧", "芸術",
+  "結婚", "誕生", "日曜", "土曜", "月曜", "火曜", "水曜", "木曜", "金曜"]);
+const JA_KATAKANA_NOT_NAMES = new Set(["スマホ", "バイト", "ライン", "メモ", "ドア", "シフト", "レジ", "ネット", "アプリ", "カフェ", "ランチ",
+  "パート", "ママ", "パパ", "ママ友", "ルームメイト", "クラスメイト", "トイレ", "ゴミ", "テレビ", "ホテル", "タクシー", "バス", "スーツ", "シャツ",
+  "ケーキ", "コンビニ", "スタバ", "マック", "インスタ", "ツイッター", "エクセル", "ワード", "パソコン", "スマートフォン", "セミナー", "マルチ", "サークル",
+  "グループ", "チーム", "プロジェクト", "メンバー", "ミス", "ストレス", "マナー", "ルール", "プラン", "コース", "サイト", "ゲーム", "アニメ", "ドラマ",
+  "イヤホン", "シャワー", "キッチン", "リビング", "ソファ", "ベッド", "カード", "ポイント", "クーポン", "セール", "ブランド", "デート", "プレゼント",
+  "コバエ", "ワイン", "ベランダ", "フロント", "クソ", "シミ", "ゴキブリ", "ペット", "マンション", "アパート", "オフィス"]);
+const JA_FOLLOW = "(?:が|は|に|を|と|って|も|から|の|ちゃん|くん|君|さん)";
+function japaneseBareNames(s) {
+  const found = [];
+  const add = (n) => { if (n && !found.includes(n) && !JA_NOT_BARE.has(n) && !JA_KATAKANA_NOT_NAMES.has(n) && !JA_PERSON_WORDS.includes(n)) found.push(n); };
+  const kanji = `([\u4E00-\u9FFF々]{1,2}[${[...JA_NAME_END].join("")}])`;
+  const kata = "([\u30A1-\u30FA]{2,5})";
+  // A kanji given name at a clause start or after a hiragana particle.
+  for (const m of s.matchAll(new RegExp(`(?:^|[、。！？!?「」\\s]|[\u3041-\u3096])${kanji}${JA_FOLLOW}`, "g"))) add(m[1]);
+  // A katakana given name only at the very start, followed by は / が: after 、 or a
+  // particle too many loanwords look the same (コバエが, ワインの, フロントに).
+  for (const m of s.matchAll(new RegExp(`^[「\\s]*${kata}(?:が|は)`, "g"))) add(m[1]);
+  // Any of them right after a person word, without の.
+  const person = JA_PERSON_WORDS.join("|");
+  for (const m of s.matchAll(new RegExp(`(?:${person})(${kanji.slice(1, -1)}|[\u30A1-\u30FA]{2,5})${JA_FOLLOW}`, "g"))) add(m[1]);
+  // A katakana or kanji name with ちゃん / くん / 君 (an honorific is a strong sign on its own).
+  for (const m of s.matchAll(/([\u4E00-\u9FFF]{1,3}|[\u30A1-\u30FA]{2,5})(?:ちゃん|くん|君)/g)) {
+    if (!/^(?:赤|兄|姉|弟|妹|お兄|お姉|爺|婆)$/.test(m[1])) add(m[1]);
+  }
+  return found.filter((n) => !/ー/.test(n));
 }
 
 // 1.9.0 Q2a: Japanese had no name detection, so 「同僚の田中が…」 and
@@ -275,6 +415,10 @@ function chineseNames(s) {
     if (!SURNAMES.has(s[i])) continue;
     const prev = i > 0 ? s[i - 1] : "";
     if (prev && HAN.test(prev) && !NAME_PRECEDERS.has(prev)) continue;
+    // 1.9.1 P4: 「對方總說」 is not a name 方總 (the surname character ends a
+    // common word), and 錢 / 钱 in a vent is money (「錢再不還」「錢不用還」).
+    if (prev && SURNAME_IN_WORD.has(prev + s[i])) continue;
+    if (s[i] === "錢" || s[i] === "钱") continue;
     for (const len of [3, 2]) {
       const name = s.slice(i, i + len);
       const next = s[i + len];

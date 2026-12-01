@@ -1,5 +1,5 @@
 {
- "generated_from": "HEAD 4ed652f (production 7846ac95); 1.9.0 Q2b (2026-11-18) re-pinned the 52 zh-Hant/ja Vent system prompts only (system and user prompt); 1.9.0 safety (11-19) re-pinned every vent-mode system prompt (veiled threats named in the safety rules); roommate and roast unchanged",
+ "generated_from": "HEAD 4ed652f (production 7846ac95); 1.9.0 Q2b (2026-11-18) re-pinned the 52 zh-Hant/ja Vent system prompts only (system and user prompt); 1.9.0 safety (11-19) re-pinned every vent-mode system prompt (veiled threats named in the safety rules); roommate and roast unchanged; 1.9.1 P5 (2026-12-01) re-pinned the 23 en Vent user prompts only (one strong word)",
  "cases": [
   {
    "id": "roommate/vent/zh-Hans/tw_drama",
@@ -1119,7 +1119,7 @@
     "situation": "My manager Kevin took credit for the report I spent my whole weekend on."
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/empty",
@@ -1130,7 +1130,7 @@
     "styleName": ""
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/unknown_name",
@@ -1141,7 +1141,7 @@
     "styleName": "Some Unknown Style"
    },
    "system_sha256": "5e390885128c8b1d66dafa8a1830a37c599c0efe5739a7bb5607520b047d6833",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/near_miss_name",
@@ -1152,7 +1152,7 @@
     "styleName": "高情商"
    },
    "system_sha256": "cf45e2053c29db5f7dc60ad49eaad176a626ef7cbf7b884350a51a8a2a5ed590",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/unknown_id",
@@ -1163,7 +1163,7 @@
     "styleId": "made_up_id"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/unknown_both",
@@ -1175,7 +1175,7 @@
     "styleName": "Nope"
    },
    "system_sha256": "27289ce9cca0a5940912737d95d465b6c7ecb5c3ca1cf6f1ae06bf0293435750",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/ja_JP/absent",
@@ -2078,7 +2078,7 @@
     "styleId": "high_eq"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_high_eq",
@@ -2089,7 +2089,7 @@
     "styleName": "High EQ"
    },
    "system_sha256": "a06781aec147ce941eb0bb43e1aa3dc3b6651ae8061681201e4636937e8cfadb",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_passive_aggressive",
@@ -2100,7 +2100,7 @@
     "styleId": "passive_aggressive"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_passive_aggressive",
@@ -2111,7 +2111,7 @@
     "styleName": "Passive Aggressive"
    },
    "system_sha256": "f478a6785d170d3d8acafa7d4cf48c644e0dbaaea7200a091f0e9bda7e5e4d42",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_jp_workplace_keigo",
@@ -2122,7 +2122,7 @@
     "styleId": "jp_workplace_keigo"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_jp_workplace_keigo",
@@ -2133,7 +2133,7 @@
     "styleName": "Japanese Keigo"
    },
    "system_sha256": "47fcd10f62f4bfeed83aa301588853e571505ca2bb910f059dfd2e58cae1f023",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_literary_lu_xun",
@@ -2144,7 +2144,7 @@
     "styleId": "literary_lu_xun"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_literary_lu_xun",
@@ -2155,7 +2155,7 @@
     "styleName": "Literary"
    },
    "system_sha256": "9006e2fb37083cac32c42506918fc671773bee7010147e87e2044da8675f0ff0",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_philosopher",
@@ -2166,7 +2166,7 @@
     "styleId": "philosopher"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_philosopher",
@@ -2177,7 +2177,7 @@
     "styleName": "Philosopher"
    },
    "system_sha256": "f6ae4f30b2a744431ac95365aa9286a001acf86f3ce85c06784aea2bf03d8527",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_grandma_wisdom",
@@ -2188,7 +2188,7 @@
     "styleId": "grandma_wisdom"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_grandma_wisdom",
@@ -2199,7 +2199,7 @@
     "styleName": "Grandma Wisdom"
    },
    "system_sha256": "d43eca827232addba271accbb509d64659b80b0ae1acf13082801566f0eda5a3",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_tweet_short",
@@ -2210,7 +2210,7 @@
     "styleId": "tweet_short"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_tweet_short",
@@ -2221,7 +2221,7 @@
     "styleName": "One-Liner"
    },
    "system_sha256": "1edd30549421f5f192034418ab605bc429e2e0cb2fadd9ebb5675b22ca545b6a",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_id_xiaohongshu",
@@ -2232,7 +2232,7 @@
     "styleId": "xiaohongshu"
    },
    "system_sha256": "23deff68639363ab068b4c42ab42faf8fdc446b302b7e0fa08b333392f1e2f90",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/free_name_xiaohongshu",
@@ -2243,7 +2243,7 @@
     "styleName": "Lifestyle Rant"
    },
    "system_sha256": "37ab57bd89fd18721bbeec81f096a70016e56c9d86be608d025f77e5be000d45",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/en_US/pro_no_form_bjing",
@@ -2255,7 +2255,7 @@
     "styleName": "Beijing Colloquial"
    },
    "system_sha256": "beb3aa730b687c0b6b6b151e08913ceebb3580cc985c74090aff7f02c8980a9a",
-   "user_sha256": "569d4528978c86a0e6922a9d2e5ee8d34730ceaad0c68b2ed94d8b1209cb6e7e"
+   "user_sha256": "4e3b36c6473036e782a6b3ca3cd404e38f0245b326e8801322abd851ba71e22c"
   },
   {
    "id": "vent/vent/ja_JP/free_id_high_eq",

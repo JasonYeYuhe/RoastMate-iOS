@@ -299,8 +299,21 @@ test("Q2b: zh-Hant and ja Vent ask for one strong word in the system and the use
       assert.ok(!feral.includes(needle), `${loc}/${styleId || "unstyled"} feral user prompt`);
     }
   }
-  for (const loc of ["en_US", "zh_CN"]) assert.equal(strongWordUserLine(loc, "vent"), "");
+  assert.equal(strongWordUserLine("zh_CN", "vent"), "");
   assert.equal(strongWordUserLine("ja_JP", "feral"), "");
+});
+
+test("1.9.1 P5: en Vent asks for one strong word from the en Vent list; en Feral and zh-Hans do not", async () => {
+  const { strongWordUserLine } = await import("../src/vent_prompt.js");
+  for (const styleId of ["", "cold_violence", "corporate_passive_violence"]) {
+    const user = buildVentUserPrompt("My roommate ate my lunch again.", "en_US", "", { styleId, intensity: "vent" });
+    assert.ok(user.includes("genuinely angry"), `en/${styleId || "unstyled"} vent user prompt`);
+    const feral = buildVentUserPrompt("My roommate ate my lunch again.", "en_US", "", { styleId, intensity: "feral" });
+    assert.ok(!feral.includes("genuinely angry"), `en/${styleId || "unstyled"} feral user prompt`);
+  }
+  const line = strongWordUserLine("en_US", "vent", "My roommate ate my lunch again.");
+  for (const w of ["damn", "hell", "bullshit"]) assert.ok(line.includes(w), w);
+  assert.equal(strongWordUserLine("en_US", "feral"), "");
 });
 
 test("Q2b: the Vent example words rotate with the situation, so no word leads every list", async () => {
