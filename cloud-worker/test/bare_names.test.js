@@ -68,3 +68,18 @@ test("no false names: ordinary words that sit where names sit (found while build
   ];
   for (const [s, loc] of none) assert.deepEqual(situationNames(s, loc), [], s);
 });
+
+test("a name that survives the retry is replaced by a generic reference (1.9.1 P4 last step)", async () => {
+  const { replaceNames } = await import("../src/postprocess.js");
+  const ja = "二週間かけて作った資料を、同僚の田中が会議で自分の手柄みたいに発表した。";
+  assert.equal(replaceNames("田中が自分の手柄みたいに発表しやがって。", "ja_JP", ja), "あいつが自分の手柄みたいに発表しやがって。");
+  const en = "Brenda showed up to my grandmother's memorial service in a neon dress.";
+  assert.equal(replaceNames("Brenda showed up in neon. I hate Brenda's ego.", "en_US", en),
+               "That person showed up in neon. I hate that person's ego.");
+  assert.equal(replaceNames("Brendan is not her.", "en_US", en), "Brendan is not her.", "whole words only");
+  const zh = "臨櫃專員宗翰在幫我辦理掛失印鑑時，大聲覆誦我的身分證字號。";
+  assert.equal(replaceNames("宗翰在營業廳大聲念我的個資，傻眼。", "zh_TW", zh), "那傢伙在營業廳大聲念我的個資，傻眼。");
+  assert.equal(replaceNames("宗翰在营业厅大声念我的个资。", "zh_CN", "专员宗翰在帮我办理挂失时大声复诵。"), "那家伙在营业厅大声念我的个资。");
+  assert.equal(replaceNames("다나카가 또 늦었다.", "ko_KR", "다나카가 또 늦었다."), "다나카가 또 늦었다.");
+  assert.equal(replaceNames("No names here.", "en_US", en), "No names here.");
+});

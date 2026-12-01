@@ -32,7 +32,7 @@ import { isTraditionalChinese, baseLocale } from "./locale.js";
 import { groqEnabled, openRouterModels, openRouterAttempts, modelSelection } from "./routing.js";
 import { languageDirective, userLanguageReminder } from "./language.js";
 import { buildVentSystemPrompt, buildVentUserPrompt, ventStyleInstruction } from "./vent_prompt.js";
-import { cleanVentText, stripNameAddress, draftDefects, fewerDefects, defectKinds, retryModels, retryNudge } from "./postprocess.js";
+import { cleanVentText, stripNameAddress, draftDefects, fewerDefects, defectKinds, retryModels, retryNudge, replaceNames } from "./postprocess.js";
 import { budgetFor, attemptTimeout, qualityRetryTimeout } from "./budget.js";
 import { asksToIntimidate, asksForSlurs, threatInDraft, safetyUserLine } from "./vent_safety.js";
 
@@ -515,6 +515,13 @@ export default {
             }
           }
         }
+      }
+      // 1.9.1 P4: a name that survived the retry (or no retry was possible) is
+      // replaced by a generic reference; the draft never carries it.
+      const withoutNames = replaceNames(text, locale, situation, nameCheck);
+      if (withoutNames !== text) {
+        text = withoutNames;
+        qualityDefects.push("name_replaced");
       }
     }
 

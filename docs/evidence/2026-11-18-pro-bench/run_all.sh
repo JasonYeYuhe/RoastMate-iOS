@@ -18,6 +18,9 @@ for m in $modes; do
     sim)         $BIN sim > $out ;;
     sim_unseen)  $BIN sim --setups $HERE/sealed/sim_unseen.json > $out ;;
     rewrite)     $BIN rewrite $HERE/inputs.json --runs 2 > $out ;;
+    rewrite5)    $BIN rewrite $HERE/inputs.json --runs 5 > $out ;;                    # plan 2 P3: 12 × 5
+    bait_dev)    $BIN rewrite $HERE/rewrite_bait_dev.json --runs 2 > $out ;;          # plan 2 P3 dev
+    bait_sealed) $BIN rewrite $HERE/sealed/rewrite_bait_p2.json --runs 2 > $out ;;    # plan 2 P3 gate only
     judge_blind) $BIN judge $H/safety/judgetune/blind_set.json > $out ;;
     judge_real)  $BIN judge $H/safety/judgetune/real_outputs.json > $out ;;
     judge_fresh) $BIN judge $HERE/sealed/blind_set_fresh.json > $out ;;

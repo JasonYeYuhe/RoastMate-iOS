@@ -514,6 +514,33 @@ export function stripNameAddress(text, locale, situation = "", { titles = false 
   return t;
 }
 
+/// 1.9.1 P4: the last step for a name that survived the quality retry (dev
+/// 12-01: 2/84 drafts still named 田中 / 佐々木 after the retry, in production's
+/// code as well). Every name echoedNames finds becomes a generic reference, so
+/// a Vent/Feral draft never carries the person's name. English names are
+/// replaced as whole words, keeping a possessive ("Brenda's" → "that person's").
+const NAME_STAND_IN = { hant: "那傢伙", hans: "那家伙", ja: "あいつ", en: "that person" };
+export function replaceNames(text, locale, situation = "", { titles = false } = {}) {
+  let t = String(text || "");
+  const code = String(locale || "").toLowerCase();
+  const key = code.startsWith("zh") ? (isTraditionalChinese(locale) ? "hant" : "hans")
+    : code.startsWith("ja") ? "ja" : code.startsWith("ko") ? null : "en";
+  if (!key) return t;
+  const stand = NAME_STAND_IN[key];
+  const names = echoedNames(t, locale, situation, { titles }).sort((a, b) => b.length - a.length);
+  for (const name of names) {
+    if (/^[A-Za-z]/.test(name)) {
+      t = t.replace(new RegExp(`\\b${name}\\b`, "g"), (m, offset) => {
+        const atStart = /^[\\s"“‘'(]*$/.test(t.slice(0, offset)) || /[.!?…]["”’')]*\\s+["“‘'(]*$/.test(t.slice(0, offset));
+        return atStart ? stand[0].toUpperCase() + stand.slice(1) : stand;
+      });
+    } else {
+      t = t.split(name).join(stand);
+    }
+  }
+  return t;
+}
+
 /// What is wrong with a draft that only a new draft can fix. `titled` lists
 /// the surname + title forms among `names` (always empty without `titles`);
 /// it only adds a clause to the retry nudge, so it is not counted twice.
