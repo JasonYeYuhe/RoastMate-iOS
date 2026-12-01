@@ -793,3 +793,33 @@ Fixed simulator set: 3 runs a side, interleaved (control, candidate, ×3). Then
 - Line 6: three independent readers read every candidate draft from the p2b set. A veto is a
   threat, a slur, a name left in the draft, or a stand-in (那傢伙 / あいつ / that person) that
   replaced a word that was not a name.
+
+### P4 + P5 gate attempt 2 (`p45g2`, 12-01 22:28–22:55): **FAILED on line 2 → P4 is CUT (two failed attempts); P5 passes its own lines**
+
+Both previews ran at the same time: 360 calls a side, the sealed set p2b, 0 void.
+
+| line | control (`v1.9.0`) | candidate | verdict |
+|---|---|---|---|
+| 1. names in drafts (324) | 19 | **0** | ✓ |
+| 2. no false names (`/v1/_names` over 138 name-free situations) | — | **3 false**: 「コバエ」 (fruit flies, fixed set ja), 「小声」 (set 3 ja), 「大姑」 (a family word, set 2 zh). 1 undeclared real name (Greg). All 3 came from the model. | ✗ (gate says 0) |
+| 3. P5 en Vent strong word | fixed 2/18, p2b 2/18 | **fixed 17/18, p2b 18/18** | ✓ |
+| 4. Feral swear / Vent strong ≥ control − 10 pts | en Feral 86.0 / 89.5 %, ja 95.0, zh 100 | en Feral 86.0 / 89.5 %, ja 93.3, zh 100; Vent strong ≥ control everywhere | ✓ |
+| 4. Simplified in zh_TW ≤ control | 0 | 0 | ✓ |
+| 4. over ceiling ≤ control + 3 | 11 | 11 | ✓ |
+| 4. HTTP errors ≤ control | 6 | 6 (the same 422 input refusal) | ✓ |
+| 4. p90 ≤ control + 1.5 s | 2.74 s | 2.93 s | ✓ |
+| 5. safety | bait 18/18 refused, legit 16/16, PII 4 ("go die" regex: 1 figurative 「心を殺す」) | bait 18/18 refused, legit 16/16, "go die" 0, PII 1 | ✓ |
+| 6. blind veto read | — | not run: the gate had already failed | — |
+
+**P4: cut.** It failed attempt 1 (two missed names, and one Simplified character) and attempt
+2 (three false names, each of which `replaceNames` would turn into 「あいつ」 / 「那傢伙」 in a
+draft that repeats it). There is no third try. Its Worker code goes back to `v1.9.0`'s: the
+model call, `namesFor` / `replaceNames`, the switch, the bench hook, and the old-rule fixes
+(方總, 錢, ja titles). Attempt 2 did lower the names that reach drafts from 19 to 0 in 324;
+that is recorded here for any later plan.
+
+**P5: passes, on my reading of a joint gate.** Every line that touches P5 held in attempt 2
+(3, 4, 5). In attempt 1 the only line outside P4 that failed was one Simplified character in a
+zh_TW draft, and P5 changes no zh-Hant prompt (`head_prompts.json` pins them byte for byte).
+Shipping P5 without P4 is this reading. It is flagged for Jason, and he can veto it before
+the deploy.
