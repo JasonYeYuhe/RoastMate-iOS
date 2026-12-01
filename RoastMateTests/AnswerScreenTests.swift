@@ -94,20 +94,24 @@ final class AnswerScreenTests: XCTestCase {
     /// Q1 gate attempt 1: topping up to 3 with ungrounded statements put
     /// grounded at 83.4 % on the fixed set. A statement now fills in only up
     /// to 2 versions when something answered.
-    func testStatementsFillOnlyUpToTwo_whenSomethingAnswered() throws {
+    func testStatementsTopUp_twoBesideOneAnswer_threeBesideTwo() throws {
         try requireEnglishModels()
         let target = AnswerTarget(situation: pans, locale: en)
         let a1 = "You left the pans crusted in the sink for me again."
         let a2 = "Your 3am party ended up in my sink."
         let s1 = "Some people simply never learn how to behave like adults."
         let s2 = "Respect is not a hard concept to understand, honestly."
-        XCTAssertEqual(target.sort([a1, a2, s1]).shown(count: 3, fallback: [], locale: en), [a1, a2],
-                       "two answers: no ungrounded third version")
+        XCTAssertEqual(target.sort([a1, a2, s1]).shown(count: 3, fallback: [], locale: en), [a1, a2, s1],
+                       "1.9.1 P1: two answers may get one ungrounded full sentence as the third version")
+        XCTAssertEqual(target.sort([a1, a2, s1, s2]).shown(count: 3, fallback: [], locale: en), [a1, a2, s1],
+                       "never more than count")
         XCTAssertEqual(target.sort([a1, s1, s2]).shown(count: 3, fallback: [], locale: en), [a1, s1],
                        "one answer: one statement beside it, not two")
         XCTAssertEqual(target.sort([s1, s2]).shown(count: 3, fallback: [], locale: en), [s1, s2],
                        "nothing answers: statements up to count")
-        XCTAssertEqual(AnswerTarget.Pool.topUpLimit(count: 1), 1)
+        XCTAssertEqual(AnswerTarget.Pool.topUpLimit(count: 1, answered: 1), 1)
+        XCTAssertEqual(AnswerTarget.Pool.topUpLimit(count: 3, answered: 1), 2)
+        XCTAssertEqual(AnswerTarget.Pool.topUpLimit(count: 3, answered: 2), 3)
     }
 
     /// The bench's near-duplicate test (`score.py near_dup_pairs`); the

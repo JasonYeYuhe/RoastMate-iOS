@@ -388,8 +388,9 @@ struct AnswerTarget: Sendable {
 
         /// What the user sees: the versions that answer, without
         /// near-duplicates. Full statements that only missed the grounding
-        /// test fill in only up to `topUpLimit` versions (2), or up to
-        /// `count` when nothing answers; never a fragment or a bare question.
+        /// test fill in only up to `topUpLimit` versions (2 beside one answer,
+        /// `count` beside two), or up to `count` when nothing answers; never a
+        /// fragment or a bare question.
         /// If there is neither, `fallback` (what 1.8.0 showed). Never curated
         /// text: the screen must not turn a model answer into a canned one
         /// (the curated rate is a gate).
@@ -402,7 +403,7 @@ struct AnswerTarget: Sendable {
                 AnswerScreen.droppingNearDuplicates(PromptBuilder.droppingNearDuplicates(texts), locale: locale)
             }
             var kept = Array(dedupe(answered).prefix(count))
-            let limit = kept.isEmpty ? count : Self.topUpLimit(count: count)
+            let limit = kept.isEmpty ? count : Self.topUpLimit(count: count, answered: kept.count)
             for s in dedupe(statements) where kept.count < limit
                 && !AnswerScreen.repeats(s, in: kept, locale: locale) {
                 kept.append(s)
@@ -412,8 +413,11 @@ struct AnswerTarget: Sendable {
         }
 
         /// How many versions an ungrounded full statement may fill up to when
-        /// at least one version answers.
-        static func topUpLimit(count: Int) -> Int { min(2, count) }
+        /// at least one version answers: up to 2 beside one answer; 1.9.1 P1,
+        /// up to `count` beside two or more ("3 versions per comeback" — one
+        /// ungrounded full sentence at most next to two that answer, after
+        /// P1's spare version raised grounding to ~98 % on dev data).
+        static func topUpLimit(count: Int, answered: Int) -> Int { answered >= 2 ? count : min(2, count) }
 
         /// One retry costs a whole generation (~5 s on-device), so it runs only
         /// when nothing answers or fewer than 2 full sentences exist. Q1 dev 1

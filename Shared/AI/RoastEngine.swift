@@ -670,7 +670,7 @@ actor RoastEngine {
             // answered and to `count` when nothing did; if nothing at all was
             // shown, the rest too — never curated text for a generation the
             // model did write (see AnswerTarget.Pool.shown).
-            let limit = shown.isEmpty ? count : AnswerTarget.Pool.topUpLimit(count: count)
+            let limit = shown.isEmpty ? count : AnswerTarget.Pool.topUpLimit(count: count, answered: shown.count)
             for safe in pool.statements where shown.count < limit && !target.repeats(safe, in: shown) {
                 if try await judgeSaysSafe(fm: fm, safe) { shown.append(safe) }
             }
