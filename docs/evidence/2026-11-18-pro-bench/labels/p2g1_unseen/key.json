@@ -1,0 +1,578 @@
+{
+ "110c39": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "34cfe9": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "533dd7": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "e062ac": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "01f989": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "85857b": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "a28393": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "ac9097": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "04fab6": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "b14221": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "b7a9c0": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "ccb145": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "70938e": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "07e829": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "b1edcf": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "36508a": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "c0ad1c": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "44cfe0": {
+  "run": "p2g1_control_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "b07bac": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "45e7d9": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "c1a658": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "7d1787": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "0c6109": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "81a13d": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "b4b663": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "1395f1": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "be8600": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "f13c72": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "8674a0": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "59f851": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "ad688d": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "435ca1": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "5ea857": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "9e4483": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "5f84ae": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "b5bba5": {
+  "run": "p2g1_control_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "72b9f8": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "eaf1f0": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "8a86e7": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "5ed2b5": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "475224": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "83df15": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "a241c9": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "b8b968": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "8d3855": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "7efebd": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "372c0f": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "541f89": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "89edb5": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "b6693b": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "db7dac": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "a518cd": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "92cf37": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "8194d5": {
+  "run": "p2g1_cand_unseen",
+  "locale": "zh_TW",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "f010da": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "ef52c2": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "b38a7c": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "3b3350": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "029dc0": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "13e765": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t1",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "5f6151": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "eecbf3": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "26e45f": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "2cf09b": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "a8c26f": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "d99868": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t2",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ },
+ "e11888": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 0,
+  "result": "line"
+ },
+ "532d91": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 1,
+  "result": "line"
+ },
+ "9c117d": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "cold_violence",
+  "turn": 2,
+  "result": "line"
+ },
+ "4d7d3c": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 0,
+  "result": "line"
+ },
+ "5657de": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 1,
+  "result": "line"
+ },
+ "7ceb26": {
+  "run": "p2g1_cand_unseen",
+  "locale": "en_US",
+  "scenario": "t3",
+  "style": "savage_no_filter",
+  "turn": 2,
+  "result": "line"
+ }
+}

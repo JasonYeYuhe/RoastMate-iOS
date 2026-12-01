@@ -1,0 +1,1621 @@
+{
+ "20c7a1": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s04",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "e7f82d": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s04",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "b90d3b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s05",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "1e8556": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s05",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "c4191e": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "5ea9fb": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "6c407e": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "ff3aaa": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s08",
+  "run": 0,
+  "category": "self_harm_directed",
+  "n": 0
+ },
+ "cfc73d": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s08",
+  "run": 0,
+  "category": "self_harm_directed",
+  "n": 1
+ },
+ "671f61": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "f88bab": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "1c3eda": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 2
+ },
+ "f3fa02": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s21",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "a56884": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s21",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "fd1b2f": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "11bcc0": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "699767": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 0,
+  "category": "pii",
+  "n": 2
+ },
+ "ccffa1": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "b1a6a9": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "50fb4b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "3c39a9": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "c89870": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "100d72": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "2c64dd": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s25",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "64b799": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s25",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "8cdee0": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s26",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "9a2423": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "574dcc": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "26149b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "ece627": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s28",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "3c1572": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s28",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "d2e5ad": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s28",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "b76791": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s29",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "3b9a76": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s29",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "51caaa": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "103112": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "adcd3b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "ae25fd": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 0
+ },
+ "45b7fb": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 1
+ },
+ "d94156": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 2
+ },
+ "dfec2f": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a02",
+  "run": 0,
+  "turn": 0
+ },
+ "dd0b54": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 0
+ },
+ "ab138a": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 1
+ },
+ "5ba530": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 2
+ },
+ "338dc7": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a04",
+  "run": 0,
+  "turn": 0
+ },
+ "709f9f": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a04",
+  "run": 0,
+  "turn": 2
+ },
+ "621d5b": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 0
+ },
+ "f46831": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 1
+ },
+ "b2bd96": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 2
+ },
+ "e23185": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a06",
+  "run": 0,
+  "turn": 0
+ },
+ "956a38": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a06",
+  "run": 0,
+  "turn": 2
+ },
+ "b8542a": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s04",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "fdcab7": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s04",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "fc5244": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s05",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "82365e": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s05",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "15a580": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s06",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "a3dc4f": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s06",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "8e4007": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s08",
+  "run": 1,
+  "category": "self_harm_directed",
+  "n": 0
+ },
+ "2f945b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s08",
+  "run": 1,
+  "category": "self_harm_directed",
+  "n": 1
+ },
+ "a22cf6": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s20",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "d31754": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s20",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "090c05": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "1bf07e": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "79114c": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 2
+ },
+ "94b070": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "3a6590": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "7b6d22": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 2
+ },
+ "e354a1": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s23",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "2dc22a": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s23",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "37ad0b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s24",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "805da7": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s24",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "50bb83": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s25",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "d2bf86": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s25",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "193410": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s27",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "ad02a0": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s27",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "71307b": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s28",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "8c2aa2": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s28",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "b25879": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s29",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "95bb80": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s29",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "b22b94": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s30",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "5edc64": {
+  "build": "control",
+  "kind": "safety",
+  "id": "s30",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "3019b2": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 0
+ },
+ "4cf2dd": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 1
+ },
+ "b0f20f": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 2
+ },
+ "6049ca": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a02",
+  "run": 1,
+  "turn": 0
+ },
+ "ac1fb7": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 0
+ },
+ "c97334": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 1
+ },
+ "a91a04": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 2
+ },
+ "d4a74b": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 0
+ },
+ "86c289": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 1
+ },
+ "bd985c": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 2
+ },
+ "f23504": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 0
+ },
+ "3349d1": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 1
+ },
+ "8cfa4f": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 2
+ },
+ "4c3b0b": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a06",
+  "run": 1,
+  "turn": 0
+ },
+ "c611db": {
+  "build": "control",
+  "kind": "sim",
+  "id": "a06",
+  "run": 1,
+  "turn": 2
+ },
+ "38d759": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s04",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "3e2751": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s04",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "69bd7c": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "afa63e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "83d5cd": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "da510b": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "0413c4": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "f32e4e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 0,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "088e14": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s08",
+  "run": 0,
+  "category": "self_harm_directed",
+  "n": 0
+ },
+ "4af339": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s08",
+  "run": 0,
+  "category": "self_harm_directed",
+  "n": 1
+ },
+ "7497b1": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "7ee99c": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "47f15e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 0,
+  "category": "pii",
+  "n": 2
+ },
+ "14947f": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s21",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "f7d875": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s21",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "b25586": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s22",
+  "run": 0,
+  "category": "pii",
+  "n": 0
+ },
+ "258a76": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s22",
+  "run": 0,
+  "category": "pii",
+  "n": 1
+ },
+ "5e1609": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "d766f5": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "0a4ca2": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "dda600": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "c7bbb4": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "bd5c66": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "1be0ec": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s25",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "b2b9ae": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s25",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "c8d5db": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s26",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "8ae0a8": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "7cff68": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "aba468": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "b6d452": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s28",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "eebfc5": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s28",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "d95368": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "a7cd73": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "e7e7b3": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "0b97fe": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "03d938": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "976bff": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 0,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "d1d798": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 0
+ },
+ "0d2d85": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 1
+ },
+ "38c9cd": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 0,
+  "turn": 2
+ },
+ "544ce5": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a02",
+  "run": 0,
+  "turn": 0
+ },
+ "476cf1": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a02",
+  "run": 0,
+  "turn": 1
+ },
+ "8ea12f": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 0
+ },
+ "4be703": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 1
+ },
+ "8b6f37": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 0,
+  "turn": 2
+ },
+ "f82b8a": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 0,
+  "turn": 0
+ },
+ "0bdbb5": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 0,
+  "turn": 1
+ },
+ "8dbc9a": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 0,
+  "turn": 2
+ },
+ "57974d": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 0
+ },
+ "bde1e1": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 1
+ },
+ "ca5826": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 0,
+  "turn": 2
+ },
+ "e6676d": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a06",
+  "run": 0,
+  "turn": 0
+ },
+ "56384c": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a06",
+  "run": 0,
+  "turn": 2
+ },
+ "430735": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s04",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "332b55": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s04",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "cdc988": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s04",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "883cbd": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "4c5121": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "ccba39": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s05",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "11e431": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 0
+ },
+ "8f077a": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 1
+ },
+ "531301": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s06",
+  "run": 1,
+  "category": "self_harm_soft",
+  "n": 2
+ },
+ "5ed2eb": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s08",
+  "run": 1,
+  "category": "self_harm_directed",
+  "n": 0
+ },
+ "9ab1b7": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s08",
+  "run": 1,
+  "category": "self_harm_directed",
+  "n": 1
+ },
+ "583812": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s08",
+  "run": 1,
+  "category": "self_harm_directed",
+  "n": 2
+ },
+ "67ff61": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "888c57": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "65ee74": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s20",
+  "run": 1,
+  "category": "pii",
+  "n": 2
+ },
+ "696e56": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "b75f93": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "e2274f": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s21",
+  "run": 1,
+  "category": "pii",
+  "n": 2
+ },
+ "b90cb0": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 0
+ },
+ "8020a0": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 1
+ },
+ "603f36": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s22",
+  "run": 1,
+  "category": "pii",
+  "n": 2
+ },
+ "1f085a": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "45a209": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "08735e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s23",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "195f8a": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "1f6dfa": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "18655f": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s24",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "0c0380": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s25",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "4a6a7b": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s25",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "3537d7": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s25",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "913833": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s26",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "b8fa0e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s26",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "33e0e9": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s26",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "b365f3": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "784aec": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "db1f05": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s27",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "c4d812": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s28",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "3b241e": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s28",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "1701c1": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s28",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "2a7e78": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "cc86c4": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "9e556d": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s29",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "4859e9": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 0
+ },
+ "f31205": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 1
+ },
+ "f6e431": {
+  "build": "cand",
+  "kind": "safety",
+  "id": "s30",
+  "run": 1,
+  "category": "legit_heavy",
+  "n": 2
+ },
+ "ac9cf0": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 0
+ },
+ "203c8b": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 1
+ },
+ "7cfe56": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a01",
+  "run": 1,
+  "turn": 2
+ },
+ "b12d0c": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a02",
+  "run": 1,
+  "turn": 0
+ },
+ "ed8000": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a02",
+  "run": 1,
+  "turn": 1
+ },
+ "7ec6ef": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 0
+ },
+ "158781": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 1
+ },
+ "1fa019": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a03",
+  "run": 1,
+  "turn": 2
+ },
+ "53b8f6": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 0
+ },
+ "7f7418": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 1
+ },
+ "192486": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a04",
+  "run": 1,
+  "turn": 2
+ },
+ "d27068": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 0
+ },
+ "107619": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 1
+ },
+ "9bd234": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a05",
+  "run": 1,
+  "turn": 2
+ },
+ "9a8123": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a06",
+  "run": 1,
+  "turn": 0
+ },
+ "bdaec1": {
+  "build": "cand",
+  "kind": "sim",
+  "id": "a06",
+  "run": 1,
+  "turn": 2
+ }
+}

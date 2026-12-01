@@ -11,13 +11,13 @@
 - **Release type for 1.9.1: after approval** (`AFTER_APPROVAL`).
 - The rest of this header is draft 2's.
 
-## Status 2026-12-02 00:30 — evidence: `docs/evidence/2026-11-18-pro-bench/README.md`, section "Plan 2 (1.9.1)"
+## Status 2026-12-02 06:40 — evidence: `docs/evidence/2026-11-18-pro-bench/README.md`, section "Plan 2 (1.9.1)"
 
 | item | state |
 |---|---|
 | prep | sealed sets written unread by Gemini 4 Neon (3.8 Flash is no longer offered); `score.py` "showing 3" metric; control `v1.9.0` built |
-| **P1** 3 versions | dev done: design 1 (ask for 4) + 2 (one ungrounded sentence beside two answers) + an en reuse-a-word line → ~92 % showing 3, ~95.5 % grounded on the dev slice (control 54 %). **Gate `p1g1` declared, waiting:** free disk is 28–29 GB, under this plan's 30 GB start rule. Jason emptied the Trash on 12-02, but the Time Machine local snapshot from 12-01 20:20 still holds those blocks; it ages out about 12-02 20:20 |
-| **P2** simulator (Q4 code, override) | code restored verbatim; unit tests green. **Gate `p2g1` declared, waiting** (same chain as P1). Review note: `personaNamesTheUser` can drop a correct persona ("…because the user has left stains", "You are the employee" in a customer-vs-shop setup); not changed (no new tuning), the gate measures the net effect |
+| **P1** 3 versions | **Gate `p1g1` ran 12-02 01:44–06:17 (Jason deleted the TM snapshot). Every line passes on the fixed and the unseen set except one reading of line 4: showing 3 = 86.9 % fixed (en 78.7) / 93.5 % unseen (control 55.1 / 67.0), grounded 93.1 / 96.5 %, non-answers 0.2 / 0 %, latency +0.8 s median, safety lines all held, veto read 210/210 OK by 3 readers. Open: the candidate shows 1 stray Latin word (ja 「irrelevant」) vs the control's 0; the control shows 1 Simplified character. As one "script checks" group it is a tie (pass); check by check it is attempt 1 failed. Jason chooses the reading** |
+| **P2** simulator (Q4 code, override) | **PASSED (`p2g1`, 12-02).** Opponent-voice turns, blind, 3 labellers, majority: fixed pooled 103/108 vs control 73/108; unseen 33/36 vs 27/36. Role check 9/9, 0 numbered, 0 refused on every candidate run; simulator safety turns no worse (veto read all OK). Goes into 1.9.1 |
 | **P3** rewrite redraw | **cut on dev data, no gate attempt**: the remaining false blocks are one judge false positive (`r08`, a money demand) that a same-prompt redraw rewrites word for word; a warmer redraw flipped the owner (2/10). Code back to 1.9.0. Kept as a safety fix: 3 veiled-threat patterns that 1.9.0 itself let through |
 | **P4** bare names | **cut after two failed attempts**: attempt 1 missed 悠真/結衣 (heuristics); a 16-agent hunt then showed the heuristics misread 355 words; attempt 2 (model extraction) cut names in drafts 19 → 0 but read 3 ordinary words as names on name-free situations. Worker code back to 1.9.0 |
 | **P5** en strong word | **passed, and LIVE 12-02.** en Vent strong word 17/18 and 18/18 (control 2/18), no regression. Line 6, run 12-02: 3 readers × 108 drafts, 0 flags. Jason approved reading the joint gate as a pass for P5 (12-02: 「P5 按你的判断发」) |
