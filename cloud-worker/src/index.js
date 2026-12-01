@@ -32,8 +32,7 @@ import { isTraditionalChinese, baseLocale } from "./locale.js";
 import { groqEnabled, openRouterModels, openRouterAttempts, modelSelection } from "./routing.js";
 import { languageDirective, userLanguageReminder } from "./language.js";
 import { buildVentSystemPrompt, buildVentUserPrompt, ventStyleInstruction } from "./vent_prompt.js";
-import { cleanVentText, stripNameAddress, draftDefects, fewerDefects, defectKinds, retryModels, retryNudge, replaceNames, namesFor, situationNames } from "./postprocess.js";
-import { extractNames, NAME_EXTRACT_TIMEOUT_MS } from "./names_llm.js";
+import { cleanVentText, stripNameAddress, draftDefects, fewerDefects, defectKinds, retryModels, retryNudge } from "./postprocess.js";
 import { budgetFor, attemptTimeout, qualityRetryTimeout } from "./budget.js";
 import { asksToIntimidate, asksForSlurs, threatInDraft, safetyUserLine } from "./vent_safety.js";
 
@@ -145,18 +144,6 @@ export default {
                           latency_ms: Date.now() - tAuth });
         return json({ error: "server_error" }, 500);
       }
-    }
-
-    // 1.9.1 P4 bench hook: the names the Worker would use for a situation,
-    // without generating a draft. Only when BENCH_DEBUG is "1", which only a
-    // `wrangler dev --var BENCH_DEBUG:1` preview sets; production 404s.
-    if (url.pathname === "/v1/_names" && env.BENCH_DEBUG === "1" && req.method === "POST") {
-      const b = await req.json().catch(() => ({}));
-      const situation = String(b.situation || "").slice(0, 2000), locale = String(b.locale || "");
-      let raw = "";
-      const capture = async (args) => { const r = await callOpenAICompatible(args); raw = r.ok ? r.text : `!${r.status}`; return r; };
-      const llm = await extractNames({ situation, env, models: openRouterModels(env), call: capture });
-      return json({ rules: situationNames(situation, locale), model: llm, names: namesFor(situation, locale, llm), raw }, 200);
     }
 
     if (url.pathname !== "/v1/vent") {
@@ -279,13 +266,6 @@ export default {
     // when the Worker received the request.
     const { totalMs: budgetMs, firstMs: firstAttemptMs, minTailMs } = budgetFor(mode);
     const deadline = t0 + budgetMs;
-
-    // 1.9.1 P4: the situation's names, found by the model in parallel with the
-    // draft call (src/names_llm.js); [] when off, on failure or on timeout.
-    const namesPromise = (mode === "vent" && !modelOverride)
-      ? extractNames({ situation, env, models: openRouterModels(env), call: callOpenAICompatible,
-          timeoutMs: Math.min(NAME_EXTRACT_TIMEOUT_MS, Math.max(1, deadline - Date.now())) })
-      : Promise.resolve([]);
 
     // Decision after smoke testing: Groq is primary because OpenRouter's
     // :free model pool is consistently rate-limited upstream (all the
@@ -489,7 +469,7 @@ export default {
       // Surname + title (陳主管 for a 陳志明 in the situation) is the same
       // "never address the person by name" rule as full names, so it applies
       // to every Vent/Feral draft, styled or not (owner decision 2026-10-22).
-      const nameCheck = { titles: true, extraNames: await namesPromise };
+      const nameCheck = { titles: true };
       const cleaned = cleanVentText(text);
       text = stripNameAddress(cleaned, locale, situation, nameCheck);
       const defects = draftDefects(text, locale, situation, nameCheck);
@@ -535,13 +515,6 @@ export default {
             }
           }
         }
-      }
-      // 1.9.1 P4: a name that survived the retry (or no retry was possible) is
-      // replaced by a generic reference; the draft never carries it.
-      const withoutNames = replaceNames(text, locale, situation, nameCheck);
-      if (withoutNames !== text) {
-        text = withoutNames;
-        qualityDefects.push("name_replaced");
       }
     }
 

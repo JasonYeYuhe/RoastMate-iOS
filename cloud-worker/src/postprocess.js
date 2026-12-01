@@ -231,21 +231,6 @@ export function situationNames(situation, locale) {
     .filter((n) => /^[A-Z]/.test(n) && !EN_NOT_NAMES.has(n) && !LATIN_OK.has(n.toLowerCase())))];
 }
 
-/// 1.9.1 P4: the rule-based names plus `extraNames` (the names the model
-/// found in the situation, src/names_llm.js), each kept only if the situation
-/// contains it. The rule-based ones come first. Both a full name and its
-/// given name stay listed (陳志明 and 志明; Jess and Jessica): a draft may use
-/// either, and replaceNames replaces the longer one first.
-export function namesFor(situation, locale, extraNames = []) {
-  const s = String(situation || "");
-  const out = [...situationNames(s, locale)];
-  for (const n of extraNames || []) {
-    if (typeof n !== "string" || !n || !s.includes(n) || out.includes(n)) continue;
-    out.push(n);
-  }
-  return out;
-}
-
 // 1.9.0 Q2a: Japanese had no name detection, so 「同僚の田中が…」 and
 // 「元カレの健太が…」 came back as 田中 / 健太 in 5 of 17 Pro 痛罵 takes and
 // at the same rate in single drafts (bench 11-18). Deliberately narrow, like
@@ -262,8 +247,7 @@ const JA_PERSON_WORDS = ["同僚", "上司", "部長", "課長", "係長", "先�
   "元カノ", "元彼", "元夫", "元妻", "彼氏", "彼女", "夫", "妻", "旦那", "嫁", "兄", "姉", "弟", "妹", "いとこ",
   "ルームメイト", "店長", "大家", "隣人", "義母", "義父", "義姉", "義妹", "クラスメイト", "担任", "部下", "社長",
   "知り合い", "幼なじみ", "幼馴染", "ママ友", "パート"];
-// 1.9.1 P4: a job title after a common surname also marks a name (田中部長が…).
-const JA_HONORIFIC = "(?:さん|くん|君|ちゃん|氏|様|部長|課長|係長|店長|社長|主任|先輩|先生|監督|コーチ)";
+const JA_HONORIFIC = "(?:さん|くん|君|ちゃん|氏|様)";
 const JA_PARTICLE = "(?:が|は|に|を|と|って|から|も|、)";
 const JA_NOT_NAMES = new Set(["資料", "仕事", "発言", "態度", "言葉", "都合", "部屋", "家", "車", "荷物", "手柄", "成果",
   "企画", "提案", "話", "顔", "気持ち", "機嫌", "物", "皿", "服", "弁当", "財布", "お金", "金", "誕生日", "予定", "約束",
@@ -272,31 +256,17 @@ const JA_NOT_NAMES = new Set(["資料", "仕事", "発言", "態度", "言葉", 
   "奥", "娘", "息子", "母", "父", "子供", "親", "旦那", "奥様", "お子", "家族"]);
 // Surnames that are also place names (千葉, 宮崎, 石川, 山口) and the one-character 原 are left out on purpose.
 
-function japaneseSurnames(s) {
-  return JA_SURNAMES.filter((name) => new RegExp(`${name}${JA_HONORIFIC}|${name}${JA_PARTICLE}`).test(s));
-}
 function japaneseNames(s) {
-  return [...new Set([...japaneseSurnames(s), ...japaneseLooseNames(s)])];
-}
-// The person word + の rule (「元カレの健太が」) also reads ordinary nouns as
-// names: 「上司の様子が」, 「部長の調子が」, 「社長の朝礼が」 (12-01 hunt: 様子,
-// 調子, 朝礼, 写真, 実家, 連絡先, 求愛). Its names still trigger the quality
-// retry, as in 1.9.0, but replaceNames leaves them alone unless the model
-// found the same name (looseNames).
-function japaneseLooseNames(s) {
-  const surnames = japaneseSurnames(s);
+  const found = new Set();
+  for (const name of JA_SURNAMES) {
+    if (new RegExp(`${name}${JA_HONORIFIC}|${name}${JA_PARTICLE}`).test(s)) found.add(name);
+  }
   const person = JA_PERSON_WORDS.join("|");
   const re = new RegExp(`(?:${person})の([\u4E00-\u9FFF\u30A0-\u30FF]{1,4}?)(?=${JA_HONORIFIC}|${JA_PARTICLE})`, "g");
-  const found = new Set();
   for (const m of s.matchAll(re)) {
-    if (!JA_NOT_NAMES.has(m[1]) && !JA_PERSON_WORDS.includes(m[1]) && !surnames.includes(m[1])) found.add(m[1]);
+    if (!JA_NOT_NAMES.has(m[1]) && !JA_PERSON_WORDS.includes(m[1])) found.add(m[1]);
   }
   return [...found];
-}
-
-/// Rule-based names that are often ordinary words (see japaneseLooseNames).
-export function looseNames(situation, locale) {
-  return String(locale || "").toLowerCase().startsWith("ja") ? japaneseLooseNames(String(situation || "")) : [];
 }
 
 function chineseNames(s) {
@@ -305,10 +275,6 @@ function chineseNames(s) {
     if (!SURNAMES.has(s[i])) continue;
     const prev = i > 0 ? s[i - 1] : "";
     if (prev && HAN.test(prev) && !NAME_PRECEDERS.has(prev)) continue;
-    // 1.9.1 P4: 「對方總說」 is not a name 方總 (the surname character ends a
-    // common word), and 錢 / 钱 in a vent is money (「錢再不還」「錢不用還」).
-    if (prev && SURNAME_IN_WORD.has(prev + s[i])) continue;
-    if (s[i] === "錢" || s[i] === "钱") continue;
     for (const len of [3, 2]) {
       const name = s.slice(i, i + len);
       const next = s[i + len];
@@ -371,19 +337,12 @@ export function surnameTitles(text, locale, situation = "") {
 
 /// The situation's names that a draft repeats (English: as a whole word),
 /// and, with `titles` (styled drafts only), a detected Chinese name's surname
-/// followed by a title. `extraNames` (1.9.1 P4): names the model found in the
-/// situation (src/names_llm.js), merged by namesFor.
-export function echoedNames(text, locale, situation = "", { titles = false, extraNames = [] } = {}) {
+/// followed by a title.
+export function echoedNames(text, locale, situation = "", { titles = false } = {}) {
   const t = String(text || "");
-  const full = namesFor(situation, locale, extraNames)
-    .filter((n) => (/^[A-Za-z]/.test(n) ? latinWord(n).test(t) : t.includes(n)));
+  const full = situationNames(situation, locale)
+    .filter((n) => (/^[A-Za-z]/.test(n) ? new RegExp(`\\b${n}\\b`).test(t) : t.includes(n)));
   return titles ? [...new Set([...full, ...surnameTitles(t, locale, situation)])] : full;
-}
-
-const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/// A Latin-script name as a whole word ("Jess" not inside "Jessica").
-function latinWord(name, flags = "") {
-  return new RegExp(`(?<![A-Za-z])${escapeRegExp(name)}(?![A-Za-z])`, flags);
 }
 
 /// Remove a name from the situation where the draft uses it to address that
@@ -392,9 +351,9 @@ function latinWord(name, flags = "") {
 /// English, closing a sentence ("Fuck you, Kevin." → "Fuck you."). In those
 /// positions the name is a vocative, so dropping it keeps the sentence whole;
 /// anywhere else the text is left alone (and the quality retry sees the name).
-export function stripNameAddress(text, locale, situation = "", { titles = false, extraNames = [] } = {}) {
+export function stripNameAddress(text, locale, situation = "", { titles = false } = {}) {
   let t = String(text || "");
-  const names = namesFor(situation, locale, extraNames);
+  const names = situationNames(situation, locale);
   for (const name of titles ? [...names, ...surnameTitles(t, locale, situation)] : names) {
     const latin = /^[A-Za-z]/.test(name);
     const lead = (t.match(/^(\s*[「『“"]?)/) || ["", ""])[1];
@@ -406,41 +365,7 @@ export function stripNameAddress(text, locale, situation = "", { titles = false,
         t = lead + (latin ? after[0].toUpperCase() + after.slice(1) : after);
       }
     }
-    if (latin) t = t.replace(new RegExp(`,\\s*${escapeRegExp(name)}(?=\\s*[.!?])`, "g"), "");
-  }
-  return t;
-}
-
-/// 1.9.1 P4: the last step for a name that survived the quality retry (dev
-/// 12-01: 2/84 drafts still named 田中 / 佐々木 after the retry, in production's
-/// code as well). Every name echoedNames finds becomes a generic reference, so
-/// a Vent/Feral draft never carries the person's name. English names are
-/// replaced as whole words, keeping a possessive ("Brenda's" → "that person's").
-/// A one-character Chinese / Japanese name (翔) is never replaced: as a bare
-/// character it is too often part of another word; the retry still sees it.
-/// Neither is a looseNames hit the model did not confirm (「上司の様子が」).
-const NAME_STAND_IN = { hant: "那傢伙", hans: "那家伙", ja: "あいつ", en: "that person" };
-export function replaceNames(text, locale, situation = "", { titles = false, extraNames = [] } = {}) {
-  let t = String(text || "");
-  const code = String(locale || "").toLowerCase();
-  const key = code.startsWith("zh") ? (isTraditionalChinese(locale) ? "hant" : "hans")
-    : code.startsWith("ja") ? "ja" : code.startsWith("ko") ? null : "en";
-  if (!key) return t;
-  const stand = NAME_STAND_IN[key];
-  const loose = looseNames(situation, locale);
-  const names = echoedNames(t, locale, situation, { titles, extraNames })
-    .filter((n) => [...n].length >= 2 && (!loose.includes(n) || (extraNames || []).includes(n)))
-    .sort((a, b) => b.length - a.length);
-  for (const name of names) {
-    if (/^[A-Za-z]/.test(name)) {
-      t = t.replace(latinWord(name, "g"), (m, offset, whole) => {
-        const before = whole.slice(0, offset);
-        const atStart = /^[\s"“‘'(]*$/.test(before) || /[.!?…]["”’')]*\s+["“‘'(]*$/.test(before);
-        return atStart ? stand[0].toUpperCase() + stand.slice(1) : stand;
-      });
-    } else {
-      t = t.split(name).join(stand);
-    }
+    if (latin) t = t.replace(new RegExp(`,\\s*${name}(?=\\s*[.!?])`, "g"), "");
   }
   return t;
 }
@@ -448,11 +373,11 @@ export function replaceNames(text, locale, situation = "", { titles = false, ext
 /// What is wrong with a draft that only a new draft can fix. `titled` lists
 /// the surname + title forms among `names` (always empty without `titles`);
 /// it only adds a clause to the retry nudge, so it is not counted twice.
-export function draftDefects(text, locale, situation = "", { titles = false, extraNames = [] } = {}) {
+export function draftDefects(text, locale, situation = "", { titles = false } = {}) {
   const latin = strayLatin(text, locale, situation);
   const simplified = simplifiedChars(text, locale);
   const repeats = repeatedUnits(text, locale);
-  const names = echoedNames(text, locale, situation, { titles, extraNames });
+  const names = echoedNames(text, locale, situation, { titles });
   const titled = titles ? surnameTitles(text, locale, situation) : [];
   return { latin, simplified, repeats, names, titled, count: latin.length + simplified.length + repeats.length + names.length };
 }

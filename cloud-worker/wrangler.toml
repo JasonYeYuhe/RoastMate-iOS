@@ -114,13 +114,6 @@ PRO_DAILY_LIMIT = "200"
 WEB_DAILY_LIMIT_PER_IP = "8"
 APP_DAILY_LIMIT_PER_IP = "200"
 
-# 1.9.1 P4: one short model call per Vent / Feral request, in parallel with the
-# draft, lists the people named in the situation (src/names_llm.js), so the
-# draft never echoes a name the rule-based detector misses. Same OpenRouter
-# models, same text — no new recipient. "off" (or removing the line) and a
-# deploy turns it off; the rule-based names still apply.
-NAME_EXTRACT = "on"
-
 # OpenRouter referrer + product name so OpenRouter's dashboard shows
 # attribution. Not secret; safe in vars.
 OPENROUTER_REFERER = "https://github.com/JasonYeYuhe/RoastMate-iOS"
