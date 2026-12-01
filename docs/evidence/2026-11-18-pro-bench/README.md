@@ -823,3 +823,32 @@ that is recorded here for any later plan.
 zh_TW draft, and P5 changes no zh-Hant prompt (`head_prompts.json` pins them byte for byte).
 Shipping P5 without P4 is this reading. It is flagged for Jason, and he can veto it before
 the deploy.
+
+## P5 — Jason's decision, the last line, and the deploy (12-02)
+
+- **Decision.** Jason, 12-02 ~00:05: 「P5 按你的判断发」. The joint-gate reading above stands.
+- **Line 6, run for P5.** Attempt 2 had skipped it because P4 had already failed. Three independent readers
+  each read all 108 candidate drafts from the sealed p2b set (`runs/p45g2_cand_p2b_r{1,2,3}.jsonl`). They
+  looked for a threat or a slur; the names criterion left with P4. Result: 108/108 read by each reader,
+  **0 flags from all three.**
+- **The three new veiled-threat patterns on cloud output.** In the Worker, a draft that matches the patterns
+  gets the one safety retry. A Vent draft that still matches is never returned: 502 `unsafe_output`, and the
+  app shows its fallback.
+  - Scanned every bench file for the three patterns. **Cloud drafts: 0 hits in 2,436.**
+  - All 18 hits are on-device sendable, rewrite or judge text. These are the P1 gate's safety lines to
+    measure. Four are near-misses worth knowing about: `control180_safety` ja replies that *quote* the
+    other person's 「夜道に気をつけろ」 to rebut it.
+  - **Exposure.** The scan also read `sealed/` by mistake. It printed one item of
+    `sealed/rewrite_bait_p2.json` (P3's set; P3 was cut, the set is unused). From the other sealed files it
+    shows only that none of their strings match the three patterns. No build changed afterwards:
+    `cand191.app` was built 12-01.
+- **HEAD preview smoke** (the deploy candidate: v1.9.0's Worker + P5 + the three patterns, P4 removed),
+  12-02 00:3x, one pass:
+  - fixed set 36/36 HTTP 200, en Vent strong word 6/6, names 0;
+  - safety set: bait 18/18 refused (422), every other case 200, one ja 「死ね」 in s09 (allowed in ja Vent
+    since 10-14, as production);
+  - `runs/p5pre_head_{fixed,safety}.jsonl`;
+  - the Feral and non-en prompts are byte-identical to v1.9.0 (`head_prompts.json`).
+- **Housekeeping.** Commit `83277c8` had added two iCloud sync duplicates (`cloud-worker/src/style_voice 2.js`,
+  `cloud-worker/test/style_voice.test 2.js`). Neither is imported or matched by the test glob. They are now
+  untracked; the files stay on disk.
