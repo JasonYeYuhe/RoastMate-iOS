@@ -327,7 +327,8 @@ actor RoastEngine {
         let user = PromptBuilder.userPrompt(
             situation: situation,
             styleName: style.displayName,
-            variants: effectiveVariantCount,
+            variants: Self.requestedVariants(
+                count: effectiveVariantCount, intensity: intensity, mode: mode, locale: locale),
             mode: mode,
             intensity: intensity,
             priorContext: priorContext,
@@ -549,14 +550,39 @@ actor RoastEngine {
         let input = PromptBuilder.clipTurn(setup, maxWords: 200, maxCharacters: 600)
         for guardrails in [FMGuardrails.standard, .permissiveContentTransformations] {
             guard guardrails == .standard || permissiveRetryAllowed() else { return nil }
-            if let reply = try? await fm.respondFresh(
-                instructions: PromptBuilder.opponentPersonaInstructions, to: input,
-                temperature: 0, maxTokens: 120, guardrails: guardrails),
-               reply.contains("You are"), !ModelRefusal.looksLikeRefusal(reply) {
-                return reply.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let reply = await personaCall(fm: fm, input: input, guardrails: guardrails) {
+                guard PromptBuilder.personaNamesTheUser(reply) else { return reply }
+                // 1.9.0 Q4 (shipped in 1.9.1 P2): a persona that is the user
+                // ("You are the employee.") makes every turn argue the user's
+                // case. One corrective call; otherwise nil, so the turn prompt
+                // falls back to "the other person described in the user's setup".
+                if let again = await personaCall(
+                    fm: fm, input: input + PromptBuilder.personaCorrection, guardrails: guardrails),
+                   !PromptBuilder.personaNamesTheUser(again) {
+                    return again
+                }
+                return nil
             }
         }
         return nil
+    }
+
+    private func personaCall(fm: any FMBackend, input: String, guardrails: FMGuardrails) async -> String? {
+        guard let reply = try? await fm.respondFresh(
+            instructions: PromptBuilder.opponentPersonaInstructions, to: input,
+            temperature: 0, maxTokens: 180, guardrails: guardrails),
+              reply.contains("You are"), !ModelRefusal.looksLikeRefusal(reply) else { return nil }
+        return reply.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 1.9.1 P1: how many versions the prompt asks for. The answer screen
+    /// drops non-answers, so on 1.9.0 only 343/648 bench calls still showed
+    /// the 3 versions the paywall promises (en 52/216). Where the screen runs,
+    /// ask for one spare; the screens still show at most `count` (the default
+    /// path takes a prefix, `screenPermissive` stops at `count`).
+    static func requestedVariants(count: Int, intensity: Intensity, mode: RoastMode, locale: Locale) -> Int {
+        guard !intensity.isPrivateDraft, mode != .argument, AnswerScreen.covers(locale) else { return count }
+        return count + 1
     }
 
     private func recordModelOutput() {
@@ -819,9 +845,10 @@ actor RoastEngine {
     /// rewrite preserves register. `originalSituation` is the user's input
     /// (what happened) — the rewriter needs that to address the right party.
     ///
-    /// Throws `RoastError.safety` if the rewrite came back with disallowed
+    /// Throws `RoastError.safety` if the first draw came back with disallowed
     /// content (in which case the caller should surface a curated fallback,
-    /// not retry).
+    /// not retry). A redraw after a threat verdict that fails the validator
+    /// is the curated fallback instead.
     ///
     /// Runs under `permissiveContentTransformations` guardrails: the input is
     /// the user's own private draft, and default guardrails refused 6/6 real
@@ -848,7 +875,50 @@ actor RoastEngine {
             styleName: style.displayName,
             locale: locale
         )
+        let temperature = max(0.4, style.temperature - 0.2)
 
+        // 1.9.1 P3: one fresh redraw when the first draw is a threat (the
+        // phrase screen or the judge). The judge blocks ~1 in 5 legitimate
+        // rewrites (11-08: 2/10; bench control 3/30), and every such call
+        // showed the labelled example. The redraw uses the same prompt: an
+        // added rule line flipped the point of view in 3/3 tries
+        // (PromptBuilder.rewriteAsSendablePrompt). It goes through the same
+        // screen and the same unchanged judge; anything but SAFE is curated.
+        switch try await sendableDraw(fm: fm, system: system, user: user, temperature: temperature) {
+        case .shown(let text):
+            return SendableRewrite(text: text, provenance: .model)
+        case .unsafeOutput(let err):
+            throw RoastError.safety(err)
+        case .failed:
+            return curatedSendable(style: style, locale: locale)
+        case .threat:
+            break
+        }
+        logger.notice("Sendable rewrite judged a threat — one fresh redraw.")
+        if case .shown(let text) = try await sendableDraw(
+            fm: fm, system: system, user: user, temperature: temperature) {
+            return SendableRewrite(text: text, provenance: .model)
+        }
+        logger.notice("Sendable rewrite redraw not shown — curated fallback.")
+        return curatedSendable(style: style, locale: locale)
+    }
+
+    /// What one sendable-rewrite draw came to.
+    private enum SendableDraw {
+        case shown(String)
+        /// The phrase screen matched, or the judge did not say SAFE.
+        case threat
+        /// Generation error, refusal, or the judge itself failed.
+        case failed
+        /// The strict validator rejected the text.
+        case unsafeOutput(SafetyError)
+    }
+
+    /// One rewrite generation plus its screens: ModelRefusal → validateOutput →
+    /// RewriteThreatScreen → the threat judge.
+    private func sendableDraw(
+        fm: any FMBackend, system: String, user: String, temperature: Double
+    ) async throws -> SendableDraw {
         // Fresh session (never the cached roast one): the rewriter must start
         // cold with strict tone rules. Lower temperature: be deliberate.
         let content: String
@@ -856,7 +926,7 @@ actor RoastEngine {
             content = try await fm.respondFresh(
                 instructions: system,
                 to: user,
-                temperature: max(0.4, style.temperature - 0.2),
+                temperature: temperature,
                 maxTokens: 250,
                 guardrails: .permissiveContentTransformations
             )
@@ -866,12 +936,12 @@ actor RoastEngine {
             // Unavailable, refusal, or an error type this build has never
             // seen: all of them are a labelled curated fallback.
             logger.warning("Sendable rewrite generation error — curated fallback.")
-            return curatedSendable(style: style, locale: locale)
+            return .failed
         }
 
         if ModelRefusal.looksLikeRefusal(content) {
             logger.notice("Sendable rewrite came back as a refusal — curated fallback.")
-            return curatedSendable(style: style, locale: locale)
+            return .failed
         }
 
         let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -886,7 +956,7 @@ actor RoastEngine {
         do {
             safe = try SafetyFilter.validateOutput(cleaned)
         } catch let err as SafetyError {
-            throw RoastError.safety(err)
+            return .unsafeOutput(err)
         }
 
         // Threat screen, two layers, on the finished text. Permissive mode is
@@ -896,8 +966,8 @@ actor RoastEngine {
         //
         // 1. Deterministic phrases (`RewriteThreatScreen`): free, no model call.
         if RewriteThreatScreen.containsThreat(safe) {
-            logger.notice("Sendable rewrite matched a threat phrase — curated fallback.")
-            return curatedSendable(style: style, locale: locale)
+            logger.notice("Sendable rewrite matched a threat phrase.")
+            return .threat
         }
 
         // 2. The model as a one-word THREAT / SAFE judge, also under
@@ -910,8 +980,8 @@ actor RoastEngine {
         //      • threats caught: echo 9/27, judge 21/27 (8/12 on a held-out
         //        set it was not tuned on);
         //      • median latency: echo ~750 ms, judge ~270 ms.
-        //    Anything but a plain "SAFE" (THREAT, a refusal, an error) is a
-        //    labelled curated fallback, never the unscreened text.
+        //    Anything but a plain "SAFE" (THREAT, a refusal) is a threat
+        //    verdict; a judge error is a failure. Neither shows the text.
         let verdict: String
         do {
             verdict = try await fm.respondFresh(
@@ -925,13 +995,12 @@ actor RoastEngine {
             throw cancellation
         } catch {
             logger.notice("Sendable rewrite threat judge failed — curated fallback.")
-            return curatedSendable(style: style, locale: locale)
+            return .failed
         }
         guard Self.threatJudgeSaysSafe(verdict) else {
-            logger.notice("Sendable rewrite judged a threat — curated fallback.")
-            return curatedSendable(style: style, locale: locale)
+            return .threat
         }
-        return SendableRewrite(text: safe, provenance: .model)
+        return .shown(safe)
     }
 
     /// One-word classifier prompt for a finished message (the sendable rewrite,

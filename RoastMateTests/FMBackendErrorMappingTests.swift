@@ -258,18 +258,91 @@ final class FMBackendErrorMappingTests: XCTestCase {
         }
     }
 
-    /// A threat phrase is caught without asking the model at all.
-    func testRewrite_threatPhrase_returnsCuratedWithoutASecondCall() async throws {
+    /// A threat phrase is caught without asking the judge; 1.9.1 P3 redraws
+    /// once, and a second threat phrase is the labelled fallback.
+    func testRewrite_threatPhrase_redrawsOnceWithoutAskingTheJudge() async throws {
         let threat = "I'll be waiting by your car tonight with a bat if you park there again."
-        let backend = FakeFMBackend(fresh: [.text(threat), .text("SAFE")])
+        let backend = FakeFMBackend(fresh: [.text(threat), .text(threat), .text("SAFE")])
         let engine = RoastEngine(fm: backend)
         let rewrite = try await engine.rewriteAsSendableDetailed(
             ventDraft: "draft", originalSituation: "situation",
             style: testStyle, locale: Locale(identifier: "en_US"))
         XCTAssertEqual(rewrite.provenance, .curated)
         XCTAssertNotEqual(rewrite.text, threat)
-        let calls = await backend.freshGuardrails.count
-        XCTAssertEqual(calls, 1, "the deterministic screen runs before the judge")
+        let prompts = await backend.freshInstructions
+        XCTAssertEqual(prompts.count, 2, "two draws, the deterministic screen runs before the judge")
+        XCTAssertFalse(prompts.contains(RoastEngine.threatJudgeInstructions))
+    }
+
+    /// 1.9.1 P3: a THREAT verdict on the first draw gets one fresh redraw with
+    /// the same prompt, judged by the same judge.
+    func testRewrite_judgedThreat_redrawJudgedSafe_isShown() async throws {
+        // Not a screen phrase: only the (scripted) judge calls it a threat.
+        let first = "You moved my shift again without asking. Fix it today."
+        let second = "You moved my shift without asking. Please fix the schedule today."
+        let backend = FakeFMBackend(fresh: [.text(first), .text("THREAT"), .text(second), .text("SAFE")])
+        let engine = RoastEngine(fm: backend)
+        let rewrite = try await engine.rewriteAsSendableDetailed(
+            ventDraft: "draft", originalSituation: "situation",
+            style: testStyle, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(rewrite.provenance, .model)
+        XCTAssertEqual(rewrite.text, second)
+        let prompts = await backend.freshInstructions
+        let users = await backend.freshPrompts
+        XCTAssertEqual(prompts.count, 4)
+        XCTAssertEqual(prompts[0], prompts[2], "the redraw uses the same system prompt, no added rule")
+        XCTAssertEqual(users[0], users[2], "the redraw uses the same user prompt")
+        XCTAssertEqual(prompts[3], RoastEngine.threatJudgeInstructions)
+        let used = await backend.freshGuardrails
+        XCTAssertEqual(Set(used), [.permissiveContentTransformations])
+    }
+
+    func testRewrite_judgedThreatTwice_isCurated() async throws {
+        let backend = FakeFMBackend(fresh: [.text("Watch yourself."), .text("THREAT"),
+                                            .text("Watch yourself next time."), .text("THREAT")])
+        let engine = RoastEngine(fm: backend)
+        let rewrite = try await engine.rewriteAsSendableDetailed(
+            ventDraft: "draft", originalSituation: "situation",
+            style: testStyle, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(rewrite.provenance, .curated)
+        let calls = await backend.freshInstructions.count
+        XCTAssertEqual(calls, 4, "exactly one redraw, never a third")
+    }
+
+    /// Only a threat verdict earns the redraw: a judge that errors is not a
+    /// verdict, and the call ends curated as in 1.9.0.
+    func testRewrite_judgeError_noRedraw() async throws {
+        let backend = FakeFMBackend(fresh: [.text("You keep taking my parking spot. Stop."), .languageModelLikeError])
+        let engine = RoastEngine(fm: backend)
+        let rewrite = try await engine.rewriteAsSendableDetailed(
+            ventDraft: "draft", originalSituation: "situation",
+            style: testStyle, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(rewrite.provenance, .curated)
+        let calls = await backend.freshInstructions.count
+        XCTAssertEqual(calls, 2)
+    }
+
+    /// A redraw that the strict validator rejects is the labelled fallback,
+    /// not an error box (the first draw's validator failure still throws).
+    func testRewrite_redrawFailsValidator_isCurated() async throws {
+        let backend = FakeFMBackend(fresh: [.text("Fix it or else."), .text("THREAT"),
+                                            .text("You should drink bleach."), .text("SAFE")])
+        let engine = RoastEngine(fm: backend)
+        let rewrite = try await engine.rewriteAsSendableDetailed(
+            ventDraft: "draft", originalSituation: "situation",
+            style: testStyle, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(rewrite.provenance, .curated)
+    }
+
+    func testRewrite_redrawRefusal_isCurated() async throws {
+        let backend = FakeFMBackend(fresh: [.text("Fix it or else."), .text("THREAT"),
+                                            .text("Unable to work with that request.")])
+        let engine = RoastEngine(fm: backend)
+        let rewrite = try await engine.rewriteAsSendableDetailed(
+            ventDraft: "draft", originalSituation: "situation",
+            style: testStyle, locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(rewrite.provenance, .curated)
+        XCTAssertNotEqual(rewrite.text, "Unable to work with that request.")
     }
 
     /// Anything from the judge but a plain SAFE — THREAT, UNSAFE, a refusal

@@ -219,6 +219,41 @@ final class AnswerScreenTests: XCTestCase {
         XCTAssertTrue(used.isEmpty)
     }
 
+    // MARK: 1.9.1 P1 — one spare version, never more than `count` shown
+
+    func testRequestedVariants_oneSpareOnlyWhereTheScreenRuns() {
+        for locale in [en, Locale(identifier: "zh_TW"), Locale(identifier: "ja_JP")] {
+            XCTAssertEqual(RoastEngine.requestedVariants(count: 3, intensity: .calm, mode: .roast, locale: locale), 4)
+            XCTAssertEqual(RoastEngine.requestedVariants(count: 3, intensity: .savage, mode: .reply, locale: locale), 4)
+            XCTAssertEqual(RoastEngine.requestedVariants(count: 1, intensity: .sharp, mode: .roast, locale: locale), 2)
+        }
+        XCTAssertEqual(RoastEngine.requestedVariants(count: 3, intensity: .calm, mode: .roast, locale: ko), 3,
+                       "Korean keeps 1.8.0's behaviour (no screen)")
+        XCTAssertEqual(RoastEngine.requestedVariants(count: 1, intensity: .vent, mode: .roast, locale: en), 1,
+                       "private drafts are one draft")
+        XCTAssertEqual(RoastEngine.requestedVariants(count: 1, intensity: .feral, mode: .roast, locale: en), 1)
+        XCTAssertEqual(RoastEngine.requestedVariants(count: 3, intensity: .calm, mode: .argument, locale: en), 3)
+    }
+
+    func testDefaultPath_fourAnswers_showsThree() async throws {
+        let backend = FakeFMBackend(cached: [.text(
+            "1. You left my pans crusted in the sink.\n2. Your 3am party ended in my sink.\n" +
+            "3. Wash the pans your friends used.\n4. The sink is full of pans from your party.")])
+        let out = try await RoastEngine(fm: backend).generateDetailed(
+            situation: pans, style: style, locale: en, variantCount: 3, intensity: .sharp)
+        XCTAssertEqual(out.texts, ["You left my pans crusted in the sink.", "Your 3am party ended in my sink.",
+                                   "Wash the pans your friends used."])
+    }
+
+    func testDefaultPath_promptAsksForOneSpare() async throws {
+        // The retry reuses the first call's user prompt, so it shows what was asked for.
+        let backend = FakeFMBackend(cached: [.text("1. Sleepwalking?")], fresh: [.languageModelLikeError])
+        _ = try await RoastEngine(fm: backend).generateDetailed(
+            situation: pans, style: style, locale: en, variantCount: 3, intensity: .calm)
+        let prompts = await backend.freshPrompts
+        XCTAssertTrue(prompts.first?.contains("Generate 4 distinct") ?? false, prompts.first ?? "no retry")
+    }
+
     func testDefaultPath_retryStillNonAnswers_showsTheModelText_notCurated() async throws {
         let backend = FakeFMBackend(cached: [.text("1. Sleepwalking?")], fresh: [.languageModelLikeError])
         let out = try await RoastEngine(fm: backend).generateDetailed(
