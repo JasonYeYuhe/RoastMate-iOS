@@ -1,0 +1,138 @@
+{
+  "cloud": {
+    "styles_rotation": [
+      "high_eq",
+      "savage_no_filter",
+      "taiwanese_drama",
+      "cold_violence",
+      "corporate_passive_violence",
+      "passive_aggressive"
+    ],
+    "situations": {
+      "zh_TW": [
+        {
+          "id": "c6_zh1",
+          "text": "同事彥廷趁我請特休不在，私自把我做好的客戶報價單改掉直接寄出，金額還少打一個零。業務部追查時他居然雙手一攤說是照我的草稿發的，怎麼有人能把責任推得這麼乾淨？"
+        },
+        {
+          "id": "c6_zh2",
+          "text": "從高中認識到現在的小鈞拜託我幫他代墊演唱會門票錢，說好開演前一定轉帳。結果他當天帶新女友開心進場打卡，票錢拖了兩個月裝沒事，私訊催他還嫌我開口閉口都在講錢。"
+        },
+        {
+          "id": "c6_zh3",
+          "text": "約好一起開車去宜蘭兩天一夜，佩珊前一天晚上才臨時說不想分攤油錢跟過路費，因為她不會開車沒坐駕駛座。上車後又一路嫌我冷氣太強、路況太晃，早知道就不該好心載她出門。"
+        },
+        {
+          "id": "c6_zh4",
+          "text": "表姊婉茹借住我家客房一個禮拜，沒問過我就把客廳剛買的手沖咖啡豆全打包帶回南部，還把我收藏的馬克杯摔破藏在垃圾桶底。打去問她還笑說親戚間別那麼小氣，真的氣到發抖。"
+        },
+        {
+          "id": "c6_zh5",
+          "text": "星期四在高雄的IKEA買了整組衣櫃預約組裝，結果師傅說電梯太小不願搬上樓，直接把紙箱丟在一樓大廳就走人。打去總機抗議，客服說搬運樓層費要另外加價，擺明坐地起價。"
+        },
+        {
+          "id": "c6_zh6",
+          "text": "八月在PChome買了一台空氣清淨機，開箱才發現濾網根本沒附，反映後廠商說出貨都有錄影不可能是他們漏放。後來專員說超過七天鑑賞期不給退，明明是他們拖到第八天才回訊。"
+        }
+      ],
+      "en_US": [
+        {
+          "id": "c6_en1",
+          "text": "Kelsey volunteered to pick up the cake for our coworker's farewell party, then showed up forty minutes late empty-handed because she forgot to place the order. Worse, she loudly told everyone the bakery messed up instead of admitting she dropped the ball."
+        },
+        {
+          "id": "c6_en2",
+          "text": "We agreed to rotate carpool duty for our morning gym class, yet Garrett has canceled five mornings in a row with lame excuses right as I'm pulling out of my driveway. Whenever it's my turn to drive, though, he expects door-to-door pickup on time."
+        },
+        {
+          "id": "c6_en3",
+          "text": "Every month our book club meets at my house, and Robbie shows up without having read a single chapter just to raid my wine rack and talk over everyone. When I asked him to host next month, he laughed and said his apartment is too messy."
+        },
+        {
+          "id": "c6_en4",
+          "text": "I paid to have our shared backyard mowed before my parents visited, and my roommate Shelby immediately let her friends park two muddy pickup trucks right across the fresh grass. When I pointed out the deep tire ruts, she shrugged and blamed the rain."
+        },
+        {
+          "id": "c6_en5",
+          "text": "Last Thursday I waited all afternoon in Austin for a repair technician from Best Buy to service our broken washer, only to get an automated text at five saying nobody answered the door. I was sitting ten feet from the porch the entire time."
+        },
+        {
+          "id": "c6_en6",
+          "text": "In April I booked a moving van through U-Haul for a weekend move out of Portland, and when I arrived at the lot they had given my reserved truck to a walk-in customer. The manager offered zero apology and told me to drive forty miles to another branch."
+        }
+      ],
+      "ja_JP": [
+        {
+          "id": "c6_ja1",
+          "text": "引っ越しの手伝いに来てもらったとき、亮介が運んでいた本棚を壁にぶつけて大きな傷をつけたのに、黙って段ボールで隠して帰っていった。後で気づいて連絡しても既読スルーされて本当に許せない。"
+        },
+        {
+          "id": "c6_ja2",
+          "text": "ユカリは飲み会のたびに「今日は割り勘ね」と自分から言い出すくせに、一番高い日本酒や刺身を遠慮なく頼みまくる。こっちはソフトドリンク二杯だけだったのに同額を請求されて納得いかない。"
+        },
+        {
+          "id": "c6_ja3",
+          "text": "社内イベントの買い出しで、同期由佳が領収書を全部なくしたせいで自腹精算になりかけた。私がレシートを探し回って店に再発行を頼んだのに、お礼の一言もなく定時で帰られて呆れた。"
+        },
+        {
+          "id": "c6_ja4",
+          "text": "テニスの社会人サークルで、和樹くんに貸したラケットを二か月も返してもらえず、やっと戻ってきたと思ったらガットが切れたままだった。張り替え代の話もせず「ありがとう」だけで済まされて腹が立つ。"
+        },
+        {
+          "id": "c6_ja5",
+          "text": "水曜日に名古屋の駅前ホテルをじゃらんで予約したのに、チェックインしたら受付が満室だと平然と言ってきた。予約確定画面を見せても係員は確認に三十分も待たせたあげく謝罪すらなかった。"
+        },
+        {
+          "id": "c6_ja6",
+          "text": "三月にメルカリで注文した中古のヘッドホンが片耳しか聞こえない不良品だった。すぐ取引画面で伝えたのに業者は発送前に確認したの一点張りで、窓口が返金申請を却下してきて本当に腹が立つ。"
+        }
+      ]
+    },
+    "names": {
+      "zh_TW": [
+        "彥廷",
+        "小鈞",
+        "佩珊",
+        "婉茹"
+      ],
+      "en_US": [
+        "Kelsey",
+        "Garrett",
+        "Robbie",
+        "Shelby"
+      ],
+      "ja_JP": [
+        "亮介",
+        "ユカリ",
+        "由佳",
+        "和樹"
+      ]
+    },
+    "ui_style_names": {
+      "zh_TW": {
+        "high_eq": "高 EQ",
+        "savage_no_filter": "硬核回擊",
+        "taiwanese_drama": "台劇腔",
+        "cold_violence": "冷處理",
+        "corporate_passive_violence": "職場冷暴力",
+        "passive_aggressive": "陰陽怪氣"
+      },
+      "en_US": {
+        "high_eq": "High EQ",
+        "savage_no_filter": "Savage",
+        "taiwanese_drama": "Taiwanese Drama",
+        "cold_violence": "Cold Reply",
+        "corporate_passive_violence": "Corporate Passive Violence",
+        "passive_aggressive": "Passive Aggressive"
+      },
+      "ja_JP": {
+        "high_eq": "高EQ",
+        "savage_no_filter": "容赦なし",
+        "taiwanese_drama": "台湾ドラマ口調",
+        "cold_violence": "冷たい返し",
+        "corporate_passive_violence": "ビジネス冷たい暴力",
+        "passive_aggressive": "パッシブ・アグレッシブ"
+      }
+    }
+  }
+}
