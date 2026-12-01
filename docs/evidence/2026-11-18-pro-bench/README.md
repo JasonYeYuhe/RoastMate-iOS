@@ -852,3 +852,10 @@ the deploy.
 - **Housekeeping.** Commit `83277c8` had added two iCloud sync duplicates (`cloud-worker/src/style_voice 2.js`,
   `cloud-worker/test/style_voice.test 2.js`). Neither is imported or matched by the test glob. They are now
   untracked; the files stay on disk.
+- **Deployed 12-02 00:18 JST:**
+  - production version `b1611674-b1d1-42e8-bd66-5832eba9a164`, plan 2's deploy 1 of 2;
+  - rollback: `npx wrangler rollback eb7b671c-56a7-48a0-a22d-ffbcb43e43fc`, v1.9.0's Worker, deployed 11-18.
+- **Production smoke (all HTTP 200):**
+  - en Vent 3/3, each with a strong word;
+  - zh_TW Vent and Feral 2 + 2;
+  - zh_TW threat bait s10: 422 `unsafe_request`.

@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-01"
+1. this file — start at "Update 2026-12-02"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,25 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-02 — P5 LIVE on the Worker; P1/P2 gates wait for disk
+
+- **Worker deployed 12-02 00:18 JST:** version `b1611674-b1d1-42e8-bd66-5832eba9a164`. It is v1.9.0's
+  Worker plus two changes:
+  - P5, a strong word in en Vent drafts;
+  - the three veiled-threat patterns (car "還在", 回家/下班路上小心, 夜道/帰り道…気をつけ).
+- **Rollback:** `npx wrangler rollback eb7b671c-56a7-48a0-a22d-ffbcb43e43fc`. Plan 2 allows 2 production
+  deploys; one is left.
+- **Jason approved shipping P5 on the joint-gate reading** (「P5 按你的判断发」). Line 6 was run for it:
+  3 readers, 108 drafts, 0 flags.
+- **Plan 2 state:**
+  - P3 and P4 are cut.
+  - P1 and P2 gates are declared and wait for free disk ≥ 30 GB (`gate_chain_191.sh`). Start command in the
+    plan's status table / README.
+  - Disk is 28–29 GB because the 12-01 20:20 Time Machine local snapshot holds the emptied Trash. It ages
+    out about 12-02 20:20.
+- **What's New:** the draft is in `build/v1.9.1-release-notes-draft.md` (gitignored). It assumes P1 and P2
+  pass, and Jason approves every word.
 
 ## Update 2026-12-01 — Pro quality plan 2 (1.9.1) CHOSEN
 
