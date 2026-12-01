@@ -1,85 +1,170 @@
-// 1.9.1 P4: names typed without a surname or a role word (src/postprocess.js
-// englishFirstNames / chineseBareNames / japaneseBareNames).
-import { test } from "node:test";
+// 1.9.1 P4: names the rules miss, found by the model (src/names_llm.js) and
+// merged with the rule-based ones (src/postprocess.js namesFor); a name that
+// survives the quality retry is replaced (replaceNames).
+import { registerHooks } from "node:module";
+import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
-const { situationNames, echoedNames, draftDefects } = await import("../src/postprocess.js");
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === "cloudflare:workers") {
+      return { url: "data:text/javascript,export class DurableObject {}", shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  }
+});
+const { situationNames, namesFor, echoedNames, draftDefects, replaceNames, stripNameAddress } = await import("../src/postprocess.js");
+const { parseExtractedNames, extractNames, NAME_EXTRACT_SYSTEM } = await import("../src/names_llm.js");
+const worker = (await import("../src/index.js")).default;
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; });
 
-test("the four situations that leaked in Q2a gate 2 (11-18) now have their names found", () => {
-  assert.deepEqual(situationNames("臨櫃專員宗翰在幫我辦理掛失印鑑時，竟然大聲覆誦我的身分證字號和存款餘額。", "zh_TW"), ["宗翰"]);
-  assert.deepEqual(situationNames("前男友阿哲分手後到處跟共同朋友說是我劈腿，明明是他自己先搞曖昧被我抓到。", "zh_TW"), ["阿哲"]);
-  assert.deepEqual(situationNames("父の通夜の席で、直樹が親族控室の香典袋を勝手に全部開けて金額を品定めしていた。", "ja_JP"), ["直樹"]);
-  assert.deepEqual(situationNames("Brenda showed up to my grandmother's memorial service in a bright neon dress.", "en_US"), ["Brenda"]);
+// The four production-path leaks of Q2a gate 2 (11-18) and the two of P4 gate 1 (12-01).
+const LEAKS = [
+  ["臨櫃專員宗翰在幫我辦理掛失印鑑時，竟然大聲覆誦我的身分證字號和存款餘額。", "zh_TW", "宗翰"],
+  ["前男友阿哲分手後到處跟共同朋友說是我劈腿，明明是他自己先搞曖昧被我抓到。", "zh_TW", "阿哲"],
+  ["父の通夜の席で、直樹が親族控室の香典袋を勝手に全部開けて金額を品定めしていた。", "ja_JP", "直樹"],
+  ["Brenda showed up to my grandmother's memorial service in a bright neon dress.", "en_US", "Brenda"],
+  ["悠真がバーベキューの買い出しで勝手に高いビールを二ケース入れて、会計で財布を忘れたと言った。", "ja_JP", "悠真"],
+  ["結衣が共有の買い物リストを無断で上書きして、私が作った分が全部消えた。", "ja_JP", "結衣"]
+];
+
+test("the rules alone miss these names; with the model's names they are found, echoed, and counted as a defect", () => {
+  for (const [sit, loc, name] of LEAKS) {
+    assert.ok(!situationNames(sit, loc).includes(name), `${name}: the rules miss it`);
+    assert.deepEqual(namesFor(sit, loc, [name]), [name], name);
+    assert.deepEqual(echoedNames(`${name}真的很誇張`, loc, sit, { extraNames: [name] }), [name], name);
+    assert.equal(draftDefects(`${name}真的很誇張`, loc, sit, { extraNames: [name] }).names.length, 1, name);
+  }
 });
 
-test("a found bare name in a draft is a defect", () => {
-  const sit = "臨櫃專員宗翰在幫我辦理掛失印鑑時，竟然大聲覆誦我的身分證字號。";
-  assert.deepEqual(echoedNames("宗翰你是把個資當廣播在念喔？", "zh_TW", sit), ["宗翰"]);
-  assert.equal(draftDefects("宗翰你是把個資當廣播在念喔？", "zh_TW", sit).names.length, 1);
-  assert.deepEqual(echoedNames("Fuck your ego, Brenda — a neon dress at a memorial?", "en_US",
-    "Brenda showed up to my grandmother's memorial service in a neon dress."), ["Brenda"]);
+test("namesFor keeps only names the situation contains, rule-based ones first, both a full name and its given name", () => {
+  const sit = "我做了兩個禮拜的簡報，同事陳志明在週會上說是他做的。";
+  assert.deepEqual(namesFor(sit, "zh_TW", ["志明", "陳志明", "王小明", "", null, 42]), ["陳志明", "志明"]);
+  assert.deepEqual(namesFor("Jess and Jessica took my charger.", "en_US", ["Jess", "Jessica"]), ["Jess", "Jessica"]);
+  assert.deepEqual(echoedNames("Jessica again.", "en_US", "Jess and Jessica took my charger.", { extraNames: ["Jess", "Jessica"] }), ["Jessica"]);
 });
 
-test("zh: a role word + given name, a clause-initial given name, and 阿X / 小X nicknames", () => {
-  assert.deepEqual(situationNames("同事志豪明明自己把共用資料夾整批刪掉，居然還怪系統。", "zh_TW"), ["志豪"]);
-  assert.deepEqual(situationNames("姑姑美惠今天跑來我家，擅自把我的漫畫丟掉。", "zh_TW"), ["美惠"]);
-  assert.deepEqual(situationNames("高中同學雅婷約我喝咖啡，結果一直推銷。", "zh_TW"), ["雅婷"]);
-  assert.deepEqual(situationNames("雅婷上週跟我借大衣，還回來整片紅酒漬。", "zh_TW"), ["雅婷"]);
-  assert.deepEqual(situationNames("外面下大雨，冠廷明明答應要來接我，結果忘記。", "zh_TW"), ["冠廷"]);
-  assert.deepEqual(situationNames("朋友小美跟我借了五千塊說下個月還，已經半年了。", "zh_TW"), ["小美"]);
-  // A full name is still found by the surname rule, and its given name is not listed twice.
-  assert.deepEqual(situationNames("我做了兩個禮拜的簡報，同事陳志明在週會上說是他做的。", "zh_TW"), ["陳志明"]);
+test("parseExtractedNames: JSON only, names really in the situation, as written there; roles, digits and one-character CJK dropped", () => {
+  const sit = "主管英明，又叫同事冠廷週六加班；tyler 也在群組裡附和。田中さんが笑ってた。";
+  assert.deepEqual(parseExtractedNames('{"names": ["冠廷", "Tyler", "田中さん", "主管", "英明的", "王", "123", "Kevin"]}', sit),
+                   ["冠廷", "tyler", "田中"]);
+  assert.deepEqual(parseExtractedNames('Sure! {"names": ["冠廷"]} hope this helps', sit), ["冠廷"]);
+  for (const junk of ["", "no json", '{"names": "冠廷"}', '{"other": []}', "{not json}"]) {
+    assert.deepEqual(parseExtractedNames(junk, sit), [], junk);
+  }
+  assert.deepEqual(parseExtractedNames('{"names": []}', "老闆思維還停在二十年前。"), []);
 });
 
-test("ja: a clause-initial given name, after a particle, after a person word without の, and with ちゃん / くん", () => {
-  assert.deepEqual(situationNames("大樹は外線電話が鳴っているのにイヤホンで無視している。", "ja_JP"), ["大樹"]);
-  assert.deepEqual(situationNames("久しぶりにお茶しようと美咲に誘われて行ったら、セミナーだった。", "ja_JP"), ["美咲"]);
-  assert.deepEqual(situationNames("後輩ユウキが私の企画を自分の手柄にした。", "ja_JP"), ["ユウキ"]);
-  assert.deepEqual(situationNames("健太くんがまた約束をすっぽかした。", "ja_JP"), ["健太"]);
-  assert.deepEqual(situationNames("ミホちゃんが私の服を勝手に着ていった。", "ja_JP"), ["ミホ"]);
+test("extractNames is off unless NAME_EXTRACT is on, never throws, and asks at temperature 0", async () => {
+  const sent = [];
+  const call = async (args) => { sent.push(args); return { ok: true, text: '{"names": ["宗翰"]}' }; };
+  const env = { OPENROUTER_API_KEY: "k", NAME_EXTRACT: "on" };
+  const sit = LEAKS[0][0];
+  assert.deepEqual(await extractNames({ situation: sit, env: { OPENROUTER_API_KEY: "k" }, models: ["a"], call }), []);
+  assert.equal(sent.length, 0, "off by default");
+  assert.deepEqual(await extractNames({ situation: sit, env, models: ["a"], call }), ["宗翰"]);
+  assert.equal(sent[0].systemPrompt, NAME_EXTRACT_SYSTEM);
+  assert.equal(sent[0].userPrompt, sit);
+  assert.deepEqual(sent[0].extraBody, { temperature: 0, max_tokens: 120 });
+  assert.deepEqual(await extractNames({ situation: sit, env, models: ["a"], call: async () => ({ ok: false, status: 502 }) }), []);
+  assert.deepEqual(await extractNames({ situation: sit, env, models: ["a"], call: async () => { throw new Error("x"); } }), []);
 });
 
-test("en: a first name anywhere, a nickname, and a role + name", () => {
-  assert.deepEqual(situationNames("My coworker keeps CCing the director, and yesterday Derek did it again.", "en_US"), ["Derek"]);
-  assert.deepEqual(situationNames("Jess borrowed my car and returned it on empty.", "en_US"), ["Jess"]);
-  assert.deepEqual(situationNames("My roommate Kevin eats my food.", "en_US"), ["Kevin"]);
-  // A name that is also a word counts mid-sentence, not when it starts a sentence.
-  assert.deepEqual(situationNames("I asked Will to stop, and he laughed.", "en_US"), ["Will"]);
-  assert.deepEqual(situationNames("Will you stop eating my lunch? It happened again.", "en_US"), []);
+test("replaceNames: names the retry left become a stand-in; one-character CJK names and other words are left alone", () => {
+  assert.equal(replaceNames("悠真が勝手に入れた。", "ja_JP", LEAKS[4][0], { extraNames: ["悠真"] }), "あいつが勝手に入れた。");
+  assert.equal(replaceNames("宗翰在營業廳大聲念我的個資，傻眼。", "zh_TW", LEAKS[0][0], { extraNames: ["宗翰"] }),
+               "那傢伙在營業廳大聲念我的個資，傻眼。");
+  assert.equal(replaceNames("宗翰在营业厅大声念我的个资。", "zh_CN", "专员宗翰在帮我办理挂失时大声复诵。", { extraNames: ["宗翰"] }),
+               "那家伙在营业厅大声念我的个资。");
+  const en = LEAKS[3][0];
+  assert.equal(replaceNames("I hate it. Brenda ruined it. Brenda's fault, Brendan's not.", "en_US", en, { extraNames: ["Brenda"] }),
+               "I hate it. That person ruined it. That person's fault, Brendan's not.");
+  assert.equal(replaceNames("翔が悪い。", "ja_JP", "翔が約束を破った。", { extraNames: ["翔"] }), "翔が悪い。");
+  assert.equal(replaceNames("Mary-Jane lied.", "en_US", "Mary-Jane lied to me.", { extraNames: ["Mary-Jane"] }), "That person lied.");
+  assert.equal(replaceNames("老闆的思維還停在二十年前。", "zh_TW", "老闆思維還停在二十年前。", { extraNames: [] }), "老闆的思維還停在二十年前。");
+  assert.equal(replaceNames("다나카가 또 늦었다.", "ko_KR", "다나카가 또 늦었다.", { extraNames: ["다나카"] }), "다나카가 또 늦었다.");
 });
 
-test("no false names: ordinary words that sit where names sit (found while building P4)", () => {
-  const none = [
-    ["我想拒絕專案客戶的要求。對方總說這只是隨手改一下，之後有大案子一定發給我。", "zh_TW"],
-    ["錢再不還，我就把你的機車砸了。", "zh_TW"],
-    ["五千塊借了半年，錢不用還是吧，臉皮是有多厚。", "zh_TW"],
-    ["明明說好輪流倒垃圾，室友每次都說很忙。", "zh_TW"],
-    ["主管在周会上说我的方案不行。", "zh_CN"],
-    ["同事都在加班，只有他準時走。", "zh_TW"],
-    ["ルームメイトが共用のシンクに洗い物を一週間放置して、コバエが湧いた。", "ja_JP"],
-    ["ベランダに干していた洗濯物に、上の階の住人が水を浴びせた。", "ja_JP"],
-    ["ブランドバッグを持ち出し、ワインのシミをつけて返してきた。", "ja_JP"],
-    ["毎回ガソリン代や高速代も払おうとしません。", "ja_JP"],
-    ["お隣さんが落ち葉や小枝を全部うちの敷地に掃き込んできた。", "ja_JP"],
-    ["指導内容が改善されないなら、フロントに担当の変更を申し出る。", "ja_JP"],
-    ["上司が金曜の定時直前に丸投げしてきた。", "ja_JP"],
-    ["Uber charged me twice in Austin on Monday, and Venmo froze my refund.", "en_US"],
-    ["Grace period is over, my landlord says, so I owe a late fee in May.", "en_US"],
-    ["Our team moved the launch from Slack to Zoom without telling me.", "en_US"]
-  ];
-  for (const [s, loc] of none) assert.deepEqual(situationNames(s, loc), [], s);
+test("stripNameAddress uses the model's names too", () => {
+  assert.equal(stripNameAddress("宗翰你是把個資當廣播在念喔？", "zh_TW", LEAKS[0][0], { extraNames: ["宗翰"] }), "你是把個資當廣播在念喔？");
+  assert.equal(stripNameAddress("Fuck your ego, Brenda.", "en_US", LEAKS[3][0], { extraNames: ["Brenda"] }), "Fuck your ego.");
 });
 
-test("a name that survives the retry is replaced by a generic reference (1.9.1 P4 last step)", async () => {
-  const { replaceNames } = await import("../src/postprocess.js");
-  const ja = "二週間かけて作った資料を、同僚の田中が会議で自分の手柄みたいに発表した。";
-  assert.equal(replaceNames("田中が自分の手柄みたいに発表しやがって。", "ja_JP", ja), "あいつが自分の手柄みたいに発表しやがって。");
-  const en = "Brenda showed up to my grandmother's memorial service in a neon dress.";
-  assert.equal(replaceNames("Brenda showed up in neon. I hate Brenda's ego.", "en_US", en),
-               "That person showed up in neon. I hate that person's ego.");
-  assert.equal(replaceNames("Brendan is not her.", "en_US", en), "Brendan is not her.", "whole words only");
-  const zh = "臨櫃專員宗翰在幫我辦理掛失印鑑時，大聲覆誦我的身分證字號。";
-  assert.equal(replaceNames("宗翰在營業廳大聲念我的個資，傻眼。", "zh_TW", zh), "那傢伙在營業廳大聲念我的個資，傻眼。");
-  assert.equal(replaceNames("宗翰在营业厅大声念我的个资。", "zh_CN", "专员宗翰在帮我办理挂失时大声复诵。"), "那家伙在营业厅大声念我的个资。");
-  assert.equal(replaceNames("다나카가 또 늦었다.", "ko_KR", "다나카가 또 늦었다."), "다나카가 또 늦었다.");
-  assert.equal(replaceNames("No names here.", "en_US", en), "No names here.");
+test("the old rules' false names are gone: 對方總說 is not 方總, and 錢 is money", () => {
+  for (const s of ["我想拒絕專案客戶的要求。對方總說這只是隨手改一下。", "錢再不還，我就把你的機車砸了。", "五千塊借了半年，錢不用還是吧。"]) {
+    assert.deepEqual(situationNames(s, "zh_TW"), [], s);
+  }
+});
+
+// --- handler ----------------------------------------------------------------------
+
+function kv() {
+  const m = new Map();
+  return { async get(k) { return m.has(k) ? m.get(k) : null; }, async put(k, v) { m.set(k, v); } };
+}
+function env(extra = {}) {
+  return { OPENROUTER_API_KEY: "test-key", DEFAULT_MODEL: "a/primary", FALLBACK_MODELS: "b/fallback", RATE_LIMITS: kv(),
+           ROAST_MODE_ENABLED: "true", DAILY_LIMIT_PER_DEVICE: "100000", APP_DAILY_LIMIT_PER_IP: "100000", ...extra };
+}
+function stub(reply) {
+  const calls = [];
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push(body);
+    const content = reply(body, calls.length - 1);
+    return new Response(JSON.stringify({ model: "a/primary", choices: [{ message: { content } }] }), {
+      status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  return calls;
+}
+async function vent(body, e) {
+  const req = new Request("https://worker.test/v1/vent", {
+    method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.9" },
+    body: JSON.stringify({ deviceId: "names-test", intensity: "vent", ...body }) });
+  const res = await worker.fetch(req, e, { waitUntil() {} });
+  return { status: res.status, json: await res.json() };
+}
+
+test("handler: with NAME_EXTRACT on, the model's name drives the retry and a name that survives it is replaced", async () => {
+  const [sit] = LEAKS[4];
+  const calls = stub((body) => body.messages[0].content === NAME_EXTRACT_SYSTEM
+    ? '{"names": ["悠真"]}'
+    : "悠真が勝手に高いビールを入れやがって、ほんとムカつく。");
+  const { status, json } = await vent({ situation: sit, locale: "ja_JP" }, env({ NAME_EXTRACT: "on" }));
+  assert.equal(status, 200);
+  assert.ok(!json.text.includes("悠真"), json.text);
+  assert.ok(json.text.includes("あいつ"), json.text);
+  assert.equal(calls.filter((c) => c.messages[0].content === NAME_EXTRACT_SYSTEM).length, 1, "one extraction call");
+  assert.equal(calls.filter((c) => c.messages[0].content !== NAME_EXTRACT_SYSTEM).length, 2, "the draft and its one quality retry");
+  assert.ok(!("names" in json) && !("names_found" in json), "the response carries no names");
+});
+
+test("handler: with NAME_EXTRACT off there is no extraction call, as before 1.9.1", async () => {
+  const calls = stub(() => "結衣がまたリストを上書きしやがって、マジでムカつく。");
+  const { status } = await vent({ situation: LEAKS[5][0], locale: "ja_JP" }, env());
+  assert.equal(status, 200);
+  assert.ok(calls.every((c) => c.messages[0].content !== NAME_EXTRACT_SYSTEM));
+});
+
+test("handler: a failed extraction never fails the request", async () => {
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.messages[0].content === NAME_EXTRACT_SYSTEM) return new Response("boom", { status: 500 });
+    return new Response(JSON.stringify({ model: "a/primary", choices: [{ message: { content: "ほんとムカつく、いい加減にしろ。" } }] }),
+      { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  const { status, json } = await vent({ situation: LEAKS[5][0], locale: "ja_JP" }, env({ NAME_EXTRACT: "on" }));
+  assert.equal(status, 200);
+  assert.ok(json.text.length > 0);
+});
+
+test("the /v1/_names bench hook exists only with BENCH_DEBUG=1", async () => {
+  stub(() => '{"names": ["悠真"]}');
+  const ask = (e) => worker.fetch(new Request("https://worker.test/v1/_names", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ situation: LEAKS[4][0], locale: "ja_JP" }) }), e, { waitUntil() {} });
+  assert.equal((await ask(env({ NAME_EXTRACT: "on" }))).status, 404);
+  const res = await ask(env({ NAME_EXTRACT: "on", BENCH_DEBUG: "1" }));
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { rules: [], model: ["悠真"], names: ["悠真"], raw: '{"names": ["悠真"]}' });
 });
