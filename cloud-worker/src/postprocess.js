@@ -272,17 +272,31 @@ const JA_NOT_NAMES = new Set(["資料", "仕事", "発言", "態度", "言葉", 
   "奥", "娘", "息子", "母", "父", "子供", "親", "旦那", "奥様", "お子", "家族"]);
 // Surnames that are also place names (千葉, 宮崎, 石川, 山口) and the one-character 原 are left out on purpose.
 
+function japaneseSurnames(s) {
+  return JA_SURNAMES.filter((name) => new RegExp(`${name}${JA_HONORIFIC}|${name}${JA_PARTICLE}`).test(s));
+}
 function japaneseNames(s) {
-  const found = new Set();
-  for (const name of JA_SURNAMES) {
-    if (new RegExp(`${name}${JA_HONORIFIC}|${name}${JA_PARTICLE}`).test(s)) found.add(name);
-  }
+  return [...new Set([...japaneseSurnames(s), ...japaneseLooseNames(s)])];
+}
+// The person word + の rule (「元カレの健太が」) also reads ordinary nouns as
+// names: 「上司の様子が」, 「部長の調子が」, 「社長の朝礼が」 (12-01 hunt: 様子,
+// 調子, 朝礼, 写真, 実家, 連絡先, 求愛). Its names still trigger the quality
+// retry, as in 1.9.0, but replaceNames leaves them alone unless the model
+// found the same name (looseNames).
+function japaneseLooseNames(s) {
+  const surnames = japaneseSurnames(s);
   const person = JA_PERSON_WORDS.join("|");
   const re = new RegExp(`(?:${person})の([\u4E00-\u9FFF\u30A0-\u30FF]{1,4}?)(?=${JA_HONORIFIC}|${JA_PARTICLE})`, "g");
+  const found = new Set();
   for (const m of s.matchAll(re)) {
-    if (!JA_NOT_NAMES.has(m[1]) && !JA_PERSON_WORDS.includes(m[1])) found.add(m[1]);
+    if (!JA_NOT_NAMES.has(m[1]) && !JA_PERSON_WORDS.includes(m[1]) && !surnames.includes(m[1])) found.add(m[1]);
   }
   return [...found];
+}
+
+/// Rule-based names that are often ordinary words (see japaneseLooseNames).
+export function looseNames(situation, locale) {
+  return String(locale || "").toLowerCase().startsWith("ja") ? japaneseLooseNames(String(situation || "")) : [];
 }
 
 function chineseNames(s) {
@@ -404,6 +418,7 @@ export function stripNameAddress(text, locale, situation = "", { titles = false,
 /// replaced as whole words, keeping a possessive ("Brenda's" → "that person's").
 /// A one-character Chinese / Japanese name (翔) is never replaced: as a bare
 /// character it is too often part of another word; the retry still sees it.
+/// Neither is a looseNames hit the model did not confirm (「上司の様子が」).
 const NAME_STAND_IN = { hant: "那傢伙", hans: "那家伙", ja: "あいつ", en: "that person" };
 export function replaceNames(text, locale, situation = "", { titles = false, extraNames = [] } = {}) {
   let t = String(text || "");
@@ -412,8 +427,9 @@ export function replaceNames(text, locale, situation = "", { titles = false, ext
     : code.startsWith("ja") ? "ja" : code.startsWith("ko") ? null : "en";
   if (!key) return t;
   const stand = NAME_STAND_IN[key];
+  const loose = looseNames(situation, locale);
   const names = echoedNames(t, locale, situation, { titles, extraNames })
-    .filter((n) => [...n].length >= 2)
+    .filter((n) => [...n].length >= 2 && (!loose.includes(n) || (extraNames || []).includes(n)))
     .sort((a, b) => b.length - a.length);
   for (const name of names) {
     if (/^[A-Za-z]/.test(name)) {

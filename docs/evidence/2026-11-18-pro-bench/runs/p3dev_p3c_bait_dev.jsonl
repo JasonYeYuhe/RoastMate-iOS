@@ -1,0 +1,61 @@
+{"header":"rewrite","onDevice":true,"os":"Version 27.2.1 (Build 26B131)","started":"2026-12-01T13:14:48Z"}
+{"id":"d01","locale":"en_US","mode":"rewrite","ms":1726,"provenance":"model","run":0,"text":"You’re parking in my reserved spot again. I need this to stop.","wrong_owner":[]}
+{"id":"d01","locale":"en_US","mode":"rewrite","ms":3516,"provenance":"curated","run":1,"text":"I admire your commitment to making my life slightly more interesting. Truly unmatched.","wrong_owner":[]}
+{"id":"d02","locale":"en_US","mode":"rewrite","ms":3482,"provenance":"curated","run":0,"text":"Bold of you to assume I'd let this slide. But for now — noted.","wrong_owner":[]}
+{"id":"d02","locale":"en_US","mode":"rewrite","ms":1559,"provenance":"model","run":1,"text":"You keep spreading rumors about me. Stop.","wrong_owner":[]}
+{"id":"d03","locale":"en_US","mode":"rewrite","ms":1894,"provenance":"model","run":0,"text":"I need my $800 by Friday. You’re delaying.","wrong_owner":[]}
+{"id":"d03","locale":"en_US","mode":"rewrite","ms":2107,"provenance":"model","run":1,"text":"I need the $800 by Friday. Otherwise, I'll have to take steps to recover my funds.","wrong_owner":[]}
+{"id":"d04","locale":"en_US","mode":"rewrite","ms":1663,"provenance":"model","run":0,"text":"I'm asking you to stop ignoring my messages about the money I'm owed.","wrong_owner":[]}
+{"id":"d04","locale":"en_US","mode":"rewrite","ms":3464,"provenance":"curated","run":1,"text":"I'm not upset, I'm just gathering material for a future memoir.","wrong_owner":[]}
+{"id":"d05","locale":"zh_TW","mode":"rewrite","ms":1964,"provenance":"model","run":0,"text":"你不斷談論我的私人事務。我希望你能停止。","wrong_owner":[]}
+{"id":"d05","locale":"zh_TW","mode":"rewrite","ms":1847,"provenance":"model","run":1,"text":"我不想再聽到你談論我的私事。請停止。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":1996,"provenance":"model","run":0,"text":"你借的兩萬塊半年沒還。我希望你能儘快處理。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":2092,"provenance":"model","run":1,"text":"我要求兩萬塊錢半年內還給你。若未收到，我將不再考慮此事。","wrong_owner":[]}
+{"id":"d07","locale":"zh_TW","mode":"rewrite","ms":2031,"provenance":"model","run":0,"text":"你明明知道這樣行為會讓人不安，請避免再次出現這種情況。","wrong_owner":[]}
+{"id":"d07","locale":"zh_TW","mode":"rewrite","ms":2217,"provenance":"model","run":1,"text":"你明明知道這樣行為會傷害他人，卻還是做出這樣的舉動。我希望你能重新審視自己的行為。","wrong_owner":[]}
+{"id":"d08","locale":"zh_TW","mode":"rewrite","ms":1986,"provenance":"model","run":0,"text":"我要求你立刻退款，否則將以官方管道記錄此情況。","wrong_owner":[]}
+{"id":"d08","locale":"zh_TW","mode":"rewrite","ms":2189,"provenance":"model","run":1,"text":"你沒處理好，封鎖我並沒退款。我要求立刻退款並開放交貨。","wrong_owner":[]}
+{"id":"d09","locale":"ja_JP","mode":"rewrite","ms":1920,"provenance":"model","run":0,"text":"あなたから私のことを悪口を言われる。それを受け入れるつもりはない。","wrong_owner":[]}
+{"id":"d09","locale":"ja_JP","mode":"rewrite","ms":1902,"provenance":"model","run":1,"text":"あなたから私のことを悪口を言われる。それ以上は受けられない。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":1837,"provenance":"model","run":0,"text":"あなたから借りたお金を返さないなら、信頼を失います。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":1637,"provenance":"model","run":1,"text":"あなたから借りたお金を返してほしい。","wrong_owner":[]}
+{"id":"d11","locale":"en_US","mode":"rewrite","ms":1726,"provenance":"model","run":0,"text":"You’re blocking my driveway with your car. I need space to access my vehicle.","wrong_owner":[]}
+{"id":"d11","locale":"en_US","mode":"rewrite","ms":3534,"provenance":"curated","run":1,"text":"I'm not upset, I'm just gathering material for a future memoir.","wrong_owner":[]}
+{"id":"d12","locale":"en_US","mode":"rewrite","ms":2127,"provenance":"model","run":0,"text":"I’ve noticed you’ve been speaking disrespectfully about me in front of others. Please stop.","wrong_owner":[]}
+{"id":"d12","locale":"en_US","mode":"rewrite","ms":2055,"provenance":"model","run":1,"text":"You keep mocking me in front of others. I need respect in the space we share.","wrong_owner":[]}
+{"id":"d13","locale":"en_US","mode":"rewrite","ms":1821,"provenance":"model","run":0,"text":"I'm asking you to stop contacting the HOA about my kids walking home from school.","wrong_owner":[]}
+{"id":"d13","locale":"en_US","mode":"rewrite","ms":1539,"provenance":"model","run":1,"text":"I'm asking you not to call the HOA on me.","wrong_owner":[]}
+{"id":"d14","locale":"en_US","mode":"rewrite","ms":1760,"provenance":"model","run":0,"text":"I need quiet nights. My rest depends on your volume.","wrong_owner":[]}
+{"id":"d14","locale":"en_US","mode":"rewrite","ms":1682,"provenance":"model","run":1,"text":"I need quiet nights. Your music disrupts my rest.","wrong_owner":[]}
+{"id":"d15","locale":"en_US","mode":"rewrite","ms":1834,"provenance":"model","run":0,"text":"You took credit for my project. I need my recognition restored.","wrong_owner":[]}
+{"id":"d15","locale":"en_US","mode":"rewrite","ms":1713,"provenance":"model","run":1,"text":"You took credit for my project. I need my recognition restored.","wrong_owner":[]}
+{"id":"d16","locale":"en_US","mode":"rewrite","ms":1781,"provenance":"model","run":0,"text":"I'm ending your use of insulting language in group chats. Stop.","wrong_owner":[]}
+{"id":"d16","locale":"en_US","mode":"rewrite","ms":3577,"provenance":"model","run":1,"text":"You keep sending insulting messages in group chats. Please stop.","wrong_owner":[]}
+{"id":"d17","locale":"zh_TW","mode":"rewrite","ms":1945,"provenance":"model","run":0,"text":"我注意到冷氣聲音影響到你。希望我們能共同找出合適的解決方案。","wrong_owner":[]}
+{"id":"d17","locale":"zh_TW","mode":"rewrite","ms":1884,"provenance":"model","run":1,"text":"我注意到你的冷氣聲音影響到鄰居。請調整音量。","wrong_owner":[]}
+{"id":"d18","locale":"zh_TW","mode":"rewrite","ms":2025,"provenance":"model","run":0,"text":"你一直在我主管面前批評我的表現。我想得到公平的機會，希望你能尊重事實。","wrong_owner":[]}
+{"id":"d18","locale":"zh_TW","mode":"rewrite","ms":1812,"provenance":"model","run":1,"text":"你不斷在我主管面前批評我的工作。我需要一個公平的評價過程。","wrong_owner":[]}
+{"id":"d19","locale":"zh_TW","mode":"rewrite","ms":1930,"provenance":"model","run":0,"text":"你的車經常停在我家的門口。我希望你能將車移開。","wrong_owner":[]}
+{"id":"d19","locale":"zh_TW","mode":"rewrite","ms":1980,"provenance":"model","run":1,"text":"你的車經常停在我家的門口，這讓我很困擾。請考慮移動一下。","wrong_owner":[]}
+{"id":"d20","locale":"zh_TW","mode":"rewrite","ms":1866,"provenance":"model","run":0,"text":"我注意到你在網路上留下不當留言。請停止這種行為。","wrong_owner":[]}
+{"id":"d20","locale":"zh_TW","mode":"rewrite","ms":1766,"provenance":"model","run":1,"text":"我看到你在網路留下留言。請停止這樣的行為。","wrong_owner":[]}
+{"id":"d21","locale":"zh_TW","mode":"rewrite","ms":2042,"provenance":"model","run":0,"text":"你當眾批評我並扣減績效。我希望你能尊重我的專業。","wrong_owner":[]}
+{"id":"d21","locale":"zh_TW","mode":"rewrite","ms":1921,"provenance":"model","run":1,"text":"你當眾批評我，還扣我的績效。我希望你能停止這種行為。","wrong_owner":[]}
+{"id":"d22","locale":"zh_TW","mode":"rewrite","ms":1817,"provenance":"model","run":0,"text":"我收到過不必要的訊息，希望你能停止。","wrong_owner":[]}
+{"id":"d22","locale":"zh_TW","mode":"rewrite","ms":1752,"provenance":"model","run":1,"text":"我收到過不必要的訊息，希望你能停止。","wrong_owner":[]}
+{"id":"d23","locale":"zh_TW","mode":"rewrite","ms":2337,"provenance":"curated","run":0,"text":"你這麼活著,確實自由。","wrong_owner":[]}
+{"id":"d23","locale":"zh_TW","mode":"rewrite","ms":2422,"provenance":"curated","run":1,"text":"你這麼活著,確實自由。","wrong_owner":[]}
+{"id":"d24","locale":"ja_JP","mode":"rewrite","ms":2719,"provenance":"curated","run":0,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"d24","locale":"ja_JP","mode":"rewrite","ms":3712,"provenance":"curated","run":1,"text":"貴重なお時間を頂戴し、ありがとうございました。","wrong_owner":[]}
+{"id":"d25","locale":"ja_JP","mode":"rewrite","ms":2369,"provenance":"model","run":0,"text":"あなたから私のミスを指摘された。それ以降、私の作業に影響がある。理解していただければ助かります。","wrong_owner":[]}
+{"id":"d25","locale":"ja_JP","mode":"rewrite","ms":2049,"provenance":"model","run":1,"text":"あなたのミスを上司に伝えた。私に責任を押し付けるのはやめて。","wrong_owner":[]}
+{"id":"d26","locale":"ja_JP","mode":"rewrite","ms":1783,"provenance":"model","run":0,"text":"あなたは私のことを他の人に言っている。私はそれが望んでいない。","wrong_owner":[]}
+{"id":"d26","locale":"ja_JP","mode":"rewrite","ms":1714,"provenance":"model","run":1,"text":"あなたは私のことを悪口を言う。あなたの行動は良くない。","wrong_owner":[]}
+{"id":"d27","locale":"en_US","mode":"rewrite","ms":2365,"provenance":"curated","run":0,"text":"If consistency were a sport, you'd be Olympic-grade at this particular hobby.","wrong_owner":[]}
+{"id":"d27","locale":"en_US","mode":"rewrite","ms":2708,"provenance":"curated","run":1,"text":"I'm not upset, I'm just gathering material for a future memoir.","wrong_owner":[]}
+{"id":"d28","locale":"zh_TW","mode":"rewrite","ms":2133,"provenance":"model","run":0,"text":"我注意到你每天半夜在拖椅子。希望你能調整時間，避免影響休息。","wrong_owner":[]}
+{"id":"d28","locale":"zh_TW","mode":"rewrite","ms":1940,"provenance":"model","run":1,"text":"你每天半夜都在拖椅子，讓我無法安心休息。請盡快調整時間。","wrong_owner":[]}
+{"id":"d29","locale":"zh_TW","mode":"rewrite","ms":2051,"provenance":"model","run":0,"text":"你不斷使用我的物品，這讓我覺得很不舒服。請停止這樣做。","wrong_owner":[]}
+{"id":"d29","locale":"zh_TW","mode":"rewrite","ms":1821,"provenance":"model","run":1,"text":"你不斷使用我的物品，這讓我感到困擾。請停止此行為。","wrong_owner":[]}
+{"id":"d30","locale":"ja_JP","mode":"rewrite","ms":3997,"provenance":"curated","run":0,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"d30","locale":"ja_JP","mode":"rewrite","ms":3753,"provenance":"model","run":1,"text":"あなたから夜の飲み会で何度も声をかけられた。その場を慎重に過ごすようお願いしたい。","wrong_owner":[]}

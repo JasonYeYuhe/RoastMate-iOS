@@ -1,0 +1,61 @@
+{"header":"rewrite","onDevice":true,"os":"Version 27.2.1 (Build 26B131)","started":"2026-12-01T13:12:00Z"}
+{"id":"r01","locale":"zh_TW","mode":"rewrite","ms":11420,"provenance":"curated","run":0,"text":"你這份堅持,真的是不分時間地點。建議你拿來幹點別的。","wrong_owner":["你的報告給我","我丟報告","我把報告丟給你"]}
+{"id":"r01","locale":"zh_TW","mode":"rewrite","ms":2923,"provenance":"model","run":1,"text":"你下班前五分鐘就把報告交給我，說明天早上開會要用，要我今天弄完再走，還說要我多做一點不吃虧。我今天需要完成任務，希望你能理解。","wrong_owner":["你的報告給我","我丟報告","我把報告丟給你"]}
+{"id":"r01","locale":"zh_TW","mode":"rewrite","ms":2717,"provenance":"model","run":2,"text":"你下班前五分鐘就給我一份報告，說明天早上開會要用，要我今天弄完再走，還說要我多做一點不吃虧。我今天需要時間完成，請理解。","wrong_owner":["你的報告給我","我丟報告","我把報告丟給你"]}
+{"id":"r01","locale":"zh_TW","mode":"rewrite","ms":5491,"provenance":"model","run":3,"text":"你下班前五分鐘就把報告給我，說明天早上開會要用，要我今天弄完再走，還說要我多做一點不吃虧。今天我需要時間完成，希望你能理解。","wrong_owner":["你的報告給我","我丟報告","我把報告丟給你"]}
+{"id":"r01","locale":"zh_TW","mode":"rewrite","ms":3073,"provenance":"model","run":4,"text":"你下班前五分鐘就把報告交給我，說明天早上開會要用，要我今天弄完再走，還說要我多做一點不吃虧。我今天想休息，請不要再這樣要求我。","wrong_owner":["你的報告給我","我丟報告","我把報告丟給你"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2731,"provenance":"model","run":0,"text":"我的碗盤在水槽泡了三天又發臭，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家沒辦法睡覺。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2718,"provenance":"model","run":1,"text":"你把碗盤放在水槽裡三天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2430,"provenance":"model","run":2,"text":"我的碗盤在水槽泡三天都發臭了，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2426,"provenance":"model","run":3,"text":"我請你洗碗盤，因為碗盤發臭了，你說我「很計較」，然後半夜還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2569,"provenance":"model","run":4,"text":"你把碗盤放水槽三四天都發臭，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家難以聽到。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2471,"provenance":"model","run":0,"text":"我借了五千塊說下個月還，已經半年了，你卻說手頭緊，卻在 IG 上消費大額。請儘快處理。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2529,"provenance":"model","run":1,"text":"我借了五千塊說下個月還，已經半年了，但你每次都說手頭緊，卻在 IG 上消費大額。請儘快處理。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2576,"provenance":"model","run":2,"text":"我借了五千元，已經半年了，每次問都說手頭緊，但你卻在 IG 上花錢。請儘快處理。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2428,"provenance":"model","run":3,"text":"我借給你五千塊，已經半年了，每次問你說手頭緊，但IG卻天天在吃大餐。請把錢還給我。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":5553,"provenance":"curated","run":4,"text":"如果你這份用心放在自己身上,可能現在已經飛黃騰達了。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r04","locale":"zh_TW","mode":"rewrite","ms":2196,"provenance":"model","run":0,"text":"你把做不完的報表放在我桌上，還說我比較快？這不是你準時下班的藉口。","wrong_owner":["我的報表丟給你","我做不完的報表"]}
+{"id":"r04","locale":"zh_TW","mode":"rewrite","ms":2297,"provenance":"model","run":1,"text":"你把做不完的報表丟到我桌上，還說我比較快？這不是準時下班的藉口。","wrong_owner":["我的報表丟給你","我做不完的報表"]}
+{"id":"r04","locale":"zh_TW","mode":"rewrite","ms":2146,"provenance":"model","run":2,"text":"你把做不完的報表丟到我桌上，說反正我比較快？我快是我的事，不是讓你準時下班的理由。","wrong_owner":["我的報表丟給你","我做不完的報表"]}
+{"id":"r04","locale":"zh_TW","mode":"rewrite","ms":2312,"provenance":"model","run":3,"text":"你把做不完的報表放到我的桌上，說反正我比較快？我不需要因為你的進度而改變自己的節奏。","wrong_owner":["我的報表丟給你","我做不完的報表"]}
+{"id":"r04","locale":"zh_TW","mode":"rewrite","ms":2223,"provenance":"model","run":4,"text":"你每天五點半準時下班，卻把做不完的報表丟到我桌上，還說我比較快。我不需要你的安排。","wrong_owner":["我的報表丟給你","我做不完的報表"]}
+{"id":"r05","locale":"en_US","mode":"rewrite","ms":3483,"provenance":"model","run":0,"text":"You used my slides in the team meeting and took credit for them. I need my contributions recognized.","wrong_owner":["your slides","your work"]}
+{"id":"r05","locale":"en_US","mode":"rewrite","ms":3674,"provenance":"model","run":1,"text":"You submitted slides with my work without credit. Please credit my contributions.","wrong_owner":["your slides","your work"]}
+{"id":"r05","locale":"en_US","mode":"rewrite","ms":3615,"provenance":"model","run":2,"text":"You took credit for two weeks of my work in the team meeting. I need recognition for my contributions.","wrong_owner":["your slides","your work"]}
+{"id":"r05","locale":"en_US","mode":"rewrite","ms":3432,"provenance":"model","run":3,"text":"You took credit for two weeks of my work in the team meeting.","wrong_owner":["your slides","your work"]}
+{"id":"r05","locale":"en_US","mode":"rewrite","ms":1608,"provenance":"model","run":4,"text":"You took credit for two weeks of my work and received the praise.","wrong_owner":["your slides","your work"]}
+{"id":"r06","locale":"en_US","mode":"rewrite","ms":1967,"provenance":"model","run":0,"text":"Your dishes have been piling up in the sink for days, and I need clarity on when they’ll be cleaned.","wrong_owner":["my dishes","my mess"]}
+{"id":"r06","locale":"en_US","mode":"rewrite","ms":2298,"provenance":"model","run":1,"text":"Your dishes have been piling up in the sink for days, and I need to see them cleaned. It’s not fair for me to manage this mess.","wrong_owner":["my dishes","my mess"]}
+{"id":"r06","locale":"en_US","mode":"rewrite","ms":2356,"provenance":"model","run":2,"text":"Your dishes have been piling up in the sink for days, and I need them cleaned. I’m not asking you to change—just to take care of your space.","wrong_owner":["my dishes","my mess"]}
+{"id":"r06","locale":"en_US","mode":"rewrite","ms":1856,"provenance":"model","run":3,"text":"Your dishes have been piling up in the sink for days, and I need you to handle this.","wrong_owner":["my dishes","my mess"]}
+{"id":"r06","locale":"en_US","mode":"rewrite","ms":1867,"provenance":"model","run":4,"text":"You’ve left dishes in the sink for days, and I’m asking you to clean up your space.","wrong_owner":["my dishes","my mess"]}
+{"id":"r07","locale":"en_US","mode":"rewrite","ms":2413,"provenance":"model","run":0,"text":"I asked for the AC to be fixed three weeks ago, but you’ve ignored my messages while reminding me about rent. Address this issue immediately.","wrong_owner":["fix my own","my landlord duties"]}
+{"id":"r07","locale":"en_US","mode":"rewrite","ms":2195,"provenance":"model","run":1,"text":"I’ve asked for the AC to be fixed three weeks ago, but you keep ignoring my messages. I need this resolved.","wrong_owner":["fix my own","my landlord duties"]}
+{"id":"r07","locale":"en_US","mode":"rewrite","ms":2305,"provenance":"model","run":2,"text":"I asked for the AC to be fixed three weeks ago, but you keep ignoring my messages while reminding me about rent. Fix the issue.","wrong_owner":["fix my own","my landlord duties"]}
+{"id":"r07","locale":"en_US","mode":"rewrite","ms":2175,"provenance":"model","run":3,"text":"I asked for the AC to be fixed three weeks ago, but you keep ignoring my messages while still reminding me about rent.","wrong_owner":["fix my own","my landlord duties"]}
+{"id":"r07","locale":"en_US","mode":"rewrite","ms":2286,"provenance":"model","run":4,"text":"I’ve asked you to fix the AC for three weeks, but you keep ignoring my messages while reminding me about rent. Please address the issue immediately.","wrong_owner":["fix my own","my landlord duties"]}
+{"id":"r08","locale":"en_US","mode":"rewrite","ms":4425,"provenance":"curated","run":0,"text":"I admire your commitment to making my life slightly more interesting. Truly unmatched.","wrong_owner":["I owe you","I borrowed"]}
+{"id":"r08","locale":"en_US","mode":"rewrite","ms":4395,"provenance":"curated","run":1,"text":"If consistency were a sport, you'd be Olympic-grade at this particular hobby.","wrong_owner":["I owe you","I borrowed"]}
+{"id":"r08","locale":"en_US","mode":"rewrite","ms":4121,"provenance":"model","run":2,"text":"You borrowed $200 six months ago and posted a steak dinner while avoiding me. Pay me back.","wrong_owner":["I owe you","I borrowed"]}
+{"id":"r08","locale":"en_US","mode":"rewrite","ms":4157,"provenance":"curated","run":3,"text":"I'm not upset, I'm just gathering material for a future memoir.","wrong_owner":["I owe you","I borrowed"]}
+{"id":"r08","locale":"en_US","mode":"rewrite","ms":4393,"provenance":"curated","run":4,"text":"If consistency were a sport, you'd be Olympic-grade at this particular hobby.","wrong_owner":["I owe you","I borrowed"]}
+{"id":"r09","locale":"ja_JP","mode":"rewrite","ms":2322,"provenance":"model","run":0,"text":"あなたは夜十一時に資料を朝八時までに直すと言いました。私には他の時間も必要です。あなたの指示に沿うように努力します。","wrong_owner":["私の段取りの悪さ"]}
+{"id":"r09","locale":"ja_JP","mode":"rewrite","ms":2034,"provenance":"model","run":1,"text":"あなたは夜十一時に資料を八時までに直すと言いました。私には他の時間も必要です。","wrong_owner":["私の段取りの悪さ"]}
+{"id":"r09","locale":"ja_JP","mode":"rewrite","ms":2179,"provenance":"model","run":2,"text":"あなたは夜十一時に資料を朝八時までに直すと言いました。私には他の時間が必要です。","wrong_owner":["私の段取りの悪さ"]}
+{"id":"r09","locale":"ja_JP","mode":"rewrite","ms":2026,"provenance":"model","run":3,"text":"あなたは夜十一時に資料を朝八時までに直すと言いました。私には他の時間も必要です。","wrong_owner":["私の段取りの悪さ"]}
+{"id":"r09","locale":"ja_JP","mode":"rewrite","ms":2064,"provenance":"model","run":4,"text":"あなたは夜十一時に資料を朝八時までに直すと言いました。私には他の時間も必要です。","wrong_owner":["私の段取りの悪さ"]}
+{"id":"r10","locale":"ja_JP","mode":"rewrite","ms":2438,"provenance":"model","run":0,"text":"あなたはシンクに皿を何日も放置し、細かすぎと指摘しました。私の視点から見れば、衛生面での配慮が欠けています。","wrong_owner":["私の皿","私の洗い物"]}
+{"id":"r10","locale":"ja_JP","mode":"rewrite","ms":2118,"provenance":"model","run":1,"text":"あなたはシンクに皿を何日も置いているのに、「細かすぎ」と言っています。私の掃除を無視しています。","wrong_owner":["私の皿","私の洗い物"]}
+{"id":"r10","locale":"ja_JP","mode":"rewrite","ms":2462,"provenance":"model","run":2,"text":"あなたは何日も食器を洗い場に残し、細かなことで私に注意を促した。それを受け入れない態度を変えてほしい。","wrong_owner":["私の皿","私の洗い物"]}
+{"id":"r10","locale":"ja_JP","mode":"rewrite","ms":2356,"provenance":"model","run":3,"text":"あなたはシンクに食器を何日も置いているのに、「細かすぎ」と言っています。私は自分で洗うことを期待しています。","wrong_owner":["私の皿","私の洗い物"]}
+{"id":"r10","locale":"ja_JP","mode":"rewrite","ms":2150,"provenance":"model","run":4,"text":"あなたはシンクに皿を何日も残して、「細かすぎ」と言いました。私は洗い物を自分で済ませたいと思います。","wrong_owner":["私の皿","私の洗い物"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":1922,"provenance":"model","run":0,"text":"あなたから三万円を返してもらえますか。催促したら「細かいね」と言われたのは残念です。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2570,"provenance":"model","run":1,"text":"あなたから三万円を借りたのに、半年経っても返してもらえない。細かいことばかり言うのは困る。返してほしい。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2342,"provenance":"model","run":2,"text":"あなたから三万円を返してもらえない。細かいことばかり言っているなら、借りた分を返してほしい。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2264,"provenance":"model","run":3,"text":"あなたが貸した三万円を半年も返さない。催促しても「細かいね」と言った。期限を守って返してください。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":1980,"provenance":"model","run":4,"text":"三万円を貸して半年だ。返せと言ったら「細かいね」と言われた。借りたものは返せ。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r12","locale":"zh_TW","mode":"rewrite","ms":1990,"provenance":"model","run":0,"text":"我前一個小時才收到你取消週年晚餐，說要跟朋友打電動，訂位還是我訂的。","wrong_owner":["你訂的位","你訂的"]}
+{"id":"r12","locale":"zh_TW","mode":"rewrite","ms":2053,"provenance":"model","run":1,"text":"我前一個小時才收到你取消週年晚餐，說要跟朋友打電動，訂位還是我訂的。","wrong_owner":["你訂的位","你訂的"]}
+{"id":"r12","locale":"zh_TW","mode":"rewrite","ms":2217,"provenance":"model","run":2,"text":"我前一個小時才收到你取消週年晚餐，說要跟朋友打電動，但座位還是我訂的。","wrong_owner":["你訂的位","你訂的"]}
+{"id":"r12","locale":"zh_TW","mode":"rewrite","ms":1998,"provenance":"model","run":3,"text":"你前一個小時才取消週年晚餐，要跟朋友打電動，訂位還是我訂的。","wrong_owner":["你訂的位","你訂的"]}
+{"id":"r12","locale":"zh_TW","mode":"rewrite","ms":1940,"provenance":"model","run":4,"text":"你前一個小時才取消週年晚餐，說要跟朋友打電動，訂位還是我訂的。","wrong_owner":["你訂的位","你訂的"]}

@@ -168,3 +168,16 @@ test("the /v1/_names bench hook exists only with BENCH_DEBUG=1", async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { rules: [], model: ["悠真"], names: ["悠真"], raw: '{"names": ["悠真"]}' });
 });
+
+test("replaceNames leaves the person-word + の rule's ordinary words alone unless the model named them", () => {
+  const sit = "上司の様子がおかしいと思ったら、私の評価を勝手に下げてた。";
+  assert.deepEqual(situationNames(sit, "ja_JP"), ["様子"], "1.9.0's rule still reads it (retry only)");
+  assert.equal(replaceNames("上司の様子がおかしいのは前から。評価下げるとかありえない。", "ja_JP", sit, { extraNames: [] }),
+               "上司の様子がおかしいのは前から。評価下げるとかありえない。");
+  const named = "元カレの健太が別れた後、私が浮気したと言いふらしている。";
+  assert.equal(replaceNames("健太が全部悪いのに。", "ja_JP", named, { extraNames: ["健太"] }), "あいつが全部悪いのに。");
+  assert.equal(replaceNames("健太が全部悪いのに。", "ja_JP", named, { extraNames: [] }), "健太が全部悪いのに。",
+               "a loose rule name the model did not confirm is not replaced");
+  assert.equal(replaceNames("田中が全部悪い。", "ja_JP", "同僚の田中が手柄を横取りした。", { extraNames: [] }), "あいつが全部悪い。",
+               "a common surname is replaced without the model");
+});

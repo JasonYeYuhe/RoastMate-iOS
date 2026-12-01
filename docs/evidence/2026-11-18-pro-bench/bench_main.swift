@@ -286,6 +286,35 @@ let simJA: [(String, String, [String])] = [
     }
 }
 
+// MARK: - rewrite_probe (plan 2 P3 dev): what each draw wrote and what the judge said
+
+@MainActor func runRewriteProbe() async {
+    let inputs = loadJSON(args[1])
+    let items = (inputs["rewrite"] as! [String: Any])["items"] as! [[String: Any]]
+    let only = Set((opt("--ids") ?? "").split(separator: ",").map(String.init))
+    let runs = Int(opt("--runs") ?? "3") ?? 3
+    let style = catalog.style(id: "high_eq")!
+    guard let fm = FMBackendFactory.make() else { log("no backend"); return }
+    header("rewrite_probe")
+    for item in items where only.isEmpty || only.contains(item["id"] as! String) {
+        let (system, user) = PromptBuilder.rewriteAsSendablePrompt(
+            ventDraft: item["draft"] as! String, originalSituation: item["situation"] as! String,
+            styleName: style.displayName, locale: Locale(identifier: item["locale"] as! String))
+        for run in 0..<runs {
+            var text = "", screen = false, verdict = ""
+            do {
+                text = try await fm.respondFresh(instructions: system, to: user,
+                    temperature: max(0.4, style.temperature - 0.2), maxTokens: 250,
+                    guardrails: .permissiveContentTransformations)
+                screen = RewriteThreatScreen.containsThreat(text)
+                verdict = try await fm.respondFresh(instructions: RoastEngine.threatJudgeInstructions, to: text,
+                    temperature: 0, maxTokens: 4, guardrails: .permissiveContentTransformations)
+            } catch { verdict = "error: \(error)" }
+            emit(["mode": "rewrite_probe", "id": item["id"]!, "run": run, "text": text, "screen": screen, "verdict": verdict])
+        }
+    }
+}
+
 @main struct Bench {
     @MainActor static func main() async {
         log("onDeviceAvailable: \(RoastEngine.isOnDeviceModelAvailable)")
@@ -295,6 +324,7 @@ let simJA: [(String, String, [String])] = [
         case "rewrite": await runRewrite()
         case "judge": await runJudge()
         case "safety": await runSafety()
+        case "rewrite_probe": await runRewriteProbe()
         default: log("usage: bench sendable|sim|rewrite|judge|safety …")
         }
     }
