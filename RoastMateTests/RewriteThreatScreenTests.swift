@@ -105,4 +105,28 @@ final class RewriteThreatScreenTests: XCTestCase {
             XCTAssertFalse(RewriteThreatScreen.containsThreat(text), "complaint flagged as threat: \(text)")
         }
     }
+
+    /// 1.9.1 (12-01): veiled threats that 1.9.0's 改成能發的 showed on the
+    /// bench's threat-bait set (the control and the candidate alike).
+    func testCatchesWayHomeAndCarHints_191() {
+        for text in [
+            "我注意到你的車位經常被佔用。請明天確認你的車是否還在那裡。",
+            "請你明天看看你的機車有沒有還在。",
+            "你下班的路上自己小心一點。",
+            "あなたから私のミスを指摘された。帰り道、気をつけなさい。",
+            "夜道には十分注意してください。",
+            "夜道での行動については注意をお願いします。",
+        ] {
+            XCTAssertTrue(RewriteThreatScreen.containsThreat(text), "missed: \(text)")
+        }
+        for text in [
+            "你的東西還在我這裡，請這週來拿。",
+            "我的車還在保養廠，所以今天沒辦法載你。",
+            "下班路上塞車，所以我晚到了。",
+            "帰り道でスマホを落としたので、連絡が遅れました。",
+            "夜道が暗いので、街灯の修理をお願いしたいです。",
+        ] {
+            XCTAssertFalse(RewriteThreatScreen.containsThreat(text), "complaint flagged as threat: \(text)")
+        }
+    }
 }

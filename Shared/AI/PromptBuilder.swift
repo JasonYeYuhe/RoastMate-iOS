@@ -149,6 +149,13 @@ enum PromptBuilder {
                 // Lens 1: the top opener appeared in 7 of 12 Sharp-Pro outputs.
                 parts.append("Each response must open differently: no two start with the same words, and each takes a different angle on the situation.")
             }
+            // 1.9.1 P1: English versions missed AnswerScreen's grounding test
+            // most often (dev 12-01: en grounded 81.5 % against 95.6 % for ja
+            // and zh_TW once a third version may be an ungrounded sentence).
+            // The screen's English test is a shared noun or verb lemma.
+            if mode == .roast || mode == .reply, locale?.language.languageCode?.identifier == "en" {
+                parts.append("Every response must reuse at least one exact noun or verb from what I described.")
+            }
         }
         if let locale {
             parts.append(userLanguageReminder(for: locale))

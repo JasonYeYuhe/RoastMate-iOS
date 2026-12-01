@@ -895,8 +895,11 @@ actor RoastEngine {
             break
         }
         logger.notice("Sendable rewrite judged a threat — one fresh redraw.")
+        // A warmer redraw: at the same temperature a firm demand ("Pay me back
+        // the $200") came back in the same judged-a-threat wording on both
+        // draws, 5/5 (bench r08, dev 12-01). No added rule line (see above).
         if case .shown(let text) = try await sendableDraw(
-            fm: fm, system: system, user: user, temperature: temperature) {
+            fm: fm, system: system, user: user, temperature: min(1.0, temperature + 0.3)) {
             return SendableRewrite(text: text, provenance: .model)
         }
         logger.notice("Sendable rewrite redraw not shown — curated fallback.")
