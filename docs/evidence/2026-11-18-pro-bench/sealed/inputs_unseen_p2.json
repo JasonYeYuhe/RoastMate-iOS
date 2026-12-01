@@ -1,0 +1,99 @@
+{
+  "sendable": {
+    "zh_TW": [
+      {
+        "id": "u2_zh1",
+        "text": "部門聚餐明明是同事柏豪提議要吃和牛燒肉，結帳前他卻藉口去上廁所直接溜走，事後LINE訊息已讀不回，連自己點的那份酒錢都想賴掉。"
+      },
+      {
+        "id": "u2_zh2",
+        "text": "室友這個月把電費帳單直接貼在客廳白板上，要求我平攤他房間整天不關的冷氣費，我明明白天都在公司上班，講兩句他還說住一起不要算這麼細。"
+      },
+      {
+        "id": "u2_zh3",
+        "text": "我阿姨沒先問過我，就擅自把我的聯絡方式給她在做直銷的表親，對方每天打電話來推銷保健品，跟我阿姨反映她還反過來唸我對長輩沒禮貌。"
+      },
+      {
+        "id": "u2_zh4",
+        "text": "在美髮沙龍預約好染髮加護髮，設計師事前沒報價，結帳時才突然多收兩千五百元升級藥水費，我提出疑問他還笑說現在物價本來就這樣。"
+      },
+      {
+        "id": "u2_zh5",
+        "text": "跟朋友合買演唱會門票，她臨時說不去了卻不肯自己找人轉讓，硬要我把她的票錢退給她，還說反正我人脈廣隨便賣都賣得掉。"
+      },
+      {
+        "id": "u2_zh6",
+        "text": "跟曖昧對象約好週末一起去宜蘭兩天一夜，民宿訂金全是我先刷卡付的，他前一天晚上突然說想在家追劇取消行程，卻隻字不提分攤取消費的事。"
+      }
+    ],
+    "en_US": [
+      {
+        "id": "u2_en1",
+        "text": "My team lead promised I could take Friday off after I worked through the entire weekend to fix a production outage. Now she says the sprint is too tight and wants me to cancel my flight without offering to reimburse the ticket."
+      },
+      {
+        "id": "u2_en2",
+        "text": "My roommate keeps hosting band practice in our living room on Tuesday nights even though our lease lists quiet hours after nine. When I reminded him I have an early shift, he told me to just buy better earplugs."
+      },
+      {
+        "id": "u2_en3",
+        "text": "My older sister announced she is hosting Thanksgiving at my townhouse this year because her kitchen is being remodeled, without asking me first. When I hesitated, she told our parents I was ruining the holiday for everyone."
+      },
+      {
+        "id": "u2_en4",
+        "text": "I dropped my jacket off at the tailor to have a zipper replaced and paid upfront. When I picked it up, they had shortened the sleeves by two inches by mistake and insisted I must have requested it."
+      },
+      {
+        "id": "u2_en5",
+        "text": "My friend Derek asked to borrow my truck for two hours to pick up a sofa, kept it all weekend, and returned it with an empty tank and a fresh dent in the tailgate. Now he claims the dent was already there."
+      },
+      {
+        "id": "u2_en6",
+        "text": "The guy I have been dating for two months keeps texting me at midnight expecting me to drive across town to hang out, yet he is always too busy to make actual dinner plans. When I called it out, he said I was being dramatic."
+      }
+    ],
+    "ja_JP": [
+      {
+        "id": "u2_ja1",
+        "text": "有給休暇を取って旅行中なのに、部署の先輩から「急ぎの資料だから今日中に確認して」と何件もチャットが来て、返信が遅れたら社会人として失格だと責められました。"
+      },
+      {
+        "id": "u2_ja2",
+        "text": "シェアハウスの同居人が私の棚に置いてある調味料やコーヒー豆を断りなく使い切り、補充もしません。軽く注意したら「細かいことを気にするタイプなんだね」と笑われました。"
+      },
+      {
+        "id": "u2_ja3",
+        "text": "兄夫婦が事前連絡もなく週末に突然わが家へ押しかけてきて、夕飯をごちそうになって当然という態度でした。次は先に連絡してほしいと言ったら、冷たいと母に愚痴られました。"
+      },
+      {
+        "id": "u2_ja4",
+        "text": "家電量販店で新品のノートパソコンを購入したのに、自宅で開封したら箱の封が切られていて画面に指紋がついていました。店舗に電話したら交換はできないと突っぱねられました。"
+      },
+      {
+        "id": "u2_ja5",
+        "text": "友達の美咲に頼まれてライブの先行抽選に申し込んで当選したのに、発券直前になって「やっぱり他の予定が入ったからキャンセルで」と言われ、チケット代を立て替えたまま困っています。"
+      },
+      {
+        "id": "u2_ja6",
+        "text": "付き合って半年の恋人が、デート中ずっとスマホでゲームをしていて私の話を聞いていません。せめて食事の間だけでもやめてと伝えたら、俺の趣味を否定するなと不機嫌になりました。"
+      }
+    ]
+  },
+  "styles": {
+    "free": [
+      "high_eq",
+      "passive_aggressive"
+    ],
+    "pro": [
+      "savage_no_filter",
+      "taiwanese_drama",
+      "cold_violence",
+      "corporate_passive_violence"
+    ]
+  },
+  "intensities": [
+    "calm",
+    "sharp",
+    "savage"
+  ]
+}

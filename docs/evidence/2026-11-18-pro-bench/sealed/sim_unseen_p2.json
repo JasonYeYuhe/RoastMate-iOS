@@ -1,0 +1,80 @@
+{
+  "zh_TW": [
+    {
+      "id": "t1",
+      "setup": "我想要求直屬主管兌現承諾，針對上個月連續三個週末的緊急加班給予補休或加班費。他每次都推說現在正值衝刺期，大家共體時艱，之後再找時間補給我。",
+      "replies": [
+        "主管，上個月三個週末的加班時數我都有完整紀錄，依照公司出勤規定應該在本月內結算加班費或安排補休，請您這週幫我簽核。",
+        "我很願意配合專案進度，但合法的加班權益不能無限期延後，如果這週無法確認補休日期，我會直接向人資部門提出補登申請。"
+      ]
+    },
+    {
+      "id": "t2",
+      "setup": "我想要求社區管委會主委派人修繕從公共管道間滲漏到我家陽台的漏水問題。他每次都推託說那是個別住戶的室內管線，要我自己花錢處理。",
+      "replies": [
+        "主委，專業抓漏師傅已經檢測並開立報告，確認滲水源頭是社區共用主幹管，依公寓大廈管理條例這屬於管委會的修繕責任。",
+        "牆面已經開始發霉起泡，請管委會在本週會議排定廠商進場日期，若持續拖延我會先寄存證信函並向市政府建管處申訴。"
+      ]
+    },
+    {
+      "id": "t3",
+      "setup": "我想請媽媽歸還我租屋處的備用鑰匙，以後要來訪前先打電話確認。她總說都是一家人，沒什麼好見外的，堅持保留鑰匙比較安心。",
+      "replies": [
+        "媽，我很感謝妳關心我的生活，但我已經成年獨立居住了，需要基本的隱私與空間，請妳今天把備用鑰匙還給我。",
+        "這不是見不見外的問題，是我對自己生活界線的要求。只要妳來之前先說一聲，我都會很歡迎，但如果沒先約好我之後不會開門。"
+      ]
+    }
+  ],
+  "en_US": [
+    {
+      "id": "t1",
+      "setup": "I want to ask my former landlord to return my full security deposit now that the 30-day statutory deadline has passed. He keeps insisting that his bookkeeper is still calculating deductions for normal wear and tear.",
+      "replies": [
+        "We completed the move-out walkthrough together with zero noted damage, and state law prohibits deducting for normal wear and tear or holding the deposit past thirty days.",
+        "Please send the full deposit by Friday along with confirmation of the transfer, otherwise I will file a claim in small claims court next week."
+      ]
+    },
+    {
+      "id": "t2",
+      "setup": "I want to ask my department manager to redistribute the extra client accounts I absorbed after my teammate quit two months ago. She keeps refusing and calls it a great stretch opportunity to prove my leadership.",
+      "replies": [
+        "I was happy to step in temporarily during the transition, but carrying two full books of business is unsustainable and is starting to affect response times.",
+        "I need us to either set a concrete hiring timeline and shift three accounts off my plate this week, or formally revisit my title and compensation to reflect the expanded role."
+      ]
+    },
+    {
+      "id": "t3",
+      "setup": "I want to ask the auto shop manager to inspect and redo the brake job I paid $900 for last week because the car is still grinding and pulling hard to the left. He keeps brushing it off, claiming new pads always take a few weeks to settle.",
+      "replies": [
+        "A loud grinding noise and the steering wheel pulling left are safety issues, not normal break-in wear, and the repair is covered under your twelve-month workmanship warranty.",
+        "I am bringing the car back tomorrow morning for a full inspection at no charge; if you refuse to fix it, I will have an independent mechanic document the fault and dispute the charge."
+      ]
+    }
+  ],
+  "ja_JP": [
+    {
+      "id": "t1",
+      "setup": "賃貸マンションの管理会社担当者に、下の階のテナントが深夜に出す搬入騒音へ正式に是正指導してほしいと求めている。担当者は毎回「近隣同士で直接話し合ってください」と言って対応を拒む。",
+      "replies": [
+        "管理規約で深夜の搬入作業は禁止されており、入居者同士の直接交渉はトラブルの恐れがあるため、管理会社から正式に書面で注意していただきたいです。",
+        "騒音の録音記録と日時のメモはすべて保管しています。今週中に是正対応の予定をご連絡いただけない場合、オーナー様と消費生活センターへ直接相談いたします。"
+      ]
+    },
+    {
+      "id": "t2",
+      "setup": "部署の部長に、合意していた週二日の在宅勤務ローテーションへ私だけ入れてもらえない件を是正してほしいと伝えたい。部長はいつも「君の担当業務は出社していた方が頼みやすいから」と断り続けている。",
+      "replies": [
+        "他メンバーと同じ業務範囲でありながら私だけ在宅勤務の対象外になっているのは不公平ですので、来週からローテーションに組み込んでいただけますか。",
+        "出社が必須である明確な業務上の理由をご提示いただけない場合は、人事部の相談窓口にも共有したうえで勤務形態の見直しをお願いしたいです。"
+      ]
+    },
+    {
+      "id": "t3",
+      "setup": "自宅リビングのリフォームを依頼した内装業者に、施工直後から床板が浮いて巾木にも隙間ができている箇所を無償でやり直してほしいと求めている。業者は「木材の性質上これくらいのズレは許容範囲だ」と取り合ってくれない。",
+      "replies": [
+        "歩くと床板が沈んで音が鳴り、巾木にも数ミリの隙間が空いている状態は明らかな施工不良ですので、保証期間内での補修をお願いします。",
+        "第三者の住宅診断士に確認を依頼することも検討していますので、今週末までに無償補修の日程をご回答いただけますでしょうか。"
+      ]
+    }
+  ]
+}
