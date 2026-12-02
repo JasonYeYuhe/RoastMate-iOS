@@ -31,7 +31,7 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-02 (morning) — P1 and P2 PASSED; 1.9.1 = P1 + P2 + the patterns (binary) + P5 (Worker, live)
+## Update 2026-12-02 (morning) — P1 and P2 PASSED; 1.9.1 SUBMITTED (P1 + P2 + the patterns; P5 live on the Worker)
 
 - **Gates ran 01:44–06:17**, after Jason had the Time Machine local snapshot deleted. Results are in the bench
   README, "P1 + P2 gate run".
@@ -51,7 +51,10 @@ production is not true until you measure it.
      (3,900 chars).
   2. ~~Release checks by 12-10~~ **done 12-02**: preflight 80/0, Release paywall 2/2, macOS package 94/94
      (`docs/evidence/2026-12-01-pro-quality-plan-2/release-1.9.1/README.md`).
-  3. Submit build 31 on 12-11, AFTER_APPROVAL.
+  3. ~~Submit build 31 on 12-11~~ **SUBMITTED 12-02** (Jason: 「现在提交」): iOS + macOS 1.9.1 (31),
+     `WAITING_FOR_REVIEW`, `AFTER_APPROVAL`, so it releases itself on approval. 1.9.0 stays live until then.
+     On a rejection, reply in Resolution Center before resubmitting. Once live: `git tag v1.9.1 54b4549`
+     and push the tag.
 - **Gotcha:** the tmux server running since 11-21 cannot read `~/Documents` (TCC). Long jobs run as a Bash
   background task of the session.
 
