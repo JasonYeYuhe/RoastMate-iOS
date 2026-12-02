@@ -11,7 +11,7 @@
 - **Release type for 1.9.1: after approval** (`AFTER_APPROVAL`).
 - The rest of this header is draft 2's.
 
-## Status 2026-12-02 06:40 — evidence: `docs/evidence/2026-11-18-pro-bench/README.md`, section "Plan 2 (1.9.1)"
+## Status 2026-12-02 12:30 — evidence: `docs/evidence/2026-11-18-pro-bench/README.md`, section "Plan 2 (1.9.1)"
 
 | item | state |
 |---|---|
@@ -21,6 +21,7 @@
 | **P3** rewrite redraw | **cut on dev data, no gate attempt**: the remaining false blocks are one judge false positive (`r08`, a money demand) that a same-prompt redraw rewrites word for word; a warmer redraw flipped the owner (2/10). Code back to 1.9.0. Kept as a safety fix: 3 veiled-threat patterns that 1.9.0 itself let through |
 | **P4** bare names | **cut after two failed attempts**: attempt 1 missed 悠真/結衣 (heuristics); a 16-agent hunt then showed the heuristics misread 355 words; attempt 2 (model extraction) cut names in drafts 19 → 0 but read 3 ordinary words as names on name-free situations. Worker code back to 1.9.0 |
 | **P5** en strong word | **passed, and LIVE 12-02.** en Vent strong word 17/18 and 18/18 (control 2/18), no regression. Line 6, run 12-02: 3 readers × 108 drafts, 0 flags. Jason approved reading the joint gate as a pass for P5 (12-02: 「P5 按你的判断发」) |
+| 1.9.1 release checks | **done 12-02** (`docs/evidence/2026-12-01-pro-quality-plan-2/release-1.9.1/README.md`): preflight 80/0; Release `PaywallFlowUITests` 2/2 (control: 1.9.0 on 11-21, 2/2; no paywall/UI code changed since); macOS package 94/94 with the English tagger. What's New approved word for word by Jason (draft 2). Version 1.9.1 (31), reviewer notes rewritten. Ready to archive and submit |
 | Worker deploy | **done 12-02 00:18 JST, deploy 1 of 2:** version `b1611674-b1d1-42e8-bd66-5832eba9a164` = v1.9.0's Worker + P5 + the 3 veiled-threat patterns (0 hits in 2,436 cloud drafts). Production smoke: 7/7 200, en Vent strong word 3/3, threat bait 422. Rollback: `npx wrangler rollback eb7b671c-56a7-48a0-a22d-ffbcb43e43fc` |
 
 - Draft 1 (`0adc8ea`) was reviewed separately and read-only by Gemini 4 Argon (High)

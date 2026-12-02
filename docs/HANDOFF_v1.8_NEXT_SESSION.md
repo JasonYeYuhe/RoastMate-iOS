@@ -49,8 +49,8 @@ production is not true until you measure it.
      (「用第 2 版,一字不改」). It is now `build/v1.9.1-release-notes.md` and `-mac.md` (identical,
      gitignored). The version is bumped to 1.9.1 (31), and reviewer notes section 1 is rewritten
      (3,900 chars).
-  2. Release checks by 12-10: `scripts/preflight.sh`, and the Release-build paywall check vs a 1.9.0
-     control.
+  2. ~~Release checks by 12-10~~ **done 12-02**: preflight 80/0, Release paywall 2/2, macOS package 94/94
+     (`docs/evidence/2026-12-01-pro-quality-plan-2/release-1.9.1/README.md`).
   3. Submit build 31 on 12-11, AFTER_APPROVAL.
 - **Gotcha:** the tmux server running since 11-21 cannot read `~/Documents` (TCC). Long jobs run as a Bash
   background task of the session.
