@@ -45,8 +45,10 @@ production is not true until you measure it.
 - **So the 1.9.1 binary carries P1 + P2 + the three veiled-threat patterns** (`RewriteThreatScreen`), all in
   `Shared/` at HEAD, as gated. No "up to 3" copy change is needed.
 - **Next steps, in order:**
-  1. Jason approves the What's New words: `build/v1.9.1-release-notes-draft.md`; see the corrections noted
-     there.
+  1. ~~Jason approves the What's New words~~ **done 12-02: Jason approved draft 2 word for word**
+     (「用第 2 版,一字不改」). It is now `build/v1.9.1-release-notes.md` and `-mac.md` (identical,
+     gitignored). The version is bumped to 1.9.1 (31), and reviewer notes section 1 is rewritten
+     (3,900 chars).
   2. Release checks by 12-10: `scripts/preflight.sh`, and the Release-build paywall check vs a 1.9.0
      control.
   3. Submit build 31 on 12-11, AFTER_APPROVAL.

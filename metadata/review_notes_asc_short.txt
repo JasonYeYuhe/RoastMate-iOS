@@ -1,15 +1,16 @@
-Reviewer notes — RoastMate v1.9.0
+Reviewer notes — RoastMate v1.9.1
 
-1. WHAT'S NEW IN 1.9.0. No new data collection, permission, screen or SDK.
+1. WHAT'S NEW IN 1.9.1. No new data collection, permission, screen or SDK.
 - On-device versions (Composed / Sharp / Savage, Apple Intelligence only):
-the prompts ask for full sentences about the user's own situation, and
-versions that are one word or only a question are dropped, so a card may
-show 2 versions instead of 3.
-- Wider threat screening on-device: more veiled phrasings (e.g. "I'll be
-waiting when you clock out") are caught in generated versions and in "Make
-it sendable". If no version passes, the app shows a labelled curated
-example. Requests to threaten someone are still declined before any
-generation.
+the model is asked for one more version than a card shows, so most cards
+show 3 versions again. One-word and question-only versions are still dropped.
+- Argument simulator (on-device): the opponent's role is checked so the
+model plays the other person, not the user.
+- "Make it sendable" catches more veiled threats in Chinese and Japanese. If
+no version passes, the app shows a labelled curated example. Requests to
+threaten someone are still declined before any generation.
+- Server-side, already live: English Vent drafts (private, "for yourself
+only") may include one strong word.
 
 2. WHERE GENERATION RUNS; NO-APPLE-INTELLIGENCE DEVICES.
 Composed / Sharp / Savage and the "Make it sendable" rewrite run ON-DEVICE via
