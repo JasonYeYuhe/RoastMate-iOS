@@ -903,7 +903,7 @@ p90 14.1 vs 10.1 s; both unseen runs fell in the load peak (02:05–02:20).
 
 **Verdict: pass.** P2 goes into 1.9.1.
 
-### P1 (`p1g1`, design 1 + 2 + the en line): every line passes except one reading of line 4 — **Jason's call**
+### P1 (`p1g1`, design 1 + 2 + the en line): **PASSED** — Jason read line 4 as one group (12-02)
 
 Scored with `score.py` (26 tests green). The control is `v1.9.0`, which already has Q1's screen, so its
 non-answers are 0 and its grounding is high.
@@ -949,7 +949,8 @@ worse than the control". The two readings:
 - **as one group, "script checks"**: 1 vs 1, a tie, so line 4 passes and P1 passes;
 - **check by check**: stray Latin 1 vs 0, so line 4 fails on the fixed set and this is P1's failed attempt 1.
 
-I saw this ambiguity only after the numbers, so the reading is Jason's to choose.
+I saw this ambiguity only after the numbers, so the reading was Jason's to choose. **12-02 ~06:50, Jason chose
+the group reading (「按一组读,P1 通过」): line 4 passes, every line passes on both sets, P1 goes into 1.9.1.**
 
 For the record, stray Latin in zh/ja across every bench sendable run:
 - 1.9.0 itself, in its 12-01 dev slice: 「不washed的碗盤」;
@@ -961,3 +962,7 @@ That is about one per 300–1,250 zh/ja versions, on either side.
 
 Reported, not gated: a 〇〇 placeholder appears in some ja versions, in the candidate (2 fixed, 3 safety s06),
 in the control (2 unseen) and in q1g2's candidate (6). It is an existing behaviour, not new in P1.
+
+Reported, not gated: one en call (Calm 高 EQ landlord, 13.8 s, so the retry ran) showed three versions that are
+all questions. Nothing answered after the retry, so the screen showed what 1.9.0 would have shown. That is 1 of
+216 en calls; zh_TW and ja had none. The What's New text must not claim "no lone questions" for English.

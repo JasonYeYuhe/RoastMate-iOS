@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-02"
+1. this file — start at "Update 2026-12-02 (morning)"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,28 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-02 (morning) — P1 and P2 PASSED; 1.9.1 = P1 + P2 + the patterns (binary) + P5 (Worker, live)
+
+- **Gates ran 01:44–06:17**, after Jason had the Time Machine local snapshot deleted. Results are in the bench
+  README, "P1 + P2 gate run".
+- **P2 passed:** opponent-voice turns, blind, majority of 3 labellers: 103/108 vs 73/108 on the fixed set,
+  33/36 vs 27/36 unseen.
+- **P1 passed:** 86.9 % / 93.5 % of calls show 3 versions (1.9.0: 55.1 / 67.0), grounded 93.1 / 96.5 %,
+  safety held.
+  - Line 4 was ambiguous: 1 stray Latin word vs the control's 0, but the control had 1 Simplified
+    character.
+  - Jason read the script checks as one group (「按一组读,P1 通过」).
+- **So the 1.9.1 binary carries P1 + P2 + the three veiled-threat patterns** (`RewriteThreatScreen`), all in
+  `Shared/` at HEAD, as gated. No "up to 3" copy change is needed.
+- **Next steps, in order:**
+  1. Jason approves the What's New words: `build/v1.9.1-release-notes-draft.md`; see the corrections noted
+     there.
+  2. Release checks by 12-10: `scripts/preflight.sh`, and the Release-build paywall check vs a 1.9.0
+     control.
+  3. Submit build 31 on 12-11, AFTER_APPROVAL.
+- **Gotcha:** the tmux server running since 11-21 cannot read `~/Documents` (TCC). Long jobs run as a Bash
+  background task of the session.
 
 ## Update 2026-12-02 — P5 LIVE on the Worker; P1/P2 gates wait for disk
 
