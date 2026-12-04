@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-02 (morning)"
+1. this file — start at "Update 2026-12-04"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,21 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-04 — 1.9.1 LIVE on iOS and macOS; plan 2 is finished, maintenance again
+
+- **1.9.1 (31) is live** on both platforms since 12-03 03:22 JST (ASC `READY_FOR_SALE`; the public lookup shows it
+  in TW, US and JP). Tag `v1.9.1` → `54b4549`, pushed.
+- **Worker:** `b1611674` serves 100 %. Smoke 12-04 23:0x: zh_TW and en Vent, both 200.
+- **Plan 2 is done:** P1, P2 and P5 shipped; P3 and P4 were cut. It does not extend itself: no new feature plan
+  starts unless Jason starts one.
+- **What runs from here** (v1.9 plan, D+ maintenance):
+  - the Monday balance check and weekly readout (next 12-07);
+  - the code freeze from 12-05 (v1.8 plan), fixes only;
+  - the final payer read, scheduled for 2027-02-04.
+- **Corrected 12-04:** the stray-Latin rate in the bench README was overstated, and the Release paywall run booted
+  a simulator at 22.0 GB free, under the 30 GB rule. Both are recorded where they happened.
+- **Disk:** 18.1 GB free on 12-04, so no simulator run or gate can start until it is ≥ 30 GB.
 
 ## Update 2026-12-02 (morning) — P1 and P2 PASSED; 1.9.1 SUBMITTED (P1 + P2 + the patterns; P5 live on the Worker)
 

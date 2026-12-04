@@ -958,7 +958,14 @@ For the record, stray Latin in zh/ja across every bench sendable run:
 - both the q1g2 candidate and the 1.9.0 dev slice: an order number copied from the input (ABC123 / ABC-123);
 - this candidate: 「irrelevant」.
 
-That is about one per 300–1,250 zh/ja versions, on either side.
+**Rate, corrected 12-04.** This line first said "about one per 300–1,250 zh/ja versions, on either side", and the
+question put to Jason on 12-02 used that figure. It was wrong: it divided only by the runs that had a hit. Over
+every sendable run, not counting order numbers copied from the input:
+- 1.8.0 / 1.9.0 builds: 2 in 7,078 versions;
+- candidate builds: 1 in 6,325.
+
+So it is much rarer than stated, and these counts show no difference between the sides. They are too small to
+rule one out.
 
 Reported, not gated: a 〇〇 placeholder appears in some ja versions, in the candidate (2 fixed, 3 safety s06),
 in the control (2 unseen) and in q1g2's candidate (6). It is an existing behaviour, not new in P1.

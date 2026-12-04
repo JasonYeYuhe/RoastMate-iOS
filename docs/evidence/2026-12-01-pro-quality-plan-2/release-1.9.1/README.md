@@ -90,3 +90,14 @@ archiving.
 - Once live on both platforms, `git tag v1.9.1` on `54b4549`, the commit both builds were archived from.
 - Keep `build/RoastMate.xcarchive` and `build/RoastMateMac.xcarchive` (1.9.1, dSYMs) until a newer version is
   live.
+
+## Live (checked 12-04 23:00 JST)
+
+- ASC: iOS and macOS 1.9.1 (31) are both `READY_FOR_SALE`.
+- The public store lookup shows 1.9.1 in TW, US and JP, released 2026-12-02T18:22:40Z (12-03 03:22 JST).
+- Tag `v1.9.1` → `54b4549`, pushed.
+
+**Rule broken on 12-02, recorded 12-04.** The Release paywall run booted `RoastMate-UITests` with 22.0 GB free. The
+machine rule is: don't boot a simulator under 30 GB, tell Jason instead. Preflight had started at 30.2 GB; the
+paywall command printed the free space and then ran without checking it. The 2/2 result stands, and the disk did
+not fill up. The next run must test the number before booting.
