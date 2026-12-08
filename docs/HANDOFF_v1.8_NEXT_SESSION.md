@@ -49,6 +49,14 @@ production is not true until you measure it.
   within three days of 1.9.1's release: 12-03 TW iPhone, 12-04 US iPhone, 12-04 GB Mac, 12-05 FR iPhone. The
   usual rate is about 1 a week. With n = 4 this is only a hint that a release brings a little "updated" visibility.
   The 01-31 line (40 first-time downloads since 11-05) is still out of reach, at 7.
+- **12-08 store funnel** (`docs/evidence/2026-12-08-store-funnel/`), de-duplicated:
+  - ~65–85 impressions, 5–10 page views and 1–2 Gets a week;
+  - Gets happen on the search result card;
+  - TW iPhone sees the app about 6 times a week.
+  
+  Three independent reads agree that no store-page change can move or measure this, so there is no store-page
+  work and no 1.9.2. The limit is visibility in Taiwan: only the owner's posts or paid search ads (Jason's money
+  decision) change it.
 - **12-08 spend.** OpenRouter used $0.565 in the week to 12-07. That was plan 2's cloud evaluation on 12-01/02,
   logged late in the bench `spend.md`. Nothing has accrued since 12-07; the balance is $9.04.
 - **Store page, checked 12-08.**
