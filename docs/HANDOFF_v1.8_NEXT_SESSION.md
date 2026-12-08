@@ -44,7 +44,18 @@ production is not true until you measure it.
   - the final payer read, scheduled for 2027-02-04.
 - **Corrected 12-04:** the stray-Latin rate in the bench README was overstated, and the Release paywall run booted
   a simulator at 22.0 GB free, under the 30 GB rule. Both are recorded where they happened.
-- **Disk:** 18.1 GB free on 12-04, so no simulator run or gate can start until it is ≥ 30 GB.
+- **Disk:** 18.1 GB free on 12-04. Back to 33.2 GB on 12-08 after the daily cleanup job.
+- **12-08 readout.** First-time downloads since 1.8.0 went 3 → 7 in the week to 12-05. Daily Sales rows put all four
+  within three days of 1.9.1's release: 12-03 TW iPhone, 12-04 US iPhone, 12-04 GB Mac, 12-05 FR iPhone. The
+  usual rate is about 1 a week. With n = 4 this is only a hint that a release brings a little "updated" visibility.
+  The 01-31 line (40 first-time downloads since 11-05) is still out of reach, at 7.
+- **12-08 spend.** OpenRouter used $0.565 in the week to 12-07. That was plan 2's cloud evaluation on 12-01/02,
+  logged late in the bench `spend.md`. Nothing has accrued since 12-07; the balance is $9.04.
+- **Store page, checked 12-08.**
+  - The iOS screenshots are per-locale and current: the zh-Hant set is Traditional, with 發洩 free and 痛罵
+    locked.
+  - The macOS zh-Hant and ja locales have no screenshot set of their own; macOS en-US and zh-Hans are
+    May-era. That is the optional item the v1.8 plan dropped first, and it is still open.
 
 ## Update 2026-12-02 (morning) — P1 and P2 PASSED; 1.9.1 SUBMITTED (P1 + P2 + the patterns; P5 live on the Worker)
 
