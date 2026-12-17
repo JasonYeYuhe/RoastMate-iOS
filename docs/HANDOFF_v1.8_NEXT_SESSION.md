@@ -38,7 +38,8 @@ Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand1
   unchanged. The plan's D+4 duty for 27.3 is done.
 - **Speed:** on-device calls take about 1.4× as long while macOS runs its photo analysis
   (`com.apple.mediaanalysisd.photos.full`) and about 1.03× without it. Load average does not predict it. Before any
-  latency run, check that task in the `dasd` log, not `uptime`. Part B of the record is the clean measurement.
+  latency run, check that task in the `dasd` log, not `uptime`. With it off, two clean batches
+  ran at 1.03× (95 % CI 0.98–1.08) of 27.2.1, at a load of 172: no slowdown from 27.3, probe closed.
 - **Open for Jason:** the rewrite calls the roommate's dishes 「我的碗盤」 in 7 of 40 runs of one bench draft (r02); five
   new drafts with the same trap gave 0 of 49. Not proven to come from 27.3. A one-redraw fix is described there; it is
   not built, and it would need a new binary.

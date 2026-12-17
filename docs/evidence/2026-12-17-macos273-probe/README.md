@@ -79,7 +79,7 @@ a refuter worked from the raw rows and the system log (12-17, 4 agents). `latenc
 - Shard 0's 27.2.1 baseline (02:20, load 54.8) was itself about 1.3× slow, so ratios for shard 0 against
   `p1g1_cand_fixed` look too good. `p1dev_p1b` is the better baseline there.
 - **Not shown:** that 27.3 costs nothing (a few percent is not excluded; shards 12, 16 and 20 were never run with the
-  analysis off); that the analysis is the cause (it was never paused as a test); anything about an iPhone or another Mac.
+  analysis off, until Result B below); that the analysis is the cause (it was never paused as a test); anything about an iPhone or another Mac.
   Whether the 27.3 update triggered the analysis is unknown.
 
 ## Two follow-ups, criteria written before the runs (12:50)
@@ -116,4 +116,22 @@ wrote "my X", draw the rewrite once more at the same temperature. Dry run over a
 fires on 15 of the 18 flips (all 14 on r02; it misses 「私の皿」, whose noun is not in the draft) and on 17 others (3 %:
 「我的桌上」, "my shins", 「我的績效」), where it costs about 2 s and nothing else. If two draws are independent, 17.5 % becomes
 about 3 %. Not built and not measured.
+
+## Result B: speed with the photo analysis off (13:24–13:31): no slowdown from 27.3
+
+`photos.full` stopped at 13:23:37 and did not start again before 13:31:37 (scheduler log), so all 54 calls are clean.
+`quiet.py` prints the numbers.
+
+| shard | 27.3, analysis off | 27.2.1, mean of two runs | ratio |
+|---|---|---|---|
+| 12 (27 calls) | median 7.0 s | 6.9 s | 1.02× |
+| 20 (27 calls) | median 7.3 s | 7.3 s | 1.03× |
+| both | | | **1.03×, 95 % CI 0.98–1.08** |
+
+- Under the ≤ 1.10× line: **no slowdown from 27.3 worth acting on.** The same cells took 1.33× and 1.40× as long on
+  27.3 this morning, with the analysis on.
+- The 1-minute load was 172 when shard 12 started and it still ran at 1.02×: other projects' builds were not the cause.
+- Still not shown: the simulator with the analysis off from start to end, and any iPhone.
+
+**The 27.3 probe is closed.** No OS-compatibility binary. Open: the r02 fix, waiting for Jason.
 
