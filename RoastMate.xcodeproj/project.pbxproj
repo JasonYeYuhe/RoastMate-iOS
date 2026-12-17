@@ -107,6 +107,7 @@
 		259D66ABC919C8240CDFF366 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8C18F705224E31D70C5D2067 /* InfoPlist.strings */; };
 		25CEB630C856C53F9AC7C269 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C8869CA8D12F9544EFD87DE /* SettingsView.swift */; };
 		267FD3B8B9544C1F9C99DBD2 /* PurchaseHandoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A15A2A6FFD1AF5A6E244C84 /* PurchaseHandoff.swift */; };
+		276A82CF82875A09A91F1D12 /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		284D9CC34C1A68923496D0A0 /* RewriteCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E77A26B509F3B0F4D63F638D /* RewriteCoordinatorTests.swift */; };
 		287E9A9B6C124C8F29F5F727 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F375B44B7ED51C03E8B6DA /* AuthService.swift */; };
 		28B41F654C7D2C492E34E3A6 /* EchoBridgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53EAA784D9DECF844D2E91FB /* EchoBridgeStore.swift */; };
@@ -132,6 +133,7 @@
 		334DDD46EA4CD2FDC6181179 /* SlurRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD559EF560A4C68AD3EB4939 /* SlurRequest.swift */; };
 		33708A0E71952826601432B7 /* ShareCardBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5525E4A12A7115DE8B0A3F17 /* ShareCardBadge.swift */; };
 		33A3DD33FD3ADC13F8B62127 /* SlurRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD559EF560A4C68AD3EB4939 /* SlurRequest.swift */; };
+		33E8A43D89E5D77E6BB1FAD2 /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		344B57563210BAF7467B111D /* StyleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1BC75EF552AAE1B7756AF5D /* StyleCatalog.swift */; };
 		344B79E5E67F7AC0A9672BFF /* Scenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B1873D3DB1BE7FFAA2B1B7 /* Scenario.swift */; };
 		3541E840D5FA220EFA44F8C6 /* SafetyFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADE48BBAC3C46F8DDF5B5641 /* SafetyFilter.swift */; };
@@ -202,6 +204,7 @@
 		53F8B611C90A8091F7F6893A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A98C51085AE0017313819226 /* Assets.xcassets */; };
 		54458C90AD07ED5168D14827 /* ShareCardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DDE5DAE2F908B1DD3C9604 /* ShareCardModels.swift */; };
 		5493B555061C51F78EC6F17D /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4236421FE8592A838FACBD94 /* Haptics.swift */; };
+		54C23D2AF62CA749E81D95FC /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		54E0791E91EA585CDA059FD2 /* SharedModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D1D235171C3F97FF5B81C7 /* SharedModelContainer.swift */; };
 		54F091E1470ABB2BB31F644C /* LaunchRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCA7B87472544CCD604A5E4C /* LaunchRouter.swift */; };
 		54F504E0AFC4519CA44D94F6 /* ShareCardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DDE5DAE2F908B1DD3C9604 /* ShareCardModels.swift */; };
@@ -258,6 +261,7 @@
 		69766C3C71DBD321B3173D9B /* CrisisResources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21D4AE8F01F86C70AB907869 /* CrisisResources.swift */; };
 		69979D649F53923960FCC861 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA89E7DE8DD2DE980FBFDA16 /* LanguageManager.swift */; };
 		699BB7718031CE24D40AE603 /* PlanCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C181574E88B960D8B6785 /* PlanCopy.swift */; };
+		69AC6EF5D22ECCEE5901F0F6 /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		69AED68C5D648AE52366D9A0 /* AnswerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA73BE39136415A6880AC6F4 /* AnswerScreen.swift */; };
 		6B55A1717EED734E9B668451 /* ModelRefusal.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8F71C9B3581B5A1455B513 /* ModelRefusal.swift */; };
 		6B81B6A3961277AEA004EAB0 /* RemoteConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4EFF91CE10A108502250A16 /* RemoteConfig.swift */; };
@@ -429,12 +433,14 @@
 		B08BF814CEB3095E12F8E64A /* QuickVentIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A28F486639AD4CC6C15C976 /* QuickVentIntent.swift */; };
 		B0F621BC90FD20C79B4A7AC0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F32B5D19D53FB9C880B922 /* HistoryView.swift */; };
 		B19C28EDF2D2EB559C9B818B /* SampleRoasts.json in Resources */ = {isa = PBXBuildFile; fileRef = 8DA6AEFDF0BD8EC431309ACA /* SampleRoasts.json */; };
+		B1A2ACC814C2F4E16D8CAC50 /* RewriteOwnerCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CFA6C5D3368A115D1EA35C2 /* RewriteOwnerCheckTests.swift */; };
 		B291F34AD65F16F89BF453D3 /* ShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AA6E0D7D5DC5AF95585AE9 /* ShareCardRenderer.swift */; };
 		B2AD4099FA0E381D91B5A418 /* EchoTranscriptRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1727A2CEED8E6254ED88F434 /* EchoTranscriptRecord.swift */; };
 		B3D1A08F771601879557DDC4 /* HistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9BFF5F7651EFC170A12CC2 /* HistoryService.swift */; };
 		B3D7C85BC37B521D732F14E2 /* CloudVentClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21BFC602BC50F876A38EDF69 /* CloudVentClient.swift */; };
 		B3E304030C34FF815C0F1D35 /* EchoesPromptBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0D3F3EC78E1B847C8ED2AD /* EchoesPromptBuilder.swift */; };
 		B539A6CDB74AB256D0BEF387 /* EchoesAvailability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945A8A72DBCB61D761868AD8 /* EchoesAvailability.swift */; };
+		B57E24FE091A41EDF7FE345C /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		B5FE6AEFD5CA1AC76AC2FADD /* ShareCardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AA6E0D7D5DC5AF95585AE9 /* ShareCardRenderer.swift */; };
 		B6B2715CC9FC71FA5AA03C46 /* CloudPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575D84BC13812AFFAE6EDE19 /* CloudPermission.swift */; };
 		B80665A89A7DF1353696F5CC /* SavedSituation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB78C19F52FBD6F4E424AF3 /* SavedSituation.swift */; };
@@ -523,6 +529,7 @@
 		D68F1BCDCAB279D9646494C0 /* CreditWallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD7B416B31C5C254F40AFF9 /* CreditWallet.swift */; };
 		D78FF96DC5F373077431A4B3 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4236421FE8592A838FACBD94 /* Haptics.swift */; };
 		D79FB1AECF1853FF9282236D /* EchoesParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939F539F23ECC0CE06214CD8 /* EchoesParser.swift */; };
+		D7B442606E5CE8FDF0682C45 /* RewriteOwnerCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */; };
 		D847BD77E615D555C65FE497 /* StylePresets.json in Resources */ = {isa = PBXBuildFile; fileRef = 434EC05E005AD4A3A40ED171 /* StylePresets.json */; };
 		D8569BD522A033A47DCE711E /* Scenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87B1873D3DB1BE7FFAA2B1B7 /* Scenario.swift */; };
 		D87091E3C656B52DAC53066B /* EventLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1FC6398F46F7E52915FE14 /* EventLedger.swift */; };
@@ -775,6 +782,7 @@
 		945A8A72DBCB61D761868AD8 /* EchoesAvailability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EchoesAvailability.swift; sourceTree = "<group>"; };
 		963F633CF99333D82BDE3A4A /* ShareRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareRootView.swift; sourceTree = "<group>"; };
 		97A81179330CA48CC854629C /* EchoesFeralConsentGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EchoesFeralConsentGate.swift; sourceTree = "<group>"; };
+		9CFA6C5D3368A115D1EA35C2 /* RewriteOwnerCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteOwnerCheckTests.swift; sourceTree = "<group>"; };
 		9E5E026F126148E85C38B3B6 /* CloudConsentGateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudConsentGateTests.swift; sourceTree = "<group>"; };
 		9E9BFF5F7651EFC170A12CC2 /* HistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryService.swift; sourceTree = "<group>"; };
 		A00BE67E9E64AAAE71418A24 /* RatingPromptServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPromptServiceTests.swift; sourceTree = "<group>"; };
@@ -803,6 +811,7 @@
 		C17A3C791D085B4F309E1CFE /* EchoesFeralConsentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EchoesFeralConsentSheet.swift; sourceTree = "<group>"; };
 		C1BC75EF552AAE1B7756AF5D /* StyleCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleCatalog.swift; sourceTree = "<group>"; };
 		C36BEC2187E1ACC421C18CE4 /* AppLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalization.swift; sourceTree = "<group>"; };
+		C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RewriteOwnerCheck.swift; sourceTree = "<group>"; };
 		C539EC580AA5A3F67886C4FE /* ThreadContinuationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadContinuationStore.swift; sourceTree = "<group>"; };
 		C6170E3A5DBB1F27F26CF7EC /* ScenarioCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioCatalogTests.swift; sourceTree = "<group>"; };
 		C69BC3440D8F09CDDE4D4030 /* TraditionalLocaleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraditionalLocaleTests.swift; sourceTree = "<group>"; };
@@ -1034,6 +1043,7 @@
 				A00BE67E9E64AAAE71418A24 /* RatingPromptServiceTests.swift */,
 				35250F958AD0D7CB3559F1A7 /* RemoteConfigTests.swift */,
 				E77A26B509F3B0F4D63F638D /* RewriteCoordinatorTests.swift */,
+				9CFA6C5D3368A115D1EA35C2 /* RewriteOwnerCheckTests.swift */,
 				FFBFB28D867A8D50FF0177B9 /* RewriteThreatScreenTests.swift */,
 				A19E76F203FA0CE8C7D71DEB /* RoommateEvalTests.swift */,
 				F35435AF43856D6230E0A35F /* SafetyFilterTests.swift */,
@@ -1233,6 +1243,7 @@
 				AE8F71C9B3581B5A1455B513 /* ModelRefusal.swift */,
 				87DCC7F5EA1A4069508D6102 /* PromptBuilder.swift */,
 				82C4639F9A3ADC5EB75E6342 /* ResourceBundle.swift */,
+				C4F163FEED56B6B15E773A3B /* RewriteOwnerCheck.swift */,
 				E8EC65F2F1127851D3A5C2E2 /* RewriteThreatScreen.swift */,
 				3BD71569DB9BF6F655785BA6 /* RoastEngine.swift */,
 				ADE48BBAC3C46F8DDF5B5641 /* SafetyFilter.swift */,
@@ -1733,6 +1744,8 @@
 				74754F25B41BAD9383C689FD /* ResourceBundle.swift in Sources */,
 				6366BF9557A72422E74306E4 /* RewriteCoordinator.swift in Sources */,
 				284D9CC34C1A68923496D0A0 /* RewriteCoordinatorTests.swift in Sources */,
+				D7B442606E5CE8FDF0682C45 /* RewriteOwnerCheck.swift in Sources */,
+				B1A2ACC814C2F4E16D8CAC50 /* RewriteOwnerCheckTests.swift in Sources */,
 				FC7680AA15C59B89CDFAFC13 /* RewriteThreatScreen.swift in Sources */,
 				DEA376A3052564D7F97A2E30 /* RewriteThreatScreenTests.swift in Sources */,
 				16C53E3EC3C15E3FC8132445 /* RoastEngine.swift in Sources */,
@@ -1827,6 +1840,7 @@
 				064D5ECF1D6C56FAA38BA4F4 /* RemoteConfig.swift in Sources */,
 				CBB8FEB79BFCD2877D30FA7B /* ResourceBundle.swift in Sources */,
 				8881A3F2472953724E55AA74 /* RewriteCoordinator.swift in Sources */,
+				69AC6EF5D22ECCEE5901F0F6 /* RewriteOwnerCheck.swift in Sources */,
 				E13565665C110BD540E870EE /* RewriteThreatScreen.swift in Sources */,
 				FB5DAEA18959F2CD19849571 /* RoastEngine.swift in Sources */,
 				753B0716BCE89A1443378101 /* RoastMateWatchApp.swift in Sources */,
@@ -1907,6 +1921,7 @@
 				F52CC4A20F9184AE21772AF6 /* RemoteConfig.swift in Sources */,
 				C2363D7F46054DBFCBE52DD4 /* ResourceBundle.swift in Sources */,
 				29640E771496DD713346CB0E /* RewriteCoordinator.swift in Sources */,
+				276A82CF82875A09A91F1D12 /* RewriteOwnerCheck.swift in Sources */,
 				C6D29DA46EAFA48D2229386E /* RewriteThreatScreen.swift in Sources */,
 				451F804DB31964F10F7918CD /* RoastEngine.swift in Sources */,
 				DCC0B247611C4A6F67288A1F /* RoastMateControlsBundle.swift in Sources */,
@@ -1985,6 +2000,7 @@
 				F109EE6756768E5265DA50F1 /* RemoteConfig.swift in Sources */,
 				C0A6FC2783099F125B950333 /* ResourceBundle.swift in Sources */,
 				F3DE9C73FDEA74606BB796D9 /* RewriteCoordinator.swift in Sources */,
+				B57E24FE091A41EDF7FE345C /* RewriteOwnerCheck.swift in Sources */,
 				A0243912B68CEB783CB221D7 /* RewriteThreatScreen.swift in Sources */,
 				628C2305DDC97AA1A43500D5 /* RoastEngine.swift in Sources */,
 				AFBC63E7FFAF9695BDBFBFBC /* RoastSession.swift in Sources */,
@@ -2083,6 +2099,7 @@
 				76BFF5B6BB760DD2AE8ADBAC /* RemoteConfig.swift in Sources */,
 				674B28B74075E04EE0586A0E /* ResourceBundle.swift in Sources */,
 				CFB4AEB5253285A56AB33792 /* RewriteCoordinator.swift in Sources */,
+				54C23D2AF62CA749E81D95FC /* RewriteOwnerCheck.swift in Sources */,
 				BCC3BB7E44856AAD0ED005F4 /* RewriteThreatScreen.swift in Sources */,
 				510D0AF60C52E996A225EEA9 /* RoastCard.swift in Sources */,
 				46A8CED3A0965C2DDDFE3C8B /* RoastEngine.swift in Sources */,
@@ -2194,6 +2211,7 @@
 				201713A271175393F3D48829 /* RemoteConfig.swift in Sources */,
 				C2EF3E50DC95CD99854F7DA2 /* ResourceBundle.swift in Sources */,
 				252B6511F524321110F035A0 /* RewriteCoordinator.swift in Sources */,
+				33E8A43D89E5D77E6BB1FAD2 /* RewriteOwnerCheck.swift in Sources */,
 				3F00E536EFA2EDD391C00E33 /* RewriteThreatScreen.swift in Sources */,
 				7F2C3FF78CFC399BF59B9AD7 /* RoastCard.swift in Sources */,
 				A5C0D08DE2F07F7855FFE85B /* RoastEngine.swift in Sources */,

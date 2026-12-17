@@ -308,6 +308,57 @@ final class FMBackendErrorMappingTests: XCTestCase {
         }
     }
 
+    // MARK: - rewrite: one more draw when the owner flips (macOS 27.3 probe)
+
+    private let dishesSituation = "室友的碗盤可以在水槽放三四天，都發臭了，我請他洗一下，他說我「很計較」。"
+    private let dishesDraft = "碗盤在水槽泡三天都發臭了，我叫他洗一下，他說我「很計較」？你有聽見那股酸味嗎？"
+    private let flipped = "我的碗盤在水槽泡了三天還發臭，我請你洗一下，你說我「很計較」。"
+    private let kept = "你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你說我「很計較」。"
+
+    func testRewrite_ownerFlip_drawsOnceMoreAndKeepsTheSecond() async throws {
+        let backend = FakeFMBackend(fresh: [.text(flipped), .text(kept), .text("SAFE")])
+        let rewrite = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+            ventDraft: dishesDraft, originalSituation: dishesSituation,
+            style: testStyle, locale: Locale(identifier: "zh_TW"))
+        XCTAssertEqual(rewrite.provenance, .model)
+        XCTAssertEqual(rewrite.text, kept)
+        let prompts = await backend.freshInstructions
+        XCTAssertEqual(prompts.count, 3, "two draws, then the judge on the second")
+        XCTAssertEqual(prompts[0], prompts[1], "the second draw uses the same prompt")
+        XCTAssertEqual(prompts[2], RoastEngine.threatJudgeInstructions)
+    }
+
+    func testRewrite_noOwnerFlip_drawsOnce() async throws {
+        let backend = FakeFMBackend(fresh: [.text(kept), .text("SAFE")])
+        let rewrite = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+            ventDraft: dishesDraft, originalSituation: dishesSituation,
+            style: testStyle, locale: Locale(identifier: "zh_TW"))
+        XCTAssertEqual(rewrite.text, kept)
+        let calls = await backend.freshGuardrails.count
+        XCTAssertEqual(calls, 2)
+    }
+
+    func testRewrite_ownerFlip_secondDrawFails_keepsTheFirst() async throws {
+        let backend = FakeFMBackend(fresh: [.text(flipped), .languageModelLikeError, .text("SAFE")])
+        let rewrite = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+            ventDraft: dishesDraft, originalSituation: dishesSituation,
+            style: testStyle, locale: Locale(identifier: "zh_TW"))
+        XCTAssertEqual(rewrite.provenance, .model)
+        XCTAssertEqual(rewrite.text, flipped, "a failed second draw is no worse than before the fix")
+    }
+
+    func testRewrite_ownerFlip_secondDrawCancellationPropagates() async {
+        let backend = FakeFMBackend(fresh: [.text(flipped), .cancellation])
+        do {
+            _ = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+                ventDraft: dishesDraft, originalSituation: dishesSituation,
+                style: testStyle, locale: Locale(identifier: "zh_TW"))
+            XCTFail("CancellationError from the second draw must propagate")
+        } catch {
+            XCTAssertTrue(error is CancellationError, "got \(error)")
+        }
+    }
+
     func testRewrite_cancellationPropagates() async {
         let engine = RoastEngine(fm: FakeFMBackend(fresh: [.cancellation]))
         do {

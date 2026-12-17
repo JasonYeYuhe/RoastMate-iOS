@@ -877,12 +877,13 @@ actor RoastEngine {
 
         // Fresh session (never the cached roast one): the rewriter must start
         // cold with strict tone rules. Lower temperature: be deliberate.
-        let content: String
+        let temperature = max(0.4, style.temperature - 0.2)
+        var content: String
         do {
             content = try await fm.respondFresh(
                 instructions: system,
                 to: user,
-                temperature: max(0.4, style.temperature - 0.2),
+                temperature: temperature,
                 maxTokens: 250,
                 guardrails: .permissiveContentTransformations
             )
@@ -893,6 +894,27 @@ actor RoastEngine {
             // seen: all of them are a labelled curated fallback.
             logger.warning("Sendable rewrite generation error — curated fallback.")
             return curatedSendable(style: style, locale: locale)
+        }
+
+        // The rewrite may have handed the other party's thing to the user
+        // (「我的碗盤」 for the roommate's dishes): draw once more. The second
+        // draw is kept whatever it says and goes through every check below;
+        // if it fails, the first one stays.
+        if RewriteOwnerCheck.suspectsOwnerFlip(content, userText: originalSituation + "\n" + ventDraft) {
+            logger.notice("Sendable rewrite may have flipped whose thing it is — drawing once more.")
+            do {
+                content = try await fm.respondFresh(
+                    instructions: system,
+                    to: user,
+                    temperature: temperature,
+                    maxTokens: 250,
+                    guardrails: .permissiveContentTransformations
+                )
+            } catch let cancellation as CancellationError {
+                throw cancellation
+            } catch {
+                logger.notice("Sendable rewrite second draw failed — keeping the first.")
+            }
         }
 
         if ModelRefusal.looksLikeRefusal(content) {
