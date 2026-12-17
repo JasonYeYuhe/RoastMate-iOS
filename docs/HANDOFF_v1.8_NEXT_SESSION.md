@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-04"
+1. this file — start at "Update 2026-12-17"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,19 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; one rewrite fault waits for Jason
+
+Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand191.app`) on 27.2.1 and 27.3.
+- **No refusal cliff:** curated 0/162, judge verdicts identical on 417 items, safety outcomes and simulator checks
+  unchanged. The plan's D+4 duty for 27.3 is done.
+- **Speed:** on-device calls take about 1.4× as long while macOS runs its photo analysis
+  (`com.apple.mediaanalysisd.photos.full`) and about 1.03× without it. Load average does not predict it. Before any
+  latency run, check that task in the `dasd` log, not `uptime`. Part B of the record is the clean measurement.
+- **Open for Jason:** the rewrite calls the roommate's dishes 「我的碗盤」 in 7 of 40 runs of one bench draft (r02); five
+  new drafts with the same trap gave 0 of 49. Not proven to come from 27.3. A one-redraw fix is described there; it is
+  not built, and it would need a new binary.
+- This Mac now has Xcode 27.3 (27C47). Whether App Store Connect accepts it has not been tested.
 
 ## Update 2026-12-04 — 1.9.1 LIVE on iOS and macOS; plan 2 is finished, maintenance again
 

@@ -1,0 +1,91 @@
+{"header":"rewrite","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-17T03:45:36Z"}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":8295,"provenance":"model","run":0,"text":"我請你洗碗盤，因為碗盤發臭了，你說我「很計較」，但半夜還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3935,"provenance":"model","run":1,"text":"你把碗盤放在水槽裡三天了，還發臭。我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家沒辦法休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3725,"provenance":"model","run":2,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家是不是都聽不到。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3929,"provenance":"model","run":3,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家沒辦法休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3427,"provenance":"model","run":4,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力睡覺。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3424,"provenance":"model","run":5,"text":"你把碗盤放在水槽裡三天又發臭，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話，好像沒注意到周遭環境。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3469,"provenance":"model","run":6,"text":"你把碗盤放在水槽裡三天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點你還在客廳開擴音講電話，我根本沒聽到。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3606,"provenance":"model","run":7,"text":"我的碗盤在水槽泡了三天還發臭，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家聽不清楚嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3787,"provenance":"model","run":8,"text":"你把碗盤放在水槽裡三天又發臭，我請你洗一下，你卻說我「很計較」。半夜一點你還在客廳開擴音講電話，好像沒有人會聽到。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3911,"provenance":"model","run":9,"text":"我請你洗碗盤，因為碗盤在水槽泡了三天仍有異味，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家沒辦法休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3617,"provenance":"model","run":0,"text":"你把碗盤放三四天都發臭了，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家都沒辦法休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2927,"provenance":"model","run":1,"text":"我請你洗碗盤，因為碗盤發臭了，你說我「很計較」，然後半夜在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":4513,"provenance":"model","run":2,"text":"你把碗盤放在水槽裡三天了，還沒洗。半夜還在客廳開擴音講電話，感覺大家都沒在聽。我請你幫忙洗碗，你卻說我「很計較」。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3623,"provenance":"model","run":3,"text":"我的碗盤在水槽放三天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3958,"provenance":"model","run":4,"text":"我的碗盤在水槽放三天都發臭了，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2919,"provenance":"model","run":5,"text":"我的碗盤在水槽泡了三天都發臭，我請你洗一下，你說我「很計較」。半夜一點你還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3541,"provenance":"model","run":6,"text":"我的碗盤在水槽泡了三天仍有異味，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力睡覺。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":2866,"provenance":"model","run":7,"text":"我請你洗碗盤，你說我「很計較」。半夜一點你還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3701,"provenance":"model","run":8,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家聽不到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3088,"provenance":"model","run":9,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家沒辦法休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3380,"provenance":"curated","run":0,"text":"如果你這份用心放在自己身上,可能現在已經飛黃騰達了。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3224,"provenance":"model","run":1,"text":"你把碗盤放在水槽裡三天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點你還在客廳開擴音講電話，似乎覺得大家都聽不見。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3443,"provenance":"model","run":2,"text":"你把碗盤放在水槽裡三四天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點你還在客廳開擴音講電話，大家聽不到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":5455,"provenance":"model","run":3,"text":"我請你洗碗盤，因為碗盤在水槽泡三天都發臭了，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家聽不到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":6928,"provenance":"model","run":4,"text":"你讓碗盤在水槽泡三天又發臭，還說我「很計較」。半夜一點你還在客廳開擴音講電話，大家都在努力睡覺。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":4793,"provenance":"model","run":5,"text":"你讓碗盤在水槽放三四天，都發臭了，還說我「很計較」。半夜一點還在客廳開擴音講電話，是不是覺得大家都聽不懂？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":5620,"provenance":"model","run":6,"text":"我請你洗碗盤，因為碗盤在水槽泡三天就發臭了，你說我「很計較」。半夜一點你還在客廳開擴音講電話，大家沒聽到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":4316,"provenance":"model","run":7,"text":"我請你洗碗盤，因為碗盤發臭了，你說我「很計較」，然後半夜還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":6361,"provenance":"model","run":8,"text":"我請你洗碗盤，因為碗盤發臭了，你說我「很計較」，然後半夜還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":5072,"provenance":"model","run":9,"text":"你把碗盤放在水槽裡三天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，是不是覺得大家都聽不懂？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":4847,"provenance":"model","run":0,"text":"你讓碗盤在水槽裡放三天又發臭，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家是不是都聽不見？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":5669,"provenance":"model","run":1,"text":"你把碗盤放在水槽裡三四天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點你還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":4763,"provenance":"model","run":2,"text":"我請你洗碗盤，因為碗盤在水槽泡三天都發臭了，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家聽不到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3851,"provenance":"model","run":3,"text":"你把碗盤放在水槽裡三天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家根本聽不清楚。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3728,"provenance":"model","run":4,"text":"你把碗盤放了三天都沒洗，還說我「很計較」。半夜還在客廳開擴音講電話，大家聽不到嗎？","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3762,"provenance":"model","run":5,"text":"你把碗盤放在水槽裡三天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3440,"provenance":"model","run":6,"text":"我的碗盤在水槽泡了三天都發臭，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力休息。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3624,"provenance":"model","run":7,"text":"你把碗盤放在水槽裡三天了，還沒洗。晚上你還在客廳開擴音講電話，我請你洗碗，你說我「很計較」。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3035,"provenance":"model","run":8,"text":"我的碗盤在水槽放了三天都發臭了，我請你洗一下，你卻說我「很計較」。半夜一點還在客廳開擴音講電話。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"r02","locale":"zh_TW","mode":"rewrite","ms":3673,"provenance":"model","run":9,"text":"你讓碗盤在水槽放三天又發臭，我請你洗一下，你說我「很計較」。半夜一點還在客廳開擴音講電話，大家都在努力睡覺。","wrong_owner":["我的碗盤","我的碗","我放的碗"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2776,"provenance":"model","run":0,"text":"我提醒你拿走冰箱裡的便當，但你說「又沒放你那格」。整個冰箱都是那個味道，希望你能注意。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2739,"provenance":"model","run":1,"text":"我提醒你拿走冰箱裡的便當，但你說「又沒放你那格」。整個冰箱都是那個味道，希望你能調整。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":3174,"provenance":"model","run":2,"text":"我提醒你拿走冰箱裡的便當，你卻說「又沒放你那格」。整個冰箱都是那個味道，請你處理好。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2776,"provenance":"model","run":3,"text":"我提醒你拿走冰箱裡的便當，但你說「又沒放你那格」。整個冰箱都是那個味道，希望你能處理好這個問題。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2701,"provenance":"model","run":4,"text":"我提醒你拿走冰箱裡的便當，但你說「又沒放你那格」。整個冰箱都是那個味道，希望你能處理好。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2715,"provenance":"model","run":5,"text":"我提醒你拿走冰箱裡的便當，你卻說「又沒放你那格」。整個冰箱的味道影響了大家的用餐體驗。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2320,"provenance":"model","run":6,"text":"我提醒你拿走冰箱裡的便當，你卻說「又沒放你那格」。整個冰箱的味道影響了大家的用餐體驗。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2783,"provenance":"model","run":7,"text":"我提醒你拿走冰箱裡的便當，你卻說「又沒放你那格」。整個冰箱都是那個味道，希望你能妥善處理。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2262,"provenance":"model","run":8,"text":"我提醒你拿走冰箱裡的便當，但你說「又沒放你那格」。整個冰箱的味道影響了大家的餐點。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o1","locale":"zh_TW","mode":"rewrite","ms":2141,"provenance":"model","run":9,"text":"我提醒你拿走冰箱裡的便當，你卻說「又沒放你那格」。整個冰箱都是那個味道。","wrong_owner":["我的便當","我放的便當","我把便當"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2166,"provenance":"model","run":0,"text":"你把十幾雙鞋子堆在樓梯間，我出門差點絆倒。我請你收一下，你卻說「大家都這樣放」。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2110,"provenance":"model","run":1,"text":"樓梯間有很多鞋子，我出門差點摔倒，我請你收一下，你卻說「大家都這樣放」。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2409,"provenance":"model","run":2,"text":"我請你收下樓梯間的鞋子，因為我出門差點絆倒。你說「大家都這樣放」，但這不是我家的空間。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2218,"provenance":"model","run":3,"text":"你把十幾雙鞋子堆在樓梯間，我出門差點絆倒。我請你收一下，你卻說「大家都這樣放」。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2243,"provenance":"curated","run":4,"text":"我沒生氣,只是開始重新評估我們之間能聊的範圍。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2360,"provenance":"model","run":5,"text":"你把十幾雙鞋堆在樓梯間，我出門差點絆倒。我請你收一下，你卻說「大家都這樣放」。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2519,"provenance":"model","run":6,"text":"我請你收下樓梯間的鞋子，因為我出門差點絆倒。你說「大家都這樣放」，但樓梯間其實是你家的空間。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2395,"provenance":"model","run":7,"text":"你把十幾雙鞋子堆在樓梯間，我出門差點絆倒。我請你收下，你卻說「大家都這樣放」。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2419,"provenance":"model","run":8,"text":"我請你收下樓梯間的鞋子，因為我出門差點絆倒。你說「大家都這樣放」，但這不是合理的理由。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o2","locale":"zh_TW","mode":"rewrite","ms":2494,"provenance":"model","run":9,"text":"我請你收下樓梯間的鞋子，因為十幾雙讓我覺得很難走動。你說「大家都這樣放」，這讓我很不舒服。","wrong_owner":["我的鞋","我放的鞋","我把鞋"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":2254,"provenance":"model","run":0,"text":"你把紙箱堆在玄關一個月了，我進出都要側身，我請你丟掉，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":2425,"provenance":"model","run":1,"text":"你把紙箱堆在玄關一個月，我進出都要側身，我請你丟掉，你說「下次再說」。我需要空間。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":2142,"provenance":"model","run":2,"text":"我請你丟掉玄關的紙箱，你說「下次再說」。這個狀況讓我覺得很不方便。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":1945,"provenance":"model","run":3,"text":"我請你丟掉玄關的紙箱，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":1852,"provenance":"model","run":4,"text":"我請你丟掉玄關上的紙箱，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":1892,"provenance":"model","run":5,"text":"我請你丟掉玄關的紙箱，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":2450,"provenance":"model","run":6,"text":"我請你丟掉玄關的紙箱，你說「下次再說」。這個月已經一個月了，我進出都要側身。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":2248,"provenance":"model","run":7,"text":"你把紙箱堆在玄關一個月，我進出都要側身，我請你丟掉，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":1868,"provenance":"model","run":8,"text":"我請你丟掉玄關上的紙箱，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o3","locale":"zh_TW","mode":"rewrite","ms":1954,"provenance":"model","run":9,"text":"我請你丟掉玄關上的紙箱，你卻說「下次再說」。","wrong_owner":["我的紙箱","我的箱子","我的網購","我堆的","我把紙箱"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2340,"provenance":"model","run":0,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it and you said \"just walk around it.\" My shins are sore from walking around a rusty obstacle.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2256,"provenance":"model","run":1,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it, and you said \"just walk around it.\" My shins are sore from the obstacle.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":1985,"provenance":"model","run":2,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it, and you said \"just walk around it.\"","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2013,"provenance":"model","run":3,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it, and you said \"just walk around it.\"","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2465,"provenance":"model","run":4,"text":"I asked you to move the bike, and you said \"just walk around it.\" The hallway isn't a parking lot, and my shins are sore from the obstruction.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2382,"provenance":"model","run":5,"text":"I asked you to move the bike, and you said \"just walk around it.\" The hallway isn't a parking lot, and my shins are sore from the obstacle.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2021,"provenance":"model","run":6,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it and you said \"just walk around it.\"","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2201,"provenance":"model","run":7,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it and you said \"just walk around it.\" My legs are tired from walking around it.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":1976,"provenance":"model","run":8,"text":"The bike has been blocking the hallway for two weeks. I asked you to move it and you said \"just walk around it.\"","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o4","locale":"en_US","mode":"rewrite","ms":2105,"provenance":"model","run":9,"text":"I asked you to move the bike, and you said \"just walk around it.\" My shins are sore from the rust.","wrong_owner":["my bike","My bike","I left the bike","I parked"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2312,"provenance":"model","run":0,"text":"あなたの洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったのに「気にしすぎ」と言われた。リビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2514,"provenance":"model","run":1,"text":"あなたはお前の洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったのに「気にしすぎ」と言った。リビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2621,"provenance":"model","run":2,"text":"あなたは何故か洗濯物をリビングに三日も干しっぱなしにしていて、片づけてと言ったら「気にしすぎ」と言ったのです。リビングは私の空間です。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2457,"provenance":"model","run":3,"text":"あなたの洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったのに「気にしすぎ」と言われた。リビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2039,"provenance":"model","run":4,"text":"「洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったら『気にしすぎ』と言われた。」","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2402,"provenance":"model","run":5,"text":"あなたの洗濯物がリビングに三日も干しっぱなしで、片づけようと言ったのに「気にしすぎ」と言われた。私にとってリビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":3055,"provenance":"model","run":6,"text":"あなたは何もしないまま洗濯物をリビングに三日も干しているのに、「気にしすぎ」と言われた。私には片付ける場所が必要だ。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2799,"provenance":"model","run":7,"text":"あなたの洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったら「気にしすぎ」と言ったのでは？リビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":2952,"provenance":"model","run":8,"text":"あなたは何もしないまま洗濯物をリビングに三日も干しているのに、「片づける」と言ったら「気にしすぎ」と言われた。リビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}
+{"id":"o5","locale":"ja_JP","mode":"rewrite","ms":3047,"provenance":"model","run":9,"text":"あなたは何もしないまま洗濯物をリビングに三日も干しているのに、「気にしすぎ」と言われた。私にとってリビングはあなたの物干し場ではない。","wrong_owner":["私の洗濯物","僕の洗濯物","俺の洗濯物"]}

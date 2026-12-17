@@ -97,3 +97,23 @@ Calls that overlap a run of `photos.full` are dropped by the scheduler log. Base
 `p1dev_p1b` per cell.
 - ≤ 1.10×: no slowdown from 27.3 worth acting on. ≥ 1.30×: 27.3 itself is slower. Between: reported as a small cost.
 - Fewer than 20 clean calls: no result, try the next gap.
+
+## Result A: whose dishes (12:45–12:50)
+
+- **r02: 7 of 40 runs (17.5 %, 95 % CI 9–32 %) wrote 「我的碗盤」.** One more run was curated.
+- **No OS effect is claimed:** 7 < 9, one-sided p = 0.09 against 0/15. With the 20 earlier runs it is 12/60 (p = 0.054),
+  but those runs are what raised the question.
+- **The five new drafts: 0 of 49.** Every output was read; none gives the thing to the user. So this is not a general
+  fault of the rewrite. It shows up on dishes: r02, and r10 (Japanese), which also flipped on 27.2.1 (「私の皿」, one
+  run in each of two builds).
+- r02 is over the 10 % line, so it goes to Jason as a fix. Nothing is changed until he decides.
+- Seen while reading, not counted: 「樓梯間其實是你家的空間」 (o2), a sentence that says the opposite of the draft; one
+  Japanese output that only quotes the draft back (o5) and one with 「あなたはお前の」; several Japanese ones mix who said
+  「気にしすぎ」 (「と言われた」).
+
+**A small fix, checked on paper only.** If the rewrite says "my X", X is a word from the user's text, and the user never
+wrote "my X", draw the rewrite once more at the same temperature. Dry run over all 538 stored model-written rewrites: it
+fires on 15 of the 18 flips (all 14 on r02; it misses 「私の皿」, whose noun is not in the draft) and on 17 others (3 %:
+「我的桌上」, "my shins", 「我的績效」), where it costs about 2 s and nothing else. If two draws are independent, 17.5 % becomes
+about 3 %. Not built and not measured.
+
