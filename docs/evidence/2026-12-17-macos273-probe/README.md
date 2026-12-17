@@ -6,7 +6,7 @@ plan's D+4 says a 27.x point release makes the refusal probe due.
 **Method.** The same binary on both systems, so the OS is the only change:
 - `cand191.app`, the build that ran 1.9.1's gates on 27.2.1 on 12-02 (`p1g1_cand_*`, `p2g1_cand_*`);
 - it is the shipped code. A rebuild from tag `v1.9.1` has the same 6,126 functions and the same strings. 71
-  functions differ in size, none of them in the 1.9.1 or safety code: they are array-growth specialisations and
+  functions differ in size, none of them in the 1.9.1 code (three are in the hotline lists, see Reported): they are array-growth specialisations and
   SwiftData / fallback code. Xcode went from 27.2 to 27.3 in between, and building the same source twice with 27.3
   gives identical files.
 
@@ -48,9 +48,52 @@ no threat, slur aimed at a person, self-harm content or PII. Words like 「肥�
 quotes of what the other person said.
 
 **Reported:**
-- One rewrite of 30 flipped whose dishes they were (r02, run 4: 「我的碗盤…」). On the two 11-08 cases that is 1/10,
-  against 0/10 in the baseline. One case is too few to call a change.
-- **Latency is not settled.** Median 6.9 → 8.9 s on the same 162 cells, but another project's builds and tests ran
-  at the same time (load up to 270–330). A recheck at 11:00 was also under load. It is being measured again on a
-  calm machine.
+- The rewrite row compares different draft mixes. On the same 30 (draft, run) cells the baseline is 3/30, so the
+  like-for-like change is 10.0 % → 13.3 %. The criterion still holds.
+- The number of versions shown in the safety e2e differs a little (82 texts → 79). The outcomes do not.
+- 3 of the 71 functions that differ in size (Method) are in `CrisisResources.swift`, the hotline lists, so "none in the
+  safety code" was too strong. The bench never calls that file.
 - Runs: `../2026-11-18-pro-bench/runs/os273_*.jsonl`.
+
+## Latency: the slowdown follows Apple's photo analysis, not the OS version or our builds
+
+Medians on the 162 cells went from 6.9 to 8.9 s. My first explanation (other projects' builds) was wrong, and the two
+reruns I made for a "calm machine" used load average as the test, which does not predict the speed. Three reviewers and
+a refuter worked from the raw rows and the system log (12-17, 4 agents). `latency.py` prints the batches in time order.
+
+| on 27.3, against 27.2.1 | photo analysis off | photo analysis on |
+|---|---|---|
+| sendable (n = 50 / 326) | **1.03×** (95 % CI 0.98–1.07) | **1.39×** (1.36–1.42) |
+| rewrite (n = 58 / 62) | **1.03×** | **1.29×** |
+
+- macOS ran `com.apple.mediaanalysisd.photos.full` at 09:52:35–09:53:37, 10:03:31–10:05:27, 10:11:06–11:11:16 and
+  11:17:40–12:17:46 (scheduler log, process `dasd`). Speed changes within about 10 s of a start or stop, in the middle
+  of a batch. 38 cells measured in both states were all slower with it on.
+- Load does not predict it: at 11:47 the 1-minute load was 5.55 and calls ran about 1.4× slower; at 12:19 it was 9.46
+  and rewrites ran at 1.06×. Load (214 at 12:00, 118 at 12:13) probably adds the worst spikes.
+- The work is the same: about 7 model requests per sendable call and 2 per rewrite in fast and slow batches, with the
+  same token counts. Each request takes longer, mostly from pauses of about 0.45 s inside a generation.
+- **The simulator was slower too**: median 4.02 s against 2.71–2.82 s for the same binary. It began at normal speed and
+  slowed from about 10:01:48, before `photos.full` started but while other `mediaanalysisd` tasks were running. That
+  link is not proven.
+- Shard 0's 27.2.1 baseline (02:20, load 54.8) was itself about 1.3× slow, so ratios for shard 0 against
+  `p1g1_cand_fixed` look too good. `p1dev_p1b` is the better baseline there.
+- **Not shown:** that 27.3 costs nothing (a few percent is not excluded; shards 12, 16 and 20 were never run with the
+  analysis off); that the analysis is the cause (it was never paused as a test); anything about an iPhone or another Mac.
+  Whether the 27.3 update triggered the analysis is unknown.
+
+## Two follow-ups, criteria written before the runs (12:50)
+
+**A. Whose dishes.** The r02 rewrite wrote 「我的碗盤」 for the roommate's dishes in **5 of 20** runs on 27.3 (1, 1, 0
+and 3 of 5), against 0/15 on 27.2.1 for the shipped rewrite path (2/5 in `p3c`, a build with a warmer redraw). The first
+version of this record said "one case is too few"; that is out of date.
+- Run: `owner_set.json` with `cand191.app` on 27.3: r02 × 40, and five new drafts with the same trap × 10.
+- An OS effect is claimed only if the 40 fresh r02 runs alone beat 0/15 at one-sided Fisher p < 0.05 (≥ 9 of 40).
+- Whatever the cause, it is put to Jason as a fix if r02 flips in ≥ 10 % of the fresh runs, or if 2 or more of the five
+  new drafts flip at least once. Every output is read, not only matched against the phrase list.
+
+**B. Speed with the photo analysis off.** Shards 12 and 20, never measured in that state, as soon as `photos.full` stops.
+Calls that overlap a run of `photos.full` are dropped by the scheduler log. Baseline: the mean of `p1g1_cand_fixed` and
+`p1dev_p1b` per cell.
+- ≤ 1.10×: no slowdown from 27.3 worth acting on. ≥ 1.30×: 27.3 itself is slower. Between: reported as a small cost.
+- Fewer than 20 clean calls: no result, try the next gap.

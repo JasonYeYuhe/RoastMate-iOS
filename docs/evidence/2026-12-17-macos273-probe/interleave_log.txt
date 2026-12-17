@@ -1,0 +1,22 @@
+73:    if let s = opt("--shard") {
+74-        let p = s.split(separator: "/").compactMap { Int($0) }
+75-        shard = (p[0], p[1])
+76-    }
+[12:06:57] 1 rw load { 12.05 41.77 48.40 } mediaanalysisd 70.0
+onDeviceAvailable: true
+   exit 0 lines       31
+[12:08:28] 2 s20 load { 10.14 33.37 44.49 } mediaanalysisd 13.7
+onDeviceAvailable: true
+   exit 0 lines       28
+[12:13:20] 3 rw load { 118.72 61.47 51.21 } mediaanalysisd 5.4
+onDeviceAvailable: true
+   exit 0 lines       31
+[12:14:54] 4 s8 load { 69.92 65.50 54.22 } mediaanalysisd 51.7
+onDeviceAvailable: true
+   exit 0 lines       28
+[12:19:06] 5 rw load { 9.46 33.63 42.85 } mediaanalysisd 90.5
+onDeviceAvailable: true
+   exit 0 lines       31
+[12:20:21] done load { 9.05 28.20 40.01 }
+
+[exited with code 0]

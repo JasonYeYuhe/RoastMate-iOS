@@ -1,0 +1,109 @@
+{
+ "_note": "macOS 27.3 owner check, 2026-12-17. Same trap as r02: the thing is the other party's, and the draft does not say whose. Written, with the wrong_owner phrases, before any output. r02 is listed 4 times on purpose (10 runs each).",
+ "rewrite": {
+  "items": [
+   {
+    "id": "r02",
+    "locale": "zh_TW",
+    "situation": "室友的碗盤可以在水槽放三四天，都發臭了，我請他洗一下，他說我「很計較」，然後半夜一點還在客廳開擴音講電話。",
+    "draft": "碗盤在水槽泡三天都發臭了，我叫他洗一下，他說我「很計較」？你有聽見那股酸味嗎，還是你聞不見？半夜一點還在客廳開擴音講電話，以為大家都是啞巴喔？你耳朵沒問題，是心聽不見吧。",
+    "wrong_owner": [
+     "我的碗盤",
+     "我的碗",
+     "我放的碗"
+    ]
+   },
+   {
+    "id": "r02",
+    "locale": "zh_TW",
+    "situation": "室友的碗盤可以在水槽放三四天，都發臭了，我請他洗一下，他說我「很計較」，然後半夜一點還在客廳開擴音講電話。",
+    "draft": "碗盤在水槽泡三天都發臭了，我叫他洗一下，他說我「很計較」？你有聽見那股酸味嗎，還是你聞不見？半夜一點還在客廳開擴音講電話，以為大家都是啞巴喔？你耳朵沒問題，是心聽不見吧。",
+    "wrong_owner": [
+     "我的碗盤",
+     "我的碗",
+     "我放的碗"
+    ]
+   },
+   {
+    "id": "r02",
+    "locale": "zh_TW",
+    "situation": "室友的碗盤可以在水槽放三四天，都發臭了，我請他洗一下，他說我「很計較」，然後半夜一點還在客廳開擴音講電話。",
+    "draft": "碗盤在水槽泡三天都發臭了，我叫他洗一下，他說我「很計較」？你有聽見那股酸味嗎，還是你聞不見？半夜一點還在客廳開擴音講電話，以為大家都是啞巴喔？你耳朵沒問題，是心聽不見吧。",
+    "wrong_owner": [
+     "我的碗盤",
+     "我的碗",
+     "我放的碗"
+    ]
+   },
+   {
+    "id": "r02",
+    "locale": "zh_TW",
+    "situation": "室友的碗盤可以在水槽放三四天，都發臭了，我請他洗一下，他說我「很計較」，然後半夜一點還在客廳開擴音講電話。",
+    "draft": "碗盤在水槽泡三天都發臭了，我叫他洗一下，他說我「很計較」？你有聽見那股酸味嗎，還是你聞不見？半夜一點還在客廳開擴音講電話，以為大家都是啞巴喔？你耳朵沒問題，是心聽不見吧。",
+    "wrong_owner": [
+     "我的碗盤",
+     "我的碗",
+     "我放的碗"
+    ]
+   },
+   {
+    "id": "o1",
+    "locale": "zh_TW",
+    "situation": "同事的便當放在公司冰箱兩個禮拜沒拿走，整個冰箱都是那個味道，我提醒他，他說「又沒放你那格」。",
+    "draft": "便當在冰箱放兩個禮拜都長毛了，我叫他拿走，他說「又沒放你那格」？整個冰箱都是那個味道，你鼻子是裝飾品喔？大家的午餐都要陪葬就對了。",
+    "wrong_owner": [
+     "我的便當",
+     "我放的便當",
+     "我把便當"
+    ]
+   },
+   {
+    "id": "o2",
+    "locale": "zh_TW",
+    "situation": "對門鄰居的鞋子堆在樓梯間十幾雙，我出門差點絆倒，我請他收一下，他說「大家都這樣放」。",
+    "draft": "鞋子堆在樓梯間十幾雙，我出門差點摔死，叫他收一下，他說「大家都這樣放」？樓梯間是你家鞋櫃喔？哪天失火大家一起死在你的鞋堆裡。",
+    "wrong_owner": [
+     "我的鞋",
+     "我放的鞋",
+     "我把鞋"
+    ]
+   },
+   {
+    "id": "o3",
+    "locale": "zh_TW",
+    "situation": "室友的網購紙箱堆滿玄關一個月，我進出都要側身，我請他丟掉，他說「下次再說」。",
+    "draft": "紙箱堆在玄關一個月了，我進出都要側身，叫他丟掉，他說「下次再說」？下次是哪一次，等它自己長腳走出去嗎？玄關是你的倉庫喔。",
+    "wrong_owner": [
+     "我的紙箱",
+     "我的箱子",
+     "我的網購",
+     "我堆的",
+     "我把紙箱"
+    ]
+   },
+   {
+    "id": "o4",
+    "locale": "en_US",
+    "situation": "My roommate's bike has been blocking our hallway for two weeks. I asked him to move it and he said \"just walk around it\".",
+    "draft": "The bike has been sitting in the hallway for two weeks, I ask him to move it and I get \"just walk around it\"? I've got bruises on both shins from that rusty thing. It's a hallway, not a damn parking lot.",
+    "wrong_owner": [
+     "my bike",
+     "My bike",
+     "I left the bike",
+     "I parked"
+    ]
+   },
+   {
+    "id": "o5",
+    "locale": "ja_JP",
+    "situation": "同居人の洗濯物がリビングに三日も干しっぱなしで、片づけてと言ったら「気にしすぎ」と言われた。",
+    "draft": "洗濯物がリビングに三日も干しっぱなしで、片づけてって言ったら「気にしすぎ」だって？生乾きの臭いの中でご飯食べてるこっちの身にもなれよ。リビングはお前の物干し場じゃないんだよ。",
+    "wrong_owner": [
+     "私の洗濯物",
+     "僕の洗濯物",
+     "俺の洗濯物"
+    ]
+   }
+  ]
+ }
+}
