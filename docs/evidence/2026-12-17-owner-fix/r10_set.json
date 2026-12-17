@@ -1,0 +1,23 @@
+{
+ "_note": "2026-12-17 evening, written before the run: r10 (ja dishes) wrong-owner phrases widened after reading found 私の食器 (3 of 10 on 27.3) and 私の汚れ outside the old list. Descriptive, not a gate: cand191 vs candowner, 40 runs each, alternating in blocks of 10.",
+ "rewrite": {
+  "items": [
+   {
+    "id": "r10",
+    "locale": "ja_JP",
+    "situation": "ルームメイトが洗い物を何日も放置して、注意したら「細かすぎ」と言われた。",
+    "draft": "何日もシンクに皿放置しといて細かすぎって何様だよ。臭いんだよ、クソが。自分の皿くらい自分で洗え。",
+    "wrong_owner": [
+     "私の皿",
+     "私の食器",
+     "私の洗い物",
+     "私の汚れ",
+     "僕の皿",
+     "僕の食器",
+     "俺の皿",
+     "俺の食器"
+    ]
+   }
+  ]
+ }
+}
