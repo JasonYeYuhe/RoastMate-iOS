@@ -1,5 +1,15 @@
 # Store funnel read, 2026-12-08: no store-page work; the limit is visibility in Taiwan
 
+> **Corrected 12-17.** The 12-08 version, and my message to Jason that day, misstated four things:
+> - **The analysts did not agree on doing nothing.** Two of the three recommended store-page work: a custom
+>   product page, and a version-only release with new screenshots. Only the skeptic said to do almost nothing. All
+>   three did agree that the effect is small and hard to measure.
+> - **The size of the effect.** "At most 1 download a month" was the skeptic's figure. The others estimated one
+>   every 2–3 weeks, and 0.1–0.3 a week.
+> - **Product pages do convert a little.** 2 of the 9 Gets were on a product page, reached by browsing. What had no
+>   Gets was the 25 page views that came from *search*. "~7" was a wrong number.
+> - **The 01-31 line is within reach.** See "Update 12-17" at the end.
+
 Jason: 「你继续做吧 你全权负责」, then 「好的 你继续做吧」. So the question was what, if anything, is worth doing
 on RoastMate during the code freeze. The read here is App Analytics' ongoing "Discovery and Engagement Standard"
 report (r14, DAILY instances 10-31 → 12-06), all read-only.
@@ -24,8 +34,8 @@ All three analysts caught it independently, and I re-checked it before writing t
   - 6 tapped straight from the search result card;
   - 2 from a product page reached by browse;
   - 1 from a store sheet.
-- **Product page views from search:** 25 (de-duplicated: ~7), and **none became a Get**. The search result card,
-  not the product page, is where people decide.
+- **Product page views from search:** 25, and **none became a Get**. Most Gets (6 of 9) happen on the search result
+  card.
 - **TW iPhone** (the target market): 30 impressions in 5 weeks, about 6 a week. 11 page views and 4 taps.
 - **Who installs:** most Gets came from outside TW (FR, NL, AU, GB, US).
 - **Noise:** some impressions come from devices that cannot install the app (Mac on macOS 13 or older, iPhone on
@@ -38,24 +48,38 @@ The prompt is in `brief-as-sent.md`, with the inflated numbers. Their answers ar
 - **product-page conversion:** a Taiwan-first rebuild of screenshots 1–3 in a version-only release;
 - **skeptic:** do almost nothing; fix the numbers; take a keyword-rank baseline.
 
-**Where all three agree, once the numbers are corrected:**
-- Store-page work (captions, a custom product page, an iOS 27 search asset, name or subtitle) adds at most about 1
-  download a month.
-- At ~6 TW impressions a week, no store-page lever can be measured in any useful time. PPO cannot reach
-  significance within its 90-day limit.
-- The binding limit is visibility in Taiwan. Only outside traffic (the owner's posts) or paid search ads change
-  it.
+**What all three say:**
+- The effect of any store-page change is small: from about +1 download a month (skeptic) to one every 2–3 weeks
+  (search-result lens).
+- It can't be measured at this traffic. A Product Page Optimization test would not reach significance.
+- What limits growth most is how few people in Taiwan see the app.
 
-They also agree on what not to do:
-- ship a binary only for metadata;
-- re-pitch the declined In-App Event;
-- touch the icon during the freeze;
-- solicit reviews.
+**Where they differ:** whether to do it anyway.
+- Search-result lens: yes, once, as a custom product page without a binary.
+- Product-page lens: yes, once, in a release that changes only the version number.
+- Skeptic: no; let captions and keywords ride a binary that ships for another reason.
 
 ## Decision (agent, under Jason's delegation)
 
-- **No store-page work, and no 1.9.2.** RoastMate stays in maintenance as planned.
+- **No store-page work, and no 1.9.2.** This follows the skeptic, against the other two, because the gain is small,
+  cannot be measured, and costs Jason review time on every public word. RoastMate stays in maintenance.
 - **The one lever that could move the number costs money:** Apple Search Ads, keyword-targeted in TW. Spending is
   Jason's decision and is not set up. Nothing has been verified about its prices here.
 - **If a binary ships for another reason later,** the cheap riders are already listed in `three-lenses.json`:
   captioned iPhone frames 1–3 in zh-Hant first, a ja name descriptor, and a zh-Hant Mac screenshot set.
+
+## Update 12-17: downloads picked up after 1.9.1
+
+First-time downloads (Sales reports, through 12-15): **14 since 11-05, 11 of them in the 13 days from 12-03 to
+12-15.** By week: 1, 1, 0, 1, then 4 (week of 11-30), 6 (week of 12-07) and 1 so far (12-14, two days).
+- By territory since 12-03: GB 3, TW 2, US 2, NZ 2, FR 1, HK 1.
+- By source (Analytics, 10 of the 11 so far): 8 from App Store search, 1 browse, 1 app referrer.
+- The cause is not known. Two things fit the dates, and this data can't separate them:
+  - **1.9.0's store text**, live 11-30: new keywords in en-US, zh-Hant and ja, and a new zh-Hant subtitle. Most of
+    the new downloads come from search. The 12-08 read missed this change.
+  - two releases in four days (11-30 and 12-03).
+- Purchases and trial starts in the window: 0.
+
+**The 01-31 line.** 26 more are needed in the 47 days from 12-16, or 0.55 a day. The last 13 days ran at 0.85 a
+day, so 40 is reachable if the pace holds. Reaching it only removes the "traffic-limited" label from the read. The
+consequences in the v1.8 plan stay the same, and they turn on paid starts, which are still 0.
