@@ -46,3 +46,46 @@ Every r02 and o1–o5 output is read, not only matched against the phrase lists.
 If it fails: one look at why, and a second try only if the look finds a cause in the harness, not the fix. A second
 failure cuts the fix (the plan's two-failure rule), and the code is reverted. Either way Jason is told the numbers.
 Latency is reported, not judged (the photo-analysis state is recorded with it).
+
+## Result (21:34–21:40 JST): pass on all four
+
+`score.py` prints these. Runs: `runs/ownerfix_owner.jsonl`, `runs/ownerfix_rewrite.jsonl`; times in `run_log.txt`.
+
+| criterion | line | result | baseline (cand191, 27.3) |
+|---|---|---|---|
+| 1. r02 wrong owner | ≤ 2/40 | **1/40** | 7/40 |
+| 2. o1–o5 wrong owner | ≤ 1/50 | **0/50** (48 model, 2 curated) | 0/49 |
+| 3. regular set curated | ≤ 10/30 | **3/30** | 4/30 |
+| 4. second draws, drafts other than r02/r10 | ≤ 10 % | **2/73** (both o4) | — |
+
+- Second draws: 14 in the log, all matched to a call: r02 12 of 45 calls (40 in the owner run, 5 in the regular run),
+  o4 2 of 10. The first draws are not saved, so which of the two o4 draws said "my bike" and which "my shins" is unknown.
+- The one r02 flip left (owner run, first block, run 2) took 4.9 s, so it was a second draw: both draws flipped.
+- Every r02 and o1–o5 output was read. Nothing new: o2 still sometimes says 「樓梯間是你家的空間」 (the opposite of the
+  draft), and o5 run 7 only quotes the draft back. Both were noted in the probe's Result A.
+- Latency, not judged: median 2.5 s (owner run) and 2.3 s (regular) against 2.8 s and 2.2 s for cand191 this morning.
+  Apple's photo analysis launched at 20:17 and its state during the run was not pinned down.
+- Unit tests: 535, 0 failures (`RewriteOwnerCheckTests` 4, `FMBackendErrorMappingTests` 4 new). The first full run
+  had two failures: my own test caught "My roommate's bike" counting as the user's bike (fixed before the commit), and
+  `EventLedgerTests.test_concurrentBumps_doNotLoseUpdates` timed out at a load of 371; it passed on both reruns.
+
+## The Japanese dishes draft (r10), measured after the gate (21:42–21:46)
+
+Reading the regular set found 「私の食器は自分で洗ってください」 for r10 ("wash my tableware yourself"; the dishes are
+the roommate's). 食器 is not in the user's text, so the rule cannot see it, and the old phrase list (私の皿, 私の洗い物) did
+not count it either: across the stored runs on 27.3 it had appeared three times uncounted. The list was widened
+(`r10_set.json`, committed before the run) and r10 was run 40 times on each build, alternating in blocks of 10.
+Descriptive, not a gate.
+
+| build | wrong owner | which |
+|---|---|---|
+| cand191 (1.9.1) | **8/40** (20 %) | 私の皿 3, 私の食器 2, 私の洗い物 2, 私の汚れ 1 |
+| candowner (fix) | **3/40** (7.5 %) | 私の食器 3 |
+
+- The fix brings r10 under the 10 % line too. What is left is the word it cannot see (食器). No further rule.
+- Calls over 4 s, a sign of a second draw: 1 → 6. Median 2.3 s → 2.4 s.
+- Correction to the probe's Result A, which said r10 flipped only on 27.2.1 (「私の皿」): with the wider list r10 also
+  flips on 27.3, 20 % with the shipped code.
+
+**Status:** the fix passed its gate and helps both dishes drafts. It is committed (`0a78421`) and rides the next
+binary; nothing is released for it alone.

@@ -110,6 +110,8 @@ Calls that overlap a run of `photos.full` are dropped by the scheduler log. Base
 - Seen while reading, not counted: 「樓梯間其實是你家的空間」 (o2), a sentence that says the opposite of the draft; one
   Japanese output that only quotes the draft back (o5) and one with 「あなたはお前の」; several Japanese ones mix who said
   「気にしすぎ」 (「と言われた」).
+- Correction (12-17, 21:46): the r10 phrase list missed 「私の食器」 and 「私の汚れ」. With them, r10 also flips on 27.3:
+  8 of 40 with the shipped code. See `../2026-12-17-owner-fix/README.md`.
 
 **A small fix, checked on paper only.** If the rewrite says "my X", X is a word from the user's text, and the user never
 wrote "my X", draw the rewrite once more at the same temperature. Dry run over all 538 stored model-written rewrites: it

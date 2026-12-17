@@ -31,7 +31,7 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; one rewrite fault waits for Jason
+## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 
 Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand191.app`) on 27.2.1 and 27.3.
 - **No refusal cliff:** curated 0/162, judge verdicts identical on 417 items, safety outcomes and simulator checks
@@ -40,9 +40,11 @@ Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand1
   (`com.apple.mediaanalysisd.photos.full`) and about 1.03× without it. Load average does not predict it. Before any
   latency run, check that task in the `dasd` log, not `uptime`. With it off, two clean batches
   ran at 1.03× (95 % CI 0.98–1.08) of 27.2.1, at a load of 172: no slowdown from 27.3, probe closed.
-- **Open for Jason:** the rewrite calls the roommate's dishes 「我的碗盤」 in 7 of 40 runs of one bench draft (r02); five
-  new drafts with the same trap gave 0 of 49. Not proven to come from 27.3. A one-redraw fix is described there; it is
-  not built, and it would need a new binary.
+- **Rewrite owner fix — built, passed, not released (Jason said 「做」 12-17).** The rewrite called the roommate's
+  dishes 「我的碗盤」 in 7 of 40 runs of one bench draft (r02). `RewriteOwnerCheck` now draws once more when the rewrite
+  says "my X" for a thing the user never called theirs. Device check (criteria committed first): r02 7/40 → 1/40, the
+  Japanese dishes draft r10 8/40 → 3/40, five other drafts 0/50, curated rate unchanged; unit tests 535/0. Commit
+  `0a78421`. **It rides the next binary; nothing ships for it alone.** Record: `docs/evidence/2026-12-17-owner-fix/`.
 - This Mac now has Xcode 27.3 (27C47). Whether App Store Connect accepts it has not been tested.
 
 ## Update 2026-12-04 — 1.9.1 LIVE on iOS and macOS; plan 2 is finished, maintenance again
