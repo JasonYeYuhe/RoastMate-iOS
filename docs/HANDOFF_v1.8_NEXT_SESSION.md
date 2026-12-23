@@ -50,12 +50,13 @@ Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一�
 **Known and accepted:** the Mac menu bar, Share Extension and Siri intent work before anyone has confirmed 18 (as in
 1.9.1); they only honour a block that already exists.
 
-**Waits for Jason:** his yes to the public words (age strings, What's New in `build/v1.9.2-release-notes-draft.md`,
+**Waits for Jason:** his yes to the public words (all in `build/v1.9.2-words-to-approve.md`; the web pages are
 `docs/evidence/2026-12-23-age-signal/pages.diff`), to the submission, and ≥30 GB free disk for the simulator; one
 run on a real iPhone with the sandbox age scenarios.
 **Then, in order:** full unit + UI suite on the simulator (fresh install, upgrade from 1.9.1, blocked screen, iOS
-18.5) → macOS version record → build and upload → questionnaire "Age Assurance" = Yes with the submission → publish the
-three pages when it goes live → tag, push.
+18.5) → macOS version record → build and upload → publish the three pages just before submitting (App Review follows the
+links; set `PUBLISH-DATE`) → questionnaire "Age Assurance" = Yes with the submission → tag and push when live. The iOS
+repo is public, so the commits stay local until he has approved the words.
 
 ## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 

@@ -24,7 +24,7 @@
 "onboarding.safety.acknowledge" = "I understand";
 
 "ageGate.title" = "Mature humor ahead";
-"ageGate.body" = "This app contains mature, sarcastic, and satirical content. By continuing, you confirm you're 18 or older.";
+"ageGate.body" = "This app contains mature, sarcastic, and satirical content. By continuing, you confirm you're 18 or older, as our updated Terms of Use require.";
 "ageGate.confirm" = "I'm 18+";
 "ageGate.blocked.title" = "For adults 18 and over";
 "ageGate.blocked.body" = "The age range shared by your Apple Account says you're under 18, so you can't use this app. The age range is only checked on this device and is never sent to us.";
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "Composed, Sharp, and Savage always run on-device and never use cloud.";
 
 "settings.about_ai.title" = "About the AI";
-"settings.about_ai.body" = "Calm / Sharp / Savage and the Make-it-sendable rewrite run on Apple's on-device Foundation Models — we never see that text. Where that model is unavailable, these modes and the rewrite show a clearly-marked example response instead; you are never charged for an example. Vent and Feral can use our developer-owned cloud proxy to a third-party LLM provider for stronger cathartic output, but only after you explicitly allow it (you choose the first time, and can change it here anytime). Separately, your saved history syncs through your own private iCloud account so it is on all your devices — that is Apple's storage, not ours, and we cannot read it.";
+"settings.about_ai.body" = "Calm / Sharp / Savage and the Make-it-sendable rewrite run on Apple's on-device Foundation Models — we never see that text. Where that model is unavailable, these modes and the rewrite show a clearly-marked example response instead; you are never charged for an example. Vent and Feral can use our developer-owned cloud proxy to a third-party LLM provider for stronger cathartic output, but only after you explicitly allow it (you choose the first time, and can change it here anytime). Separately, your saved history syncs through your own private iCloud account so it is on all your devices — that is Apple's storage, not ours, and we cannot read it. On iOS 26 or macOS 26 and later, the app may also ask Apple for your age range; it is checked on this device and never sent to us.";
 
 "settings.subscription.upgrade" = "Upgrade to Pro";
 "settings.subscription.manage" = "Manage subscription";

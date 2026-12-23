@@ -1,5 +1,5 @@
 diff --git a/privacy.html b/privacy.html
-index bda659f..de5a0f2 100644
+index bda659f..c364a83 100644
 --- a/privacy.html
 +++ b/privacy.html
 @@ -21,7 +21,7 @@
@@ -11,35 +11,63 @@ index bda659f..de5a0f2 100644
  
      <h2>The short version</h2>
      <ul>
+@@ -44,7 +44,7 @@
+     <p>
+       Generated responses are stored on your device in a SwiftData store, and — if you are signed in
+       to iCloud — mirrored to your own private iCloud database (see section 3). You can delete
+-      entries from History at any time.
++      entries from History at any time (if the app is blocked for age, see section 6).
+     </p>
+ 
+     <h2>1a. Cloud generation (Vent / Feral, Roommate group)</h2>
 @@ -124,7 +124,8 @@
      <p>RoastMate AI integrates no analytics SDK and no advertising SDK. For the cloud paths (Vent / Feral and, in the Simplified Chinese app, the Roommate group), the request is proxied through Cloudflare (our Worker host) and forwarded to a third-party LLM inference provider (currently OpenRouter, which passes it to a hosting provider for the selected model). The Worker's operational logs, which contain no text and no identifiers (see 1a), go to Datadog. Apple's iCloud (CloudKit) is used automatically whenever you are signed in to iCloud, to sync your data to your own private iCloud database (see section 3). No other third parties are involved.</p>
  
      <h2>6. Children</h2>
 -    <p>RoastMate AI is rated 17+/18+ (IARC) for mature humor and sarcasm. It is not intended for children under 17.</p>
 +    <p>RoastMate AI is rated 18+ for mature humor and sarcasm. It is not intended for anyone under 18.</p>
-+    <p><strong>Age range.</strong> On iOS 26 or macOS 26 and later, the app may ask Apple for your age range, for example where the law requires it. You choose whether to share it. The check happens on your device; we do not keep the range or send it anywhere. The app only remembers, on that device, that you confirmed you are 18 or older, which app version last asked (or tried to), and whether the app is blocked because the shared range is under 18.</p>
++    <p><strong>Age range.</strong> From version 1.9.2, on iOS 26, iPadOS 26 or macOS 26 and later, the app asks Apple for your age range if you use the US App Store, and elsewhere when Apple reports that the law requires it. Apple answers according to your Age Range for Apps setting; in some countries and regions Apple has to share the range, and you may not be able to turn that off. The check happens on your device; we do not keep the range or send it anywhere. On that device the app remembers which app version last asked (or tried to) and whether it is blocked because the shared range is under 18. That you confirmed you are 18 or older is remembered on the device and also saved with your settings, which sync through your own iCloud (see section 3). While the app is blocked you cannot open History; to remove what is stored, delete the app, and for the iCloud copy follow our <a href="support.html">Support</a> page.</p>
  
      <h2>7. Your rights</h2>
      <p>Our cloud proxy does not retain a copy of your request text, so there is no historical content stored at us to access, export, or delete; the rate-limit counters expire automatically within about 48 hours. In-app data can be deleted entry by entry in History or by uninstalling the app (for the iCloud copy, see section 3). To stop all cloud routing, turn off <em>Settings → AI &amp; Privacy → Vent / Feral via Cloud AI</em> and, in the Simplified Chinese app, <em>Roommate group on the cloud</em>.</p>
 diff --git a/support.html b/support.html
-index 77f3c5a..8802ed7 100644
+index 77f3c5a..8c2901c 100644
 --- a/support.html
 +++ b/support.html
-@@ -40,6 +40,9 @@
-     <h3>Does my text leave my device?</h3>
-     <p>It depends on the intensity. Calm, Sharp, Savage and the "Make it sendable" rewrite run entirely on your device via Apple's Foundation Models — that text never leaves the device and works in Airplane Mode. Vent and Feral private drafts route through a developer-owned cloud proxy by default (Apple's on-device model won't produce real venting); the situation text plus an anonymous per-install device ID are sent for inference and our proxy keeps no copy. You can switch Vent / Feral to local in <em>Settings → AI &amp; Privacy → Stronger Vent / Feral (Cloud AI)</em>. See our <a href="privacy.html">Privacy Policy</a> for the full data-flow.</p>
+@@ -35,10 +35,13 @@
+     <h2>Frequently asked questions</h2>
  
+     <h3>The generator suddenly stopped — what happened?</h3>
+-    <p>RoastMate AI on the free tier allows 5 generations per day. The counter resets at local midnight. Upgrade to Pro for unlimited generations.</p>
++    <p>The free tier starts with 10 credits, plus 2 free generations a day in the first week. When they run out, buy credits or upgrade to Pro for unlimited generations.</p>
+ 
+     <h3>Does my text leave my device?</h3>
+-    <p>It depends on the intensity. Calm, Sharp, Savage and the "Make it sendable" rewrite run entirely on your device via Apple's Foundation Models — that text never leaves the device and works in Airplane Mode. Vent and Feral private drafts route through a developer-owned cloud proxy by default (Apple's on-device model won't produce real venting); the situation text plus an anonymous per-install device ID are sent for inference and our proxy keeps no copy. You can switch Vent / Feral to local in <em>Settings → AI &amp; Privacy → Stronger Vent / Feral (Cloud AI)</em>. See our <a href="privacy.html">Privacy Policy</a> for the full data-flow.</p>
++    <p>It depends on the intensity. Calm, Sharp, Savage and the "Make it sendable" rewrite run entirely on your device via Apple's Foundation Models — that text never leaves the device and works in Airplane Mode. Vent and Feral private drafts use a developer-owned cloud proxy only after you allow it (Apple's on-device model won't produce real venting); the situation text plus an anonymous per-install device ID are sent for inference and our proxy keeps no copy. You can turn this off in <em>Settings → AI &amp; Privacy → Vent / Feral via Cloud AI</em>; Vent and Feral then show labelled examples. See our <a href="privacy.html">Privacy Policy</a> for the full data-flow.</p>
++
 +    <h3>The app says it is for adults 18 and over, but I am an adult.</h3>
 +    <p>The app shows that screen when the age range shared by your Apple Account is under 18. Apple keeps your last answer until you reset it: on iPhone or iPad go to <em>Settings → [your name] → Personal Information → Age Range for Apps → [the app] → Share Age Range Again</em>, on a Mac to <em>System Settings → Family → [your name] → Personal Information → Age Range for Apps → [the app] → Share Age Range Again</em>. If you corrected your birthdate, turn Age Range for Apps on again there first. Then tap "Check again" in the app. If it still does not work, email us.</p>
-+
+ 
      <h3>How do I cancel my subscription?</h3>
      <p>Open the App Store app on your iPhone → tap your profile picture → tap "Subscriptions" → tap "RoastMate Pro" → tap "Cancel Subscription". Apple handles all subscription billing.</p>
+@@ -53,10 +56,10 @@
+     <p>Sign in with Apple stores only a stable user ID in your device's Keychain (it doesn't share your real Apple ID with us). Whenever you're signed in to iCloud, your roast History and Settings sync automatically to your own iCloud private database — only accessible to your own Apple-ID-signed-in devices.</p>
  
+     <h3>I want to delete everything.</h3>
+-    <p>In the app: <em>Settings → History → Clear all</em>. To also wipe the iCloud copy: iPhone Settings → [Your Name] → iCloud → Manage Storage → RoastMate AI → Delete from iCloud. Uninstalling the app removes the on-device store.</p>
++    <p>In the app, delete entries in <em>History</em>. To also wipe the iCloud copy: iPhone Settings → [Your Name] → iCloud → Manage Storage → RoastMate AI → Delete from iCloud. Uninstalling the app removes the on-device store.</p>
+ 
+     <h3>I'm a journalist / security researcher / parent — how do I verify the privacy claims?</h3>
+-    <p>To verify the local-only path: open <em>Settings → AI &amp; Privacy</em> and turn off "Stronger Vent / Feral (Cloud AI)", then enable Airplane Mode. Every intensity will continue to produce output, confirming nothing is fetched from a server. With Cloud AI on (the default), Vent and Feral send the situation text to our Cloudflare Worker; the Privacy Policy describes exactly what is sent and what is (not) retained. Email us at the address above for anything further.</p>
++    <p>To verify the local-only path: open <em>Settings → AI &amp; Privacy</em> and turn off "Vent / Feral via Cloud AI", then enable Airplane Mode. On a device with Apple Intelligence, Calm, Sharp, Savage and the rewrite keep working, and Vent and Feral show labelled examples, confirming nothing is fetched from a server. If you allow Cloud AI, Vent and Feral send the situation text to our Cloudflare Worker; the Privacy Policy describes exactly what is sent and what is (not) retained. Email us at the address above for anything further.</p>
+ 
+     <h2>Known issues</h2>
+     <p>We'll list known issues here once we have public users. None at this time.</p>
 diff --git a/terms.html b/terms.html
-index 36999f5..845b1ca 100644
+index 36999f5..3ef34b4 100644
 --- a/terms.html
 +++ b/terms.html
-@@ -22,7 +22,7 @@
+@@ -22,12 +22,12 @@
  <main class="page">
    <div class="container">
      <h1>Terms of Use (EULA)</h1>
@@ -48,6 +76,12 @@ index 36999f5..845b1ca 100644
  
      <p>By installing or using the RoastMate AI iOS, iPadOS, macOS, or watchOS app (the "App"), you agree to these Terms of Use, which serve as the End User License Agreement (EULA) between you and Yuhe Ye ("we", "us"). If you do not agree, do not use the App.</p>
  
+     <h2>1. What RoastMate AI is</h2>
+-    <p>RoastMate AI is a creative writing and emotional expression tool. Calm, Sharp, Savage, and the "Make it sendable" rewrite use Apple's on-device Foundation Models framework. The Vent and Feral private-draft intensities default to our developer-owned Cloudflare Worker that forwards prompts to a third-party LLM provider for stronger cathartic output, which you can disable in <em>Settings → AI &amp; Privacy → Stronger Vent / Feral (Cloud AI)</em>.</p>
++    <p>RoastMate AI is a creative writing and emotional expression tool. Calm, Sharp, Savage, and the "Make it sendable" rewrite use Apple's on-device Foundation Models framework. The Vent and Feral private-draft intensities use our developer-owned Cloudflare Worker, which forwards prompts to a third-party LLM provider, only after you allow it in the App; you can turn this off in <em>Settings → AI &amp; Privacy → Vent / Feral via Cloud AI</em>.</p>
+     <p>RoastMate AI is <strong>not</strong> intended for:</p>
+     <ul>
+       <li>Targeting, harassing, defaming, or bullying any specific person</li>
 @@ -45,7 +45,7 @@
        <li>Attempt to defeat the safety filter (Safe Mode is enabled by default and should remain enabled).</li>
        <li>Reverse-engineer, decompile, or extract the prompts and style catalog for re-use in another product.</li>
@@ -57,12 +91,29 @@ index 36999f5..845b1ca 100644
  
      <h2>3. Auto-renewing subscriptions</h2>
      <p>The App offers an optional auto-renewing subscription, <strong>RoastMate Pro</strong>, in two billing periods:</p>
-@@ -54,7 +54,7 @@
+@@ -53,13 +53,13 @@
+       <li><strong>RoastMate Pro Monthly</strong> — 1 month — US $2.99 (or local equivalent)</li>
        <li><strong>RoastMate Pro Yearly</strong> — 1 year — US $19.99 (or local equivalent), with a <strong>7-day free trial</strong> for eligible new subscribers</li>
      </ul>
-     <p>Pro unlocks: Vent and Feral private-draft intensities, Savage intensity, unlimited generations, all 20+ writing styles, parallel multi-style generation, multi-turn Argument Simulator, and unlimited history.</p>
+-    <p>Pro unlocks: Vent and Feral private-draft intensities, Savage intensity, unlimited generations, all 20+ writing styles, parallel multi-style generation, multi-turn Argument Simulator, and unlimited history.</p>
 -    <p><strong>Billing.</strong> Payment is charged to your Apple ID account at confirmation of purchase. Subscriptions renew automatically at the same price unless cancelled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage or cancel from <em>Settings → Apple ID → Subscriptions</em> on your device, or via the App's Settings → Manage Subscription link.</p>
++    <p>Pro unlocks: Savage and Feral intensities, unlimited generations, all 20+ writing styles, parallel multi-style generation, multi-turn Argument Simulator, and unlimited history.</p>
 +    <p><strong>Billing.</strong> Payment is charged to your Apple ID account at confirmation of purchase. Subscriptions renew automatically at the same price unless cancelled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage or cancel from <em>Settings → Apple ID → Subscriptions</em> on your device.</p>
      <p><strong>Free trial.</strong> If a free trial is active and you cancel before it ends, you will not be charged. Any unused portion of a free trial period is forfeited when you purchase a subscription. Once charged, no refunds are offered for partial periods, except as required by law or by Apple's refund policy.</p>
      <p><strong>Price changes.</strong> We may adjust prices in the future. Existing subscribers will receive notice in line with Apple's policies and may be required to consent to the new price for renewal to continue.</p>
  
+     <h2>4. Credit packs (non-subscription)</h2>
+-    <p>The App also sells optional consumable credit packs as non-subscription In-App Purchases. Credits add additional generations and rewrites and do <strong>not</strong> unlock Pro-only intensities (Vent, Feral, Savage) or Pro-only features. Credits do not expire on a fixed schedule but may be reset if you delete the App. Credits are non-refundable except as required by law or Apple's refund policy.</p>
++    <p>The App also sells optional consumable credit packs as non-subscription In-App Purchases. Credits add additional generations and rewrites and do <strong>not</strong> unlock Pro-only intensities (Savage, Feral) or Pro-only features. Credits do not expire on a fixed schedule but may be reset if you delete the App. Credits are non-refundable except as required by law or Apple's refund policy.</p>
+ 
+     <h2>5. License</h2>
+     <p>Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to install and use the App on Apple devices that you own or control, as permitted by the Apple Media Services Terms and the Usage Rules in Schedule A of those terms. This license terminates automatically if you violate these Terms.</p>
+@@ -69,7 +69,7 @@
+     <p>The App is provided "as is" and "as available". To the maximum extent permitted by law, we disclaim all warranties, express or implied. We are not liable for any consequence arising from how you use generated text, including but not limited to harm to relationships, employment, social standing, or legal exposure.</p>
+ 
+     <h2>7. Privacy</h2>
+-    <p>See the <a href="privacy.html">Privacy Policy</a> for how data is handled. Short version: most modes generate locally on your device; Vent and Feral default to a cloud proxy we operate (which forwards to a third-party LLM), and that routing can be disabled in Settings.</p>
++    <p>See the <a href="privacy.html">Privacy Policy</a> for how data is handled. Short version: most modes generate locally on your device; Vent and Feral use a cloud proxy we operate (which forwards to a third-party LLM) only after you allow it, and you can turn that off in Settings.</p>
+ 
+     <h2>8. Apple as third-party beneficiary</h2>
+     <p>You acknowledge that these Terms are between you and us only, not with Apple, and that we (not Apple) are solely responsible for the App and its content. Apple has no obligation to provide maintenance and support for the App. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you upon your acceptance.</p>

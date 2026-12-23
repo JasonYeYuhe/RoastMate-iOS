@@ -80,17 +80,18 @@ private struct AgeSignalRequest: View {
     /// may make the scene inactive, which would cancel the request and ask again.
     private func refreshOnce() {
         guard scenePhase == .active, handledTrigger != trigger else { return }
+        let isFirst = handledTrigger == nil
         handledTrigger = trigger
-        Task { await refresh() }
+        Task { await refresh(tapped: !isFirst) }
     }
 
-    private func refresh() async {
+    private func refresh(tapped: Bool) async {
         let defaults = AgeGate.defaults
         // After the self-declaration, so Apple's sheet never meets onboarding's.
         guard !AppLaunchEnvironment.isUITest,
               defaults.bool(forKey: AgeGate.confirmedKey),
               // "Check again" always asks: a call that hangs must not disable it.
-              isBlocked || !Self.isAsking else { return }
+              (tapped && isBlocked) || !Self.isAsking else { return }
         Self.isAsking = true
         defer { Self.isAsking = false }
 

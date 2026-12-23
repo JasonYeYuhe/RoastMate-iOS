@@ -24,11 +24,11 @@
 "onboarding.safety.acknowledge" = "我明白了";
 
 "ageGate.title" = "成人幽默内容";
-"ageGate.body" = "本 App 含有讽刺、阴阳怪气和成人幽默内容。继续即代表你已满 18 岁。";
+"ageGate.body" = "本 App 含有讽刺、阴阳怪气和成人幽默内容。继续即代表你已满 18 岁，更新后的使用条款也有同样要求。";
 "ageGate.confirm" = "我已满 18 岁";
 "ageGate.blocked.title" = "仅供年满 18 岁者使用";
 "ageGate.blocked.body" = "你的 Apple 账户分享的年龄段显示你未满 18 岁，因此无法使用本 App。年龄段只在本机用于判断，不会发送给我们。";
-"ageGate.blocked.help" = "如果这个结果已经过时，请到 Apple 账户设置的“App 年龄段”里选“再次分享年龄段”，再回来重新检查。";
+"ageGate.blocked.help" = "如果这个结果已经过时，请到 Apple 账户设置的“App年龄段”里选“再次分享年龄段”，再回来重新检查。";
 "ageGate.blocked.retry" = "重新检查";
 
 // MARK: - Generator
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "「体面 / 锐利 / 狠」始终本地运行,从不使用云端。";
 
 "settings.about_ai.title" = "关于 AI";
-"settings.about_ai.body" = "「体面 / 锐利 / 狠 / 改成能发的」用 Apple 本地 Foundation Models 框架运行 —— 这些内容我们永远看不到。在无法使用该模型的设备上,这三档和「改成能发的」改写会改为显示带明确标注的预设示例;预设示例永远不扣额度。「发泄 / 痛骂」可以通过我们自有的云端代理转发给第三方 LLM 提供商以获得更强的发泄效果,但仅在你首次明确同意后(由你选择,且随时可在此更改)。另外,你保存的历史记录会通过你自己的私人 iCloud 账户在各设备间同步 —— 那是 Apple 的存储,不是我们的,我们无法读取。";
+"settings.about_ai.body" = "「体面 / 锐利 / 狠 / 改成能发的」用 Apple 本地 Foundation Models 框架运行 —— 这些内容我们永远看不到。在无法使用该模型的设备上,这三档和「改成能发的」改写会改为显示带明确标注的预设示例;预设示例永远不扣额度。「发泄 / 痛骂」可以通过我们自有的云端代理转发给第三方 LLM 提供商以获得更强的发泄效果,但仅在你首次明确同意后(由你选择,且随时可在此更改)。另外,你保存的历史记录会通过你自己的私人 iCloud 账户在各设备间同步 —— 那是 Apple 的存储,不是我们的,我们无法读取。在 iOS 26、macOS 26 或更高版本上,App 也可能向 Apple 请求你的年龄段;只在本机判断,不会发送给我们。";
 
 "settings.subscription.upgrade" = "升级到 Pro";
 "settings.subscription.manage" = "管理订阅";

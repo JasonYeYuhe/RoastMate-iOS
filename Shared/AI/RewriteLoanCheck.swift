@@ -73,9 +73,11 @@ enum RewriteLoanCheck {
         #"(?:私|僕|俺)[がはも][^、。\n]{0,10}借り[たてまっ]|返さな(?:きゃ|いと(?!言)|ければ)"#,
     ].joined(separator: "|")
 
-    /// Quoted words are somebody else's: 他說「我下個月還錢」.
+    /// Quoted words are somebody else's: 他說「我下個月還錢」. But the model
+    /// sometimes wraps its whole message in quotes: unwrap that first.
     private static func matches(_ pattern: String, _ text: String) -> Bool {
-        text.replacingOccurrences(of: #"「[^」]*」|『[^』]*』|“[^”]*”"#, with: "", options: .regularExpression)
+        text.replacingOccurrences(of: #"\A\s*[「『“]([^「」『』“”]*)[」』”]\s*\z"#, with: "$1", options: .regularExpression)
+            .replacingOccurrences(of: #"「[^」]*」|『[^』]*』|“[^”]*”"#, with: "", options: .regularExpression)
             .range(of: pattern, options: .regularExpression) != nil
     }
 }

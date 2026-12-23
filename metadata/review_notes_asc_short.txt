@@ -8,8 +8,8 @@ is required. Under 18: the window shows a blocked screen with "Check again",
 Support and Manage subscription; the Share Extension, the Siri intent and the Mac menu bar
 refuse too. Declining does not block the app. The range is not stored or
 sent.
-- "Make it sendable" (on-device) draws again when the rewrite mixes up who
-owns something or who owes money.
+- "Make it sendable" (on-device) draws again when a text check suspects the
+rewrite mixed up who owns something or who owes money.
 - Unchanged: a static JSON file read at launch can switch features off, and
 switches on the share card's QR code to our App Store page. It can never
 bypass the cloud consent in section 2.
@@ -67,6 +67,6 @@ higher cloud quota.
 
 7. The Share Extension and the Generate Roast intent offer only Composed / Sharp.
 "Quick Vent" (Shortcuts / Control Center) only opens the app on Vent, where
-the consent and credits above apply. 18+; first launch shows an age gate.
+the consent and credits above apply.
 
 Thank you for the review.
