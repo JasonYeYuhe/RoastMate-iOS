@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-23"
+1. this file — start at "Update 2026-12-24"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -31,7 +31,7 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-23 — 1.9.2 (32) is written, not built: live before 2027-01-12, better by 12-31
+## Update 2026-12-24 — 1.9.2 (32) is uploaded for iOS and macOS, not submitted: live before 2027-01-12, better by 12-31
 
 Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一起修」. Record of the morning's checks:
 `docs/evidence/2026-12-23-maintenance/README.md` (15 downloads, 0 paid, OpenRouter $9.04; scheduled tasks run again).
@@ -42,7 +42,7 @@ Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一�
   both platforms with the approved What's New; no build is attached and nothing is submitted.
 - **Age signal** (`AgeGate`, `AgeSignalGate`): one 18+ confirmation per device, then Apple's Declared Age Range, once
   per version on the US store and wherever Apple says it is required. Only a shared range under 18 blocks. No real
-  answer, Apple sheet, simulator or iPhone has been seen yet. California's duty starts 2027-01-01.
+  answer or Apple sheet has been seen yet. California's duty starts 2027-01-01.
 - **Loan swap** (`RewriteLoanCheck`): up to two redraws, then a labelled sample. Sealed gate: **not shown** (11 of 84
   swapped on 1.9.1, 8 of 84 now); the no-harm lines hold, so by the rule written beforehand it ships as unproven. Don't
   tune the patterns on that set. Record: `docs/evidence/2026-12-23-loan-fix/README.md`.
@@ -54,13 +54,21 @@ Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一�
 **Jason said yes, 12-23 evening:** the public words (`build/v1.9.2-words-to-approve.md`, web pages
 `docs/evidence/2026-12-23-age-signal/pages.diff`) and the age rules (a shared range under 18 blocks completely, a paying
 subscriber too; no answer lets people in; every US-store user is asked once per version).
-**Waits for Jason:** ≥30 GB free disk for the simulator (`iOS DeviceSupport` is in the Trash;
-`NihongoRide-mapride-work` is in use by another session, don't touch it); the upload; one run on a real iPhone with the
-sandbox age scenarios; the submission.
-**Then, in order:** full unit + UI suite on the simulator (fresh install, upgrade from 1.9.1, blocked screen, iOS
-18.5) → build and upload → publish the three pages just before submitting (App Review follows the
-links; set `PUBLISH-DATE`) → questionnaire "Age Assurance" = Yes with the submission → tag when live. The iOS
-repo is public: don't push public words he has not approved.
+**Done 12-24** (Jason: 「清空了，快照删，可以上传」), record `docs/evidence/2026-12-23-age-signal/README.md`:
+- Preflight 80/0; Release unit tests and both paywall UI tests pass; upgrade from 1.9.1, fresh install and the blocked
+  screen in four languages checked on the simulator (iOS 27.0).
+- **Bug found and fixed (`b57e1bb`):** the app asked Apple at every launch in the US, not once per version.
+- Build 32 uploaded for both platforms (Xcode 27.3 accepted). 1.9.1's archives are kept as `build/*-v191-b31.xcarchive`.
+
+**Waits for Jason:** one run on his iPhone from TestFlight: Settings › Developer › Sandbox Apple Account (the account
+has a US-region tester already) › Manage › Age Assurance; the three under-18 scenarios must block, 18+ must not. Apple's page
+does not say whether TestFlight builds get the scenarios. Then his yes to the submission.
+**Waits for disk space:** the iOS 18.5 run needs a second simulator, so ≥30 GB free (18 GB on 12-24). The Trash is
+empty; the local snapshots of 12-23 22:35 and 12-24 00:20 probably still hold the space. His 「快照删」 was for the 12-22 one,
+which macOS had already removed.
+**Then, in order:** bind build 32 to both drafts and put the short review notes in → publish the three pages just
+before submitting (App Review follows the links; set `PUBLISH-DATE`) → questionnaire "Age Assurance" = Yes with the
+submission → tag when live. The iOS repo is public: don't push public words he has not approved.
 
 ## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 
