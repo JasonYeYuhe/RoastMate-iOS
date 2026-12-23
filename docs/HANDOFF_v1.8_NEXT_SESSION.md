@@ -31,19 +31,31 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-23 — two new age-rating answers due 01-12; "who owes whom" fault found; US age-signal law
+## Update 2026-12-23 — 1.9.2 (32) is written, not built: live before 2027-01-12, better by 12-31
 
-Record: `docs/evidence/2026-12-23-maintenance/README.md`.
-- **Due 2027-01-12:** `sharedLocation` and `datingAndRelationships` are still empty in App Store Connect (read 12-23).
-  The proposed answer is No to both. **Setting them waits for Jason's yes.**
-- **Jason's decision:** California's age-signal law (from 2027-01-01) and similar US laws. The app requests no age signal.
-- **Rewrite fault, not fixed:** lent-money drafts in zh and ja often swap lender and borrower (8 of 20 on 27.3).
-- **Owner fix:** a refused or empty second draw no longer replaces the first. Full unit suite still to run on it.
-- The 12-21 scheduled checks failed (Claude subscription payment error) and were run by hand on 12-23: 15 downloads,
-  0 paid, OpenRouter $9.04 left. Scheduled tasks run again since 12-22.
+Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一起修」. Record of the morning's checks:
+`docs/evidence/2026-12-23-maintenance/README.md` (15 downloads, 0 paid, OpenRouter $9.04; scheduled tasks run again).
 
-**Before the next binary:** full unit suite; the two age answers; add reason `1C8F.1` to `PrivacyInfo.xcprivacy` (App
-Group defaults); one reviewer-notes line on the share card's QR line and the remote switches (guideline 2.5.19).
+**In the code (local commits after `7e84a3f`):**
+- **Age-rating answers:** `sharedLocation` and `datingAndRelationships` = No, set on the iOS 1.9.2 draft in App Store
+  Connect. They only count once 1.9.2 is live; Apple's date is 01-12. No macOS 1.9.2 record exists yet.
+- **Age signal** (`AgeGate`, `AgeSignalGate`): one 18+ confirmation per device, then Apple's Declared Age Range, once
+  per version on the US store and wherever Apple says it is required. Only a shared range under 18 blocks. No real
+  answer, Apple sheet, simulator or iPhone has been seen yet. California's duty starts 2027-01-01.
+- **Loan swap** (`RewriteLoanCheck`): up to two redraws, then a labelled sample. Sealed gate: **not shown** (11 of 84
+  swapped on 1.9.1, 8 of 84 now); the no-harm lines hold, so by the rule written beforehand it ships as unproven. Don't
+  tune the patterns on that set. Record: `docs/evidence/2026-12-23-loan-fix/README.md`.
+- **Owner fix** (12-17) rides along. `1C8F.1` is in `PrivacyInfo.xcprivacy`; reviewer notes section 1 is rewritten.
+
+**Known and accepted:** the Mac menu bar, Share Extension and Siri intent work before anyone has confirmed 18 (as in
+1.9.1); they only honour a block that already exists.
+
+**Waits for Jason:** his yes to the public words (age strings, What's New in `build/v1.9.2-release-notes-draft.md`,
+`docs/evidence/2026-12-23-age-signal/pages.diff`), to the submission, and ≥30 GB free disk for the simulator; one
+run on a real iPhone with the sandbox age scenarios.
+**Then, in order:** full unit + UI suite on the simulator (fresh install, upgrade from 1.9.1, blocked screen, iOS
+18.5) → macOS version record → build and upload → questionnaire "Age Assurance" = Yes with the submission → publish the
+three pages when it goes live → tag, push.
 
 ## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 
