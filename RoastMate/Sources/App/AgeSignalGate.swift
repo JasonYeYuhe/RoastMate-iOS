@@ -96,12 +96,15 @@ private struct AgeSignalRequest: View {
         defer { Self.isAsking = false }
 
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        let askedThisVersion = defaults.string(forKey: AgeGate.askedVersionKey) == version
         var ask = AgeGate.shouldAsk(
             isBlocked: isBlocked,
             storefront: await Storefront.current?.countryCode,
-            askedThisVersion: defaults.string(forKey: AgeGate.askedVersionKey) == version
+            askedThisVersion: askedThisVersion
         )
-        if !ask, #available(iOS 26.4, macOS 26.4, *) {
+        // Once per version here too: each request covers the app for a moment,
+        // and in the US this flag is set at every launch.
+        if !ask, !askedThisVersion, #available(iOS 26.4, macOS 26.4, *) {
             ask = (try? await AgeRangeService.shared.requiredRegulatoryFeatures
                 .contains(.declaredAgeRangeRequired)) ?? false
         }
