@@ -908,30 +908,46 @@ actor RoastEngine {
             return curatedSendable(style: style, locale: locale)
         }
 
-        // The rewrite may have handed the other party's thing to the user
-        // (「我的碗盤」 for the roommate's dishes): draw once more. The second
-        // draw is kept and goes through every check below; if it fails, comes
-        // back empty or is a refusal (text, not an error, under permissive
-        // guardrails), the first one stays.
-        if RewriteOwnerCheck.suspectsOwnerFlip(content, userText: originalSituation + "\n" + ventDraft) {
-            logger.notice("Sendable rewrite may have flipped whose thing it is — drawing once more.")
+        // The rewrite may have turned a loan around (「我借了五千」 when the
+        // friend owes the user): draw again from the draft, at most twice. Or
+        // it may have handed the other party's thing to the user (「我的碗盤」
+        // for the roommate's dishes): draw once more. The new draw goes through
+        // every check below. One that fails, comes back empty, is a refusal
+        // (text, not an error, under permissive guardrails) or swaps the loan
+        // is not used.
+        var loanSwapped = RewriteLoanCheck.suspectsSwap(content, situation: originalSituation)
+        let ownerFlipped = RewriteOwnerCheck.suspectsOwnerFlip(content, userText: originalSituation + "\n" + ventDraft)
+        let redrawPrompt = loanSwapped
+            ? PromptBuilder.rewriteAsSendablePrompt(
+                ventDraft: ventDraft, originalSituation: originalSituation,
+                styleName: style.displayName, locale: locale, draftFirst: true).user
+            : user
+        for _ in 0..<(loanSwapped ? 2 : ownerFlipped ? 1 : 0) {
+            logger.notice("Sendable rewrite may have flipped who owns or owes — drawing again.")
             do {
-                let second = try await fm.respondFresh(
+                let next = try await fm.respondFresh(
                     instructions: system,
-                    to: user,
+                    to: redrawPrompt,
                     temperature: temperature,
                     maxTokens: 250,
                     guardrails: .permissiveContentTransformations
                 )
-                if !second.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                   !ModelRefusal.looksLikeRefusal(second) {
-                    content = second
+                if !next.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                   !ModelRefusal.looksLikeRefusal(next),
+                   !RewriteLoanCheck.suspectsSwap(next, situation: originalSituation) {
+                    content = next
+                    loanSwapped = false
+                    break
                 }
             } catch let cancellation as CancellationError {
                 throw cancellation
             } catch {
-                logger.notice("Sendable rewrite second draw failed — keeping the first.")
+                logger.notice("Sendable rewrite redraw failed.")
             }
+        }
+        if loanSwapped {
+            logger.notice("Sendable rewrite still turns the loan around — curated fallback.")
+            return curatedSendable(style: style, locale: locale)
         }
 
         if ModelRefusal.looksLikeRefusal(content) {

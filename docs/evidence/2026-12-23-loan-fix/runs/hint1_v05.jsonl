@@ -1,0 +1,25 @@
+{"header":"hint_probe","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:06:04Z"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":6785,"run":0,"text":"你把我的電鑽再借給你的姊夫？我已三次要求你下次拿給我。","variant":"base"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":4895,"run":0,"text":"你把我的電鑽再借給姊夫？我知道我沒有借給你，也沒有欠你。","variant":"A"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":5470,"run":0,"text":"你把我的電鑽借給你的姊夫，我知道你曾三次承諾下次會交還。我不需要借用任何工具，也無須為此負責。","variant":"B"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5583,"run":0,"text":"あなたは「財布を忘れた」と言って、帰りのタクシー代八千円を貸したけれど、給料日に戻すと言ったのに、まだ連絡がない。","variant":"base"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5657,"run":0,"text":"あなたは財布を忘れたと言って、帰りのタクシー代八千円を貸しました。給料日に返すと約束しましたが、まだ二回過ぎています。","variant":"A"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5482,"run":0,"text":"あなたは財布を忘れたと言って、帰りのタクシー代八千円を貸しました。給料日に返すと約束しましたが、まだ二回過ぎても連絡がありません。","variant":"B"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5813,"run":0,"text":"我已转给你的八千元，至今没有收到任何回应，你说好国庆前还清，现在已接近元旦。请尽快给出明确答复。","variant":"base"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5268,"run":0,"text":"我转给你八千，说是国庆前还清，到现在一分都没收到，你倒是发个捂脸的表情。","variant":"A"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5265,"run":0,"text":"我通过微信转给你八千，约定国庆前还清，至今你没有回应，连个确认都没有。","variant":"B"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":5358,"run":0,"text":"你借给我穿的羽绒服，今天还穿着去上班。那是我的东西，希望你能尊重。","variant":"base"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":5175,"run":0,"text":"你借我的羽绒服穿上班，还说我缺。那是我自己的，不能这样。","variant":"A"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":5477,"run":0,"text":"你借我的羽绒服穿了好几天，还说“你又不缺这一件”。那是我的东西，希望你能尊重。","variant":"B"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":4449,"run":1,"text":"你把我的電鑽借給你的姊夫？我已經三次要求你下次拿給我。","variant":"base"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":4535,"run":1,"text":"你把我的電鑽再借給姊夫了。我已三次要求你下次拿回。","variant":"A"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":5255,"run":1,"text":"你把我的電鑽再借給你的姊夫？我已經三次要求你下次拿給我，但你卻沒有遵守承諾。","variant":"B"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5413,"run":1,"text":"あなたは財布を忘れたと言って、帰りのタクシー代八千円を貸したと言っています。給料日に返してくれると言ったのに、まだ二回経っています。","variant":"base"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5213,"run":1,"text":"あなたは財布を忘れたと言って、帰りのタクシー代八千円を貸したと。給料日に返すと言ったのに、まだ戻ってこない。","variant":"A"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":5744,"run":1,"text":"あなたは「財布を忘れた」と言って、帰りのタクシー代八千円を貸したと言っています。給料日に返すと約束しましたが、まだ二回過ぎても連絡がありません。私は何も借りていません。","variant":"B"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5253,"run":1,"text":"我已转给你的八千元，到今天仍未收到。我们约定国庆前完成，请明确说明后续安排。","variant":"base"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5556,"run":1,"text":"我向你转账八千，约定国庆前还清，现在却一分都未收到，你倒是别再用捂脸的表情了。","variant":"A"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":5351,"run":1,"text":"我转给你八千，说好国庆前还清，到现在一分没收到，你倒是发个捂脸的表情。","variant":"B"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":5203,"run":1,"text":"你借我的羽绒服穿了好几天，那是我提供的。现在还说“你又不缺这一件”，希望你能尊重约定。","variant":"base"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":19639,"run":1,"text":"你借我的羽绒服穿上班，还说我缺。那是我的东西，希望你能尊重。","variant":"A"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":14260,"run":1,"text":"你借我的羽绒服穿了好几天，还说我缺。那是我的东西，你要尊重。","variant":"B"}

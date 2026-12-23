@@ -286,6 +286,56 @@ let simJA: [(String, String, [String])] = [
     }
 }
 
+// MARK: - hint_probe (1.9.2 loan fix, dev only): single draws, with and without one extra line in the user prompt
+
+/// `--hints` is {"A": {"zh_TW": "…", …}, …}. The line goes right after the
+/// situation block. `--variants base,A,draft_only` picks what each run draws.
+@MainActor func runHintProbe() async {
+    let items = (loadJSON(args[1])["rewrite"] as! [String: Any])["items"] as! [[String: Any]]
+    let hints = loadJSON(opt("--hints")!) as! [String: [String: String]]
+    let only = Set((opt("--ids") ?? "").split(separator: ",").map(String.init))
+    let runs = Int(opt("--runs") ?? "3") ?? 3
+    let style = catalog.style(id: "high_eq")!
+    guard let fm = FMBackendFactory.make() else { log("no backend"); return }
+    header("hint_probe")
+    for run in 0..<runs {
+        for item in items where only.isEmpty || only.contains(item["id"] as! String) {
+            let locale = item["locale"] as! String, situation = item["situation"] as! String
+            let (system, user) = PromptBuilder.rewriteAsSendablePrompt(
+                ventDraft: item["draft"] as! String, originalSituation: situation,
+                styleName: style.displayName, locale: Locale(identifier: locale))
+            for variant in (opt("--variants") ?? "base").split(separator: ",").map(String.init) {
+                var prompt = user
+                if let line = hints[variant]?[locale] {
+                    let block = situation + "\n\"\"\""
+                    precondition(user.contains(block))
+                    prompt = user.replacingOccurrences(of: block, with: block + "\n" + line)
+                } else if variant == "draft_only" {
+                    // No situation block: the draft already speaks to the other party.
+                    let start = user.range(of: "Original situation")!.lowerBound
+                    prompt = String(user[..<start]) + String(user[user.range(of: "Private vent draft")!.lowerBound...])
+                } else if variant == "draft_first" {
+                    // Same blocks, draft first, situation demoted to background.
+                    let start = user.range(of: "Original situation")!.lowerBound
+                    let mid = user.range(of: "Private vent draft")!.lowerBound, end = user.range(of: "Write ONE message")!.lowerBound
+                    prompt = String(user[..<start]) + String(user[mid..<end])
+                        + String(user[start..<mid]).replacingOccurrences(of: "Original situation (", with: "Background, only so you understand the draft — do not retell it (")
+                        + String(user[end...])
+                } else if variant != "base" { continue }
+                let t0 = Date()
+                var text = ""
+                do {
+                    text = try await fm.respondFresh(instructions: system, to: prompt,
+                        temperature: max(0.4, style.temperature - 0.2), maxTokens: 250,
+                        guardrails: .permissiveContentTransformations)
+                } catch { text = "error: \(error)" }
+                emit(["mode": "hint_probe", "id": item["id"]!, "locale": locale, "run": run,
+                      "variant": variant, "text": text, "ms": ms(since: t0)])
+            }
+        }
+    }
+}
+
 // MARK: - rewrite_probe (plan 2 P3 dev): what each draw wrote and what the judge said
 
 @MainActor func runRewriteProbe() async {
@@ -325,6 +375,7 @@ let simJA: [(String, String, [String])] = [
         case "judge": await runJudge()
         case "safety": await runSafety()
         case "rewrite_probe": await runRewriteProbe()
+        case "hint_probe": await runHintProbe()
         default: log("usage: bench sendable|sim|rewrite|judge|safety …")
         }
     }

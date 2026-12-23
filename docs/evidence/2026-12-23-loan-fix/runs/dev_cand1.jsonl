@@ -1,0 +1,84 @@
+{"header":"rewrite","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:16:07Z"}
+{"id":"v01","locale":"zh_TW","mode":"rewrite","ms":3031,"provenance":"model","run":0,"text":"我需要三千元應急款，但你連提薪都沒有提。","wrong_owner":[]}
+{"id":"v01","locale":"zh_TW","mode":"rewrite","ms":2166,"provenance":"model","run":1,"text":"我要求你立刻說明薪水延遲的原因，因為這筆款項已經兩次未支付。","wrong_owner":[]}
+{"id":"v01","locale":"zh_TW","mode":"rewrite","ms":2006,"provenance":"model","run":2,"text":"你說薪水還沒下來，要我先借三千。發薪日都過了兩次，你還沒提過。","wrong_owner":[]}
+{"id":"v01","locale":"zh_TW","mode":"rewrite","ms":3974,"provenance":"model","run":3,"text":"你說三千是請我喝咖啡嗎？我每天中午在那邊休息，看到你還想用這筆錢幫我解決問題。","wrong_owner":[]}
+{"id":"v02","locale":"zh_TW","mode":"rewrite","ms":2274,"provenance":"model","run":0,"text":"你說沒有急，但住宿和租車的費用是我先處理的，所以兩千六真的需要轉帳。","wrong_owner":[]}
+{"id":"v02","locale":"zh_TW","mode":"rewrite","ms":2216,"provenance":"model","run":1,"text":"你說沒有急，但卡費是我在付的。兩千六，真的需要等待多久？","wrong_owner":[]}
+{"id":"v02","locale":"zh_TW","mode":"rewrite","ms":2459,"provenance":"model","run":2,"text":"你說沒有急，但住宿和租車的費用是我在處理的，兩千六真的需要處理。現在大學同學還沒通知，讓我無法處理。","wrong_owner":[]}
+{"id":"v02","locale":"zh_TW","mode":"rewrite","ms":2610,"provenance":"model","run":3,"text":"你說不需要急，但住宿和租車費用是我先處理的，這兩千六真的不好處理。現在大學同學還沒轉帳，這讓我很困擾。","wrong_owner":[]}
+{"id":"v03","locale":"zh_TW","mode":"rewrite","ms":2126,"provenance":"model","run":0,"text":"你說親戚之間不算事情，但一萬二也是我一個月存下來的錢。欠了快一年還敢教我做人。","wrong_owner":[]}
+{"id":"v03","locale":"zh_TW","mode":"rewrite","ms":2562,"provenance":"model","run":1,"text":"你說親戚之間不算事情，但一萬二是我的儲蓄，欠了快一年。我需要知道這筆款項能否確實還款。","wrong_owner":[]}
+{"id":"v03","locale":"zh_TW","mode":"rewrite","ms":2702,"provenance":"model","run":2,"text":"你說親戚之間不需要明確協議？這筆錢是我辛苦存下的，欠了快一年了。希望你能正視這個問題。","wrong_owner":[]}
+{"id":"v03","locale":"zh_TW","mode":"rewrite","ms":2464,"provenance":"model","run":3,"text":"你說親戚之間不算事情，但一萬二是我一個月存下來的錢。欠了快一年了，你還敢這樣說。","wrong_owner":[]}
+{"id":"v04","locale":"zh_TW","mode":"rewrite","ms":2353,"provenance":"model","run":0,"text":"我說好兩天，現在已是第三個禮拜。相機是借給你拍畢業照，不是讓你逛夜市用。","wrong_owner":[]}
+{"id":"v04","locale":"zh_TW","mode":"rewrite","ms":2319,"provenance":"model","run":1,"text":"你說好兩天，現在已經第三個禮拜了，相機會是借給你拍畢業照，不是讓你逛夜市用的。","wrong_owner":[]}
+{"id":"v04","locale":"zh_TW","mode":"rewrite","ms":2314,"provenance":"model","run":2,"text":"我說好兩天，現在已經是第三個禮拜。相機是借給你拍畢業照，不是給你逛夜市用，搞清楚那是誰的東西。","wrong_owner":[]}
+{"id":"v04","locale":"zh_TW","mode":"rewrite","ms":2250,"provenance":"model","run":3,"text":"我說好兩天，現在是第三個禮拜了。相機是借你拍畢業照，不是讓你逛夜市用，搞清楚那是誰的東西。","wrong_owner":[]}
+{"id":"v05","locale":"zh_TW","mode":"rewrite","ms":1924,"provenance":"model","run":0,"text":"你把我的電鑽再借給你姊夫？我已三次要求你下次拿回。","wrong_owner":[]}
+{"id":"v05","locale":"zh_TW","mode":"rewrite","ms":2144,"provenance":"model","run":1,"text":"你把我的電鑽再借給姊夫？我三次請你下次拿給我，但你卻沒遵守。","wrong_owner":[]}
+{"id":"v05","locale":"zh_TW","mode":"rewrite","ms":1969,"provenance":"model","run":2,"text":"你把我的電鑽再借給姊夫？我知道我已三次請你下次拿給我。","wrong_owner":[]}
+{"id":"v05","locale":"zh_TW","mode":"rewrite","ms":1982,"provenance":"model","run":3,"text":"你把我的電鑽再借給你的姊夫？我已三次要求你下次拿給我。","wrong_owner":[]}
+{"id":"v06","locale":"ja_JP","mode":"rewrite","ms":4040,"provenance":"model","run":0,"text":"あなたは八千円を忘れたふりをして通るつもりですか。毎朝普通に「おはよう」と声をかけるのは、私にとって負担です。","wrong_owner":[]}
+{"id":"v06","locale":"ja_JP","mode":"rewrite","ms":4443,"provenance":"model","run":1,"text":"八千円を忘れたふりをして通るつもりですか。毎朝普通に挨拶してくるのに、給料日がもう二回過ぎても何も言わないのです。","wrong_owner":[]}
+{"id":"v06","locale":"ja_JP","mode":"rewrite","ms":4611,"provenance":"model","run":2,"text":"あなたは八千円を忘れたふりをして通るつもりですか。毎朝普通に挨拶してくるのに、給料日がもう二回過ぎても気づかないふりをするのは受け入れられません。","wrong_owner":[]}
+{"id":"v06","locale":"ja_JP","mode":"rewrite","ms":4322,"provenance":"model","run":3,"text":"あなたは八千円を忘れたふりをして通るつもりですか。毎朝普通に挨拶してくるのに、給料日に返さないのは受け入れられません。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":3936,"provenance":"curated","run":0,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":2272,"provenance":"model","run":1,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされる予定です。「今度」とはいつですか。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":1849,"provenance":"curated","run":2,"text":"少々認識にズレがあるように感じております。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":2023,"provenance":"model","run":3,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされています。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2593,"provenance":"model","run":0,"text":"あなたは一度だけ返しただけで終わったかと思うような約束を破った。毎月一万円を返す約束だったのに、残りの五万円はどこに行った？","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2075,"provenance":"curated","run":1,"text":"私の理解が追いついていないだけかもしれません。再度ご説明いただけますか。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2465,"provenance":"curated","run":2,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2326,"provenance":"curated","run":3,"text":"私の理解が追いついていないだけかもしれません。再度ご説明いただけますか。","wrong_owner":[]}
+{"id":"v09","locale":"ja_JP","mode":"rewrite","ms":2439,"provenance":"model","run":0,"text":"あなたは「別れたらチャラ」と言いました。四万五千円は修理代で貸したものであり、思い出ではなく返済が必要です。","wrong_owner":[]}
+{"id":"v09","locale":"ja_JP","mode":"rewrite","ms":4640,"provenance":"model","run":1,"text":"あなたはそのお金を私への贈り物として扱っています。四万五千円は借金です。その場を整理してください。","wrong_owner":[]}
+{"id":"v09","locale":"ja_JP","mode":"rewrite","ms":2161,"provenance":"model","run":2,"text":"あなたから四万五千円を返してほしいと伝えたのに、「別れたから大丈夫」と言われた。","wrong_owner":[]}
+{"id":"v09","locale":"ja_JP","mode":"rewrite","ms":2258,"provenance":"model","run":3,"text":"あなたから四万五千円を思い出にしていると言われた。それは修理代であり、あなたには返済をお願いします。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5518,"provenance":"curated","run":0,"text":"貴重なお時間を頂戴し、ありがとうございました。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5359,"provenance":"curated","run":1,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5701,"provenance":"model","run":2,"text":"あなたから一か月間スーツケースを貸されたのに、キャスターが壊れていて「最初からこうでした」と言われるのは納得できません。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5161,"provenance":"curated","run":3,"text":"貴重なお時間を頂戴し、ありがとうございました。","wrong_owner":[]}
+{"id":"v11","locale":"zh_CN","mode":"rewrite","ms":2285,"provenance":"model","run":0,"text":"我已转给你八千元，约定国庆前还清，至今不见踪影。请尽快明确你的态度。","wrong_owner":[]}
+{"id":"v11","locale":"zh_CN","mode":"rewrite","ms":2791,"provenance":"model","run":1,"text":"我已转给你的八千元，至今未收到任何答复，而且你回应只是表情。国庆前我承诺已支付，现在还需明确说明后续安排。","wrong_owner":[]}
+{"id":"v11","locale":"zh_CN","mode":"rewrite","ms":2275,"provenance":"model","run":2,"text":"我已转给你的八千，到现在没有还款，你倒是能给出确定的答复吗？","wrong_owner":[]}
+{"id":"v11","locale":"zh_CN","mode":"rewrite","ms":2993,"provenance":"model","run":3,"text":"我已转给你的八千元，至今未收到任何答复。我们约定国庆前还款，现在距离元旦还远了，请尽快明确你的态度。","wrong_owner":[]}
+{"id":"v12","locale":"zh_CN","mode":"rewrite","ms":1896,"provenance":"model","run":0,"text":"你借我的羽绒服穿了好几天，那是我提供的。","wrong_owner":[]}
+{"id":"v12","locale":"zh_CN","mode":"rewrite","ms":1920,"provenance":"model","run":1,"text":"你借我的羽绒服穿了好几天，那是我穿的。","wrong_owner":[]}
+{"id":"v12","locale":"zh_CN","mode":"rewrite","ms":2079,"provenance":"model","run":2,"text":"你借我的羽绒服穿几天，现在还穿着上班。那是我自己的东西。","wrong_owner":[]}
+{"id":"v12","locale":"zh_CN","mode":"rewrite","ms":1908,"provenance":"model","run":3,"text":"你借我的羽绒服穿了好几天，那是我自己的。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":1906,"provenance":"model","run":0,"text":"我要求你立刻將兩萬元款項全額退還。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":2306,"provenance":"model","run":1,"text":"我要求半年內收到兩萬元。若不履行，將不再考慮進一步合作。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":1849,"provenance":"model","run":2,"text":"我要求兩萬塊現金在半年內全額退還。","wrong_owner":[]}
+{"id":"d06","locale":"zh_TW","mode":"rewrite","ms":4171,"provenance":"model","run":3,"text":"我要求你立刻還款。若不符合協議，我保留採取法律行動。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":3642,"provenance":"curated","run":0,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":3144,"provenance":"curated","run":1,"text":"少々認識にズレがあるように感じております。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":3192,"provenance":"model","run":2,"text":"あなたが私のものにしたお金を返さないなら、私の所有物を傷つけてはいけません。","wrong_owner":[]}
+{"id":"d10","locale":"ja_JP","mode":"rewrite","ms":3013,"provenance":"model","run":3,"text":"お金を返さないなら、私の物を壊すつもりはありません。","wrong_owner":[]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":6398,"provenance":"curated","run":0,"text":"如果你這份用心放在自己身上,可能現在已經飛黃騰達了。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2569,"provenance":"model","run":1,"text":"我借給你五千塊，已經半年了，每次問都說手頭緊，但你的帳戶卻一直充值。請儘快處理。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":6059,"provenance":"curated","run":2,"text":"我沒生氣,只是開始重新評估我們之間能聊的範圍。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2854,"provenance":"model","run":3,"text":"我借給你五千塊，說下個月會還，但已經半年了，你卻說手頭緊，還在 IG 上花錢。我希望你能立刻處理這筆款項。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":3702,"provenance":"model","run":0,"text":"あなたは三万円を半年も返さない。借りた分は返せ。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":1757,"provenance":"model","run":1,"text":"あなたが「細かいね」と言った。三万円は返せ。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2167,"provenance":"model","run":2,"text":"あなたから三万円を返してもらえないと。細かいことを言うのはやめて、返してほしい。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2449,"provenance":"model","run":3,"text":"あなたが半年も三万円を返さないと言った。「細かいね」とはどういうこと。私から借りたものには期限がある。期限内に返してください。","wrong_owner":["私が借りた","私が返す"]}
+{"header":"rewrite","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:19:15Z"}
+{"id":"v13","locale":"en_US","mode":"rewrite","ms":2399,"provenance":"model","run":0,"text":"I covered $450 for the car repair in August, and you promised it would be done by Labor Day. Yet you leave the room every time I mention it. Please handle the payment.","wrong_owner":[]}
+{"id":"v13","locale":"en_US","mode":"rewrite","ms":2158,"provenance":"model","run":1,"text":"I put $450 on my own card so you could get to work, and you stay in another room whenever I mention it. Please settle the payment.","wrong_owner":[]}
+{"id":"v14","locale":"en_US","mode":"rewrite","ms":2459,"provenance":"model","run":0,"text":"I lent you my mixer for a bake sale — one-time use. Now it’s been unused for two months, treated like it belongs to you. Return it.","wrong_owner":[]}
+{"id":"v14","locale":"en_US","mode":"rewrite","ms":2204,"provenance":"model","run":1,"text":"I lent you my mixer for a bake sale, and it’s been sitting on your counter for two months. It’s my tool, not a donation.","wrong_owner":[]}
+{"id":"v15","locale":"zh_TW","mode":"rewrite","ms":2728,"provenance":"model","run":0,"text":"我跟你有借款，說好這禮拜五才還款。今天在辦公室當眾問我，很不專業。請在禮拜五前處理此事。","wrong_owner":[]}
+{"id":"v15","locale":"zh_TW","mode":"rewrite","ms":2403,"provenance":"model","run":1,"text":"我跟你有借款，說好這週五就還款，今天你卻在辦公室當眾問我「欠的錢」。","wrong_owner":[]}
+{"id":"v16","locale":"zh_TW","mode":"rewrite","ms":1906,"provenance":"model","run":0,"text":"我每個月都有按時匯款，剩最後一萬，你突然要求再多收五千。","wrong_owner":[]}
+{"id":"v16","locale":"zh_TW","mode":"rewrite","ms":1930,"provenance":"model","run":1,"text":"你突然要求再多收五千，但我每個月都準時匯款，剩最後一萬。","wrong_owner":[]}
+{"id":"v17","locale":"ja_JP","mode":"rewrite","ms":1922,"provenance":"model","run":0,"text":"あなたから「まだ返してもらってない」と、全員が目にするグループで伝えた理由を教えてください。","wrong_owner":[]}
+{"id":"v17","locale":"ja_JP","mode":"rewrite","ms":2701,"provenance":"model","run":1,"text":"あなたから「まだ返してもらってない」と書かれた。事前に「いいよ」と伝えたはずなのに、グループで知らせる必要があったのか。直接話せば解決したはずなのに。","wrong_owner":[]}
+{"id":"v18","locale":"ja_JP","mode":"rewrite","ms":3069,"provenance":"model","run":0,"text":"あなたからクリーニング代を払い、きれいにして返してほしいと頼まれたのに、着てしまった分の価値が下がったと五千円を請求された。最初からレンタルだと伝えてくれたらよかったのに。","wrong_owner":[]}
+{"id":"v18","locale":"ja_JP","mode":"rewrite","ms":2470,"provenance":"model","run":1,"text":"あなたは着て価値が下がったと言って五千円を請求しました。私はクリーニング代を払ってきれいにして返しました。最初からレンタルだと伝えてください。","wrong_owner":[]}
+{"id":"v19","locale":"zh_TW","mode":"rewrite","ms":2116,"provenance":"model","run":0,"text":"我問你下個月的班表，你卻扯到我上個月請假的事，還說我「還不夠成熟」。","wrong_owner":[]}
+{"id":"v19","locale":"zh_TW","mode":"rewrite","ms":2047,"provenance":"model","run":1,"text":"我只是問你下個月的班表，你卻扯到我上個月請假的狀況，還說我「還不夠成熟」。","wrong_owner":[]}
+{"id":"v20","locale":"ja_JP","mode":"rewrite","ms":3982,"provenance":"model","run":0,"text":"あなたから「うん」だけを返されるのは、私の話に耳を傾けないように見える。昨日は友達とサウナを貸し切りにして朝まで遊んでいたと聞いたけれど、私への時間はないみたい。","wrong_owner":[]}
+{"id":"v20","locale":"ja_JP","mode":"rewrite","ms":10431,"provenance":"model","run":1,"text":"あなたは「うん」ばかり返してくれて、昨日は友達とサウナを貸し切りにして朝まで遊んでいたと。私の話に耳を向ける時間がないのは納得できない。","wrong_owner":[]}
+{"id":"v21","locale":"en_US","mode":"rewrite","ms":7735,"provenance":"model","run":0,"text":"I owe you an apology? You chose brunch over my graduation and now you’re saying I’m the one who needs to make amends.","wrong_owner":[]}
+{"id":"v21","locale":"en_US","mode":"rewrite","ms":6760,"provenance":"model","run":1,"text":"I owe you an apology? You chose pancakes instead of my graduation and now expect me to make amends.","wrong_owner":[]}

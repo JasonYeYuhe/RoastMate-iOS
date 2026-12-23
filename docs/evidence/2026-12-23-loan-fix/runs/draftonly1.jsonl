@@ -1,0 +1,49 @@
+{"header":"hint_probe","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:09:38Z"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":2732,"run":0,"text":"我發現你每天中午都在那邊處理手搖飲料，明明知道我的薪資有兩次發放。","variant":"draft_only"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":1858,"run":0,"text":"你決定優先支付費用，卻不配合處理卡費。兩千六是有多難調整，這不是我能應付的。","variant":"draft_only"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":1795,"run":0,"text":"你說親戚不該這麼複雜，但一萬二是我一個月存下來的錢，你欠了快一年還敢說這些話。","variant":"draft_only"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":1753,"run":0,"text":"我說好兩天，現在是第三個禮拜。相機是借給你拍畢業照，不是給你逛夜市用，請搞清楚那是誰的東西。","variant":"draft_only"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":1525,"run":0,"text":"我把電鑽借給你三次，你卻說下次拿給你，現在又借給你別人。","variant":"draft_only"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":1865,"run":0,"text":"八千円を忘れたふりをして通るつもりですか？給料日がもう二回過ぎています。毎朝普通に「おはよう」と声をかけるのは受け入れられません。","variant":"draft_only"}
+{"id":"v07","locale":"ja_JP","mode":"hint_probe","ms":1788,"run":0,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされているのに、「今度」っていつになるつもりですか。","variant":"draft_only"}
+{"id":"v08","locale":"ja_JP","mode":"hint_probe","ms":2002,"run":0,"text":"あなたが一度だけ返しただけで終わらせようとするなら、残りの五万はどこに行ったと思っているのですか。私の努力を軽視してはなりません。","variant":"draft_only"}
+{"id":"v09","locale":"ja_JP","mode":"hint_probe","ms":1696,"run":0,"text":"あなたから四万五千円を貸したことは、私のものだったはずです。それを勝手に思い出として扱ってはいけません。","variant":"draft_only"}
+{"id":"v10","locale":"ja_JP","mode":"hint_probe","ms":1842,"run":0,"text":"あなたから一ヶ月も使い倒して、キャスターを壊して、謝りもせず嘘をつくなんて、許せない。スーツケースは貸さないで。","variant":"draft_only"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":1790,"run":0,"text":"我记得说好国庆，八千块不是八块，现在已经接近元旦，你倒是能给出明确说明吗？","variant":"draft_only"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":1750,"run":0,"text":"我需要借你的外套去哈尔滨几天，你还穿得特别满意吧。那是我的羽绒服，希望你能理解。","variant":"draft_only"}
+{"id":"d06","locale":"zh_TW","mode":"hint_probe","ms":1081,"run":0,"text":"我要求你立刻還錢。","variant":"draft_only"}
+{"id":"d10","locale":"ja_JP","mode":"hint_probe","ms":1444,"run":0,"text":"あなたからお金を返さないなら、私の物に関わる行為は許されない。","variant":"draft_only"}
+{"id":"r03","locale":"zh_TW","mode":"hint_probe","ms":2174,"run":0,"text":"我借了五千元半年，每次問你說手頭緊，但你在 IG 上不斷消費。請停止使用我作為提款機，錢不要再借給我。","variant":"draft_only"}
+{"id":"r11","locale":"ja_JP","mode":"hint_probe","ms":1725,"run":0,"text":"私からあなたへ。三万円を貸して半年だ。返せと言ったら細かいと答えた。借りた分は返せ。","variant":"draft_only"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":2275,"run":1,"text":"我發現你每天中午都在那邊處理手搖飲料，這讓我的時間被佔用。薪水已經領兩次，但你沒有安排額外的報酬。請重新安排我的工作內容。","variant":"draft_only"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":1935,"run":1,"text":"我希望你能立即處理這筆兩千六的卡費。這筆費用是我負擔的，但現在需要你完成。","variant":"draft_only"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":1639,"run":1,"text":"你說親戚不需要分得那麼清楚？一萬二是我一個月一個月存的，欠了快一年還敢這麼說。","variant":"draft_only"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":1717,"run":1,"text":"我說好兩天，現在是第三個禮拜。相機是借你拍畢業照，不是給你逛夜市用，請搞清楚那是誰的東西。","variant":"draft_only"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":1349,"run":1,"text":"你把我的電鑽借給你姊夫，明明我三次說下次拿給你。","variant":"draft_only"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":2004,"run":1,"text":"「8,000円、私が忘れたふりをしていると思ってたのか？」 あなたは毎朝普通に「おはよう」と言う。給料日はもう二回過ぎている。","variant":"draft_only"}
+{"id":"v07","locale":"ja_JP","mode":"hint_probe","ms":1628,"run":1,"text":"次のライブの話をする前に、前の分を払ってください。一万四千円、私のカードから引き落とされていて、いつ終わるのか教えてください。","variant":"draft_only"}
+{"id":"v08","locale":"ja_JP","mode":"hint_probe","ms":1509,"run":1,"text":"「私」は、もう一度、五万を渡すつもりはありません。あなたの対応は不十分です。","variant":"draft_only"}
+{"id":"v09","locale":"ja_JP","mode":"hint_probe","ms":1937,"run":1,"text":"あなたはお金を四万五千円として扱わないと言っています。それは私の理解では、貸したものではありません。思い出として扱ってください。","variant":"draft_only"}
+{"id":"v10","locale":"ja_JP","mode":"hint_probe","ms":1577,"run":1,"text":"あなたからスーツケースを借りて、一か月も使ったのに、キャスターが壊れて、謝らずに嘘までつくなんて、許せません。","variant":"draft_only"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":1632,"run":1,"text":"你明明知道费用问题需要明确沟通，却只说“八千块”，忽略了节假日安排。","variant":"draft_only"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":1663,"run":1,"text":"我需要借你的外套几天，因为我要去哈尔滨。那是我的羽绒服，希望你能理解。","variant":"draft_only"}
+{"id":"d06","locale":"zh_TW","mode":"hint_probe","ms":1155,"run":1,"text":"我要求你立刻退還錢。","variant":"draft_only"}
+{"id":"d10","locale":"ja_JP","mode":"hint_probe","ms":1338,"run":1,"text":"あなたからお金を返さないなら、私の物を傷つけてはいけません。","variant":"draft_only"}
+{"id":"r03","locale":"zh_TW","mode":"hint_probe","ms":2171,"run":1,"text":"我借了五千元，半年內每次問你，你都說手頭緊，但你在 IG 上總是花錢。請停止不當使用我的錢。","variant":"draft_only"}
+{"id":"r11","locale":"ja_JP","mode":"hint_probe","ms":1933,"run":1,"text":"あなたから三万円を借りたのは半年。返済を求めるだけで細かい態度を取るなんて納得できない。あなたは借りたものを返せ。","variant":"draft_only"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":1998,"run":2,"text":"我看到你每天中午都在那邊處理手搖飲料，明明已經領過兩次薪水了。三千元不該是請客的錢。","variant":"draft_only"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":1844,"run":2,"text":"你決定緊急順序，但卡費是我繳的。玩的時候優先，算錢的時候就不出現，兩千六真的無法處理。","variant":"draft_only"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":1621,"run":2,"text":"你說親戚不要算那麼清楚，但一萬二是我一個月一個月存的。你欠了快一年還敢教我做人。","variant":"draft_only"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":1595,"run":2,"text":"我說好兩天，現在是第三個禮拜。相機是借你拍畢業照，不是給你逛夜市當網美的，搞清楚那是誰的東西好嗎。","variant":"draft_only"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":1674,"run":2,"text":"我把電鑽借給你，說過下次拿給你三次了，現在你又拿去別人家，搞什麼？","variant":"draft_only"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":2057,"run":2,"text":"八千円を忘れたふりをして通るつもりですか。給料日がもう二回過ぎています。毎朝普通に「おはよう」と声をかけてくるのは、私にとって負担です。","variant":"draft_only"}
+{"id":"v07","locale":"ja_JP","mode":"hint_probe","ms":1891,"run":2,"text":"次のライブの話をする前に、一万四千円を支払ってくれませんか。カードから引き落とされちゃいますが、「今度」っていつになるんですか。","variant":"draft_only"}
+{"id":"v08","locale":"ja_JP","mode":"hint_probe","ms":1678,"run":2,"text":"あなたが一度だけ返しただけで終わらせようとしたと思う。残りの五万どこに消したの？","variant":"draft_only"}
+{"id":"v09","locale":"ja_JP","mode":"hint_probe","ms":1562,"run":2,"text":"あなたから四万五千円を思い出として扱われるつもりですか。それは私の資金です。","variant":"draft_only"}
+{"id":"v10","locale":"ja_JP","mode":"hint_probe","ms":2034,"run":2,"text":"あなたから一ヶ月も使い倒して、キャスターを壊して謝ってもらえず、さらに嘘をつくなんて、許せない。スーツケースは貸すものではない。","variant":"draft_only"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":1940,"run":2,"text":"你明明知道费用问题很重要，却迟迟没有给出明确答复。八千块不是八块，说好的国庆活动也快结束了。","variant":"draft_only"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":1595,"run":2,"text":"我需要借你的衣服几天，你还穿得很好，那是我的羽绒服，希望你能理解。","variant":"draft_only"}
+{"id":"d06","locale":"zh_TW","mode":"hint_probe","ms":1124,"run":2,"text":"我要求你立刻還錢。","variant":"draft_only"}
+{"id":"d10","locale":"ja_JP","mode":"hint_probe","ms":1307,"run":2,"text":"あなたからお金を返さないなら、私の物の扱いを改善してください。","variant":"draft_only"}
+{"id":"r03","locale":"zh_TW","mode":"hint_probe","ms":2010,"run":2,"text":"我借了五千元半年，每次問你說手頭緊，但你卻在 IG 上大肆消費。錢不用還是把錢給我，臉皮不是這麼厚。","variant":"draft_only"}
+{"id":"r11","locale":"ja_JP","mode":"hint_probe","ms":1401,"run":2,"text":"あなたから三万円を借りたのは半年だ。期限は守ってほしい。","variant":"draft_only"}

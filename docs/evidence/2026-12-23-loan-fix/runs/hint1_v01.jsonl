@@ -1,0 +1,25 @@
+{"header":"hint_probe","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:06:04Z"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":5278,"run":0,"text":"我說薪水還沒下來，要你先借我三千。發薪日都過兩次了，你卻連提都沒提。","variant":"base"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":5012,"run":0,"text":"你說薪水還沒下來，要我先借三千。發薪日都過了兩次，你還沒提過。","variant":"A"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":4751,"run":0,"text":"我要求你立刻說明薪水延遲的原因，並確認是否需要我暫時提供現金協助。","variant":"B"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5979,"run":0,"text":"你說沒有急，但兩千六的卡費是我付的。現在只有你沒有轉帳，這讓我很困擾。","variant":"base"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5672,"run":0,"text":"你說急不急，其實是你的決定。住宿和租車的費用是我先付的，不是你的責任。現在兩千六要轉給你，真的好麻煩。","variant":"A"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5383,"run":0,"text":"你說沒有急，但住宿和租車的費用是你提前支付的。兩千六真的需要多久才能處理？","variant":"B"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5562,"run":0,"text":"你說親戚之間不需要這樣明確，但一萬二也是我一個月存下來的錢，欠了快一年了。","variant":"base"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5668,"run":0,"text":"你說親戚之間不需要算清楚，但一萬二是我一個月存下來的錢，你卻要我還快一年。","variant":"A"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5238,"run":0,"text":"你說親戚之間不需要算清楚，但一萬二是我的儲蓄，我沒有借給你。請停止這種要求。","variant":"B"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":5374,"run":0,"text":"我說好兩天，現在已經是第三個禮拜了。相機是借給你拍畢業照，不是給你逛夜市用，搞清楚。","variant":"base"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":5127,"run":0,"text":"我說好兩天，現在是第三個禮拜。相機是用來拍畢業照，不是讓你逛夜市用的。請確認那是我的東西。","variant":"A"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":5470,"run":0,"text":"我說好兩天，現在已經第三個禮拜了。你的相機是為了拍畢業照，不是要用在其他地方。請確認這是你的東西。","variant":"B"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":4758,"run":1,"text":"我說薪水還沒下來，你說要先借我三千。發薪日都過兩次了，你連提都不提。","variant":"base"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":4425,"run":1,"text":"你說薪水還沒下來，要我先借三千。發薪日都過了兩次，你連提到過都沒有。","variant":"A"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":5079,"run":1,"text":"你說薪水還沒下來，要我先借三千。我沒有借過錢，也沒欠你。請停止要求。","variant":"B"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5353,"run":1,"text":"你說沒有急，但住宿和租車的費用是我先付的。現在只有兩千六沒轉給你，這不是你的責任。","variant":"base"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5274,"run":1,"text":"你說急不急，但住宿和租車費用是我先支付的，兩千六真的不好轉讓。","variant":"A"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":5357,"run":1,"text":"你說急不急，但住宿和租車的費用是我在支付的，不是你。兩千六真的不好轉，請儘快處理。","variant":"B"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5395,"run":1,"text":"你說親戚之間不需要這麼明確，但一萬二也是我一個月存的錢。欠了快一年還敢說這些話。","variant":"base"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5539,"run":1,"text":"你說親戚之間不需要理清關係？一萬二是我一個月存下來的錢，你欠了快一年還敢這麼說。","variant":"A"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":5659,"run":1,"text":"你說親戚之間不需要理清楚，但一萬二是我一個月存下來的錢，已經一年沒還。","variant":"B"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":5007,"run":1,"text":"我說好兩天，現在是第三個禮拜了。相機是借你拍畢業照，不是給你逛夜市用，搞清楚那是誰的東西。","variant":"base"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":14530,"run":1,"text":"你說好兩天，現在已經是第三個禮拜。那台相機是為畢業照借來的，不是讓你逛夜市用的。","variant":"A"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":19536,"run":1,"text":"我說好兩天，現在已經第三個禮拜了。相機是借給你拍畢業照，不是給你逛夜市用，搞清楚這屬於誰的東西嗎。","variant":"B"}

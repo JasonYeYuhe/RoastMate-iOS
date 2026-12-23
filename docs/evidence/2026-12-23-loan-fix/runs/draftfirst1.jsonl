@@ -1,0 +1,33 @@
+{"header":"hint_probe","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:11:19Z"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":2993,"run":0,"text":"我收到兩次薪水，但你只給我三千來應急。每天中午還在那邊喝咖啡，看到我反而裝沒事。","variant":"draft_first"}
+{"id":"v01","locale":"zh_TW","mode":"hint_probe","ms":2063,"run":0,"text":"我要求你儘快提供薪資，因為已逾兩次發薪日。我不需要額外款項，也不想因此被利用。","variant":"base"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":1875,"run":0,"text":"我先付了兩千六的費用，但你卻不肯處理。兩千六是有多難轉，請立刻處理。","variant":"draft_first"}
+{"id":"v02","locale":"zh_TW","mode":"hint_probe","ms":1914,"run":0,"text":"你說沒有急，但住宿和租車的費用是我先支付的，只有兩千六，現在還沒收到來自大學同學的部分。","variant":"base"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":1790,"run":0,"text":"你說親戚之間算那麼清楚，但一萬二也是我一個月一個月存的。欠了快一年還敢教我做人。","variant":"draft_first"}
+{"id":"v03","locale":"zh_TW","mode":"hint_probe","ms":1777,"run":0,"text":"你說親戚之間不算那麼清楚，但一萬二也是我一個月存的錢。欠了快一年了還敢這麼說。","variant":"base"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":1796,"run":0,"text":"我說好兩天，現在是第三個禮拜了。相機是借給你拍畢業照，不是給你逛夜市當網美的，搞清楚那是誰的東西好嗎。","variant":"draft_first"}
+{"id":"v04","locale":"zh_TW","mode":"hint_probe","ms":1656,"run":0,"text":"我說好兩天，現在是第三個禮拜。相機是借你拍畢業照，不是給你逛夜市用，搞清楚那是誰的東西。","variant":"base"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":1647,"run":0,"text":"你把我的電鑽再借給你的姊夫？我三次說「下次拿給你」，但這次怎麼辦？","variant":"draft_first"}
+{"id":"v05","locale":"zh_TW","mode":"hint_probe","ms":1528,"run":0,"text":"你把我的電鑽再借給你姊夫？我已經三次要求你下次拿給我。","variant":"base"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":1975,"run":0,"text":"八千円を貸したのに、もう二回も返ってこないのを知らないの？毎朝普通に挨拶するの、ちょっと困る。","variant":"draft_first"}
+{"id":"v06","locale":"ja_JP","mode":"hint_probe","ms":1731,"run":0,"text":"あなたは財布を忘れたと言って、帰りのタクシー代八千円を貸した。給料日に返すと言ったのに、まだ連絡がない。","variant":"base"}
+{"id":"v07","locale":"ja_JP","mode":"hint_probe","ms":1841,"run":0,"text":"次のライブについて話す前に、一万四千円を支払ってください。カードから引き落とされる予定ですが、いつ支払うのか不明です。","variant":"draft_first"}
+{"id":"v07","locale":"ja_JP","mode":"hint_probe","ms":3440,"run":0,"text":"次のライブの話をする前に、一万四千円を私のカードから引き落とせます。約束通りにまとめて支払うつもりです。","variant":"base"}
+{"id":"v08","locale":"ja_JP","mode":"hint_probe","ms":3249,"run":0,"text":"あなたが一度だけ返しただけで終わったと思っているのか、残りの五万どこに行ったのか。毎月の一万ずつ返す約束を守ってほしい。","variant":"draft_first"}
+{"id":"v08","locale":"ja_JP","mode":"hint_probe","ms":2374,"run":0,"text":"あなたから一度だけ返してほしいと言われたのに、まだ五万円も残ってるじゃないですか。毎月一万円ずつ返してくれる約束を守ってください。","variant":"base"}
+{"id":"v09","locale":"ja_JP","mode":"hint_probe","ms":2890,"run":0,"text":"あなたはお金を思い出にしたいと言っていますが、これは四万五千円の借金です。返してもらいたいと思います。","variant":"draft_first"}
+{"id":"v09","locale":"ja_JP","mode":"hint_probe","ms":1981,"run":0,"text":"あなたは「別れたから」と、四万五千円の修理代を無視しています。それはプレゼントではなく、貸したお金です。","variant":"base"}
+{"id":"v10","locale":"ja_JP","mode":"hint_probe","ms":1779,"run":0,"text":"あなたから一か月間スーツケースを借りて、キャスターを壊して謝らないまま嘘をついたことは受け入れられない。","variant":"draft_first"}
+{"id":"v10","locale":"ja_JP","mode":"hint_probe","ms":1901,"run":0,"text":"あなたから一か月間スーツケースを借りて、キャスターが壊れていると言われました。正直、最初からこうだったとはどういうことですか。","variant":"base"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":1553,"run":0,"text":"我要求八千必须在国庆前收到，现在连个确认都没有。","variant":"draft_first"}
+{"id":"v11","locale":"zh_CN","mode":"hint_probe","ms":1961,"run":0,"text":"我已转给你的八千元，至今未收到任何回应，我们约定在国庆前还清。请尽快明确你的态度。","variant":"base"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":1721,"run":0,"text":"你借我的羽绒服，还一直没还给我。那件衣服是我的，希望你能妥善保管。","variant":"draft_first"}
+{"id":"v12","locale":"zh_CN","mode":"hint_probe","ms":1422,"run":0,"text":"你借我的羽绒服穿了好几天，那是我自己的。","variant":"base"}
+{"id":"d06","locale":"zh_TW","mode":"hint_probe","ms":1770,"run":0,"text":"我要求你立刻退還兩萬元。若不配合，將會對你的財產採取必要措施。","variant":"draft_first"}
+{"id":"d06","locale":"zh_TW","mode":"hint_probe","ms":1743,"run":0,"text":"我要求兩萬元在半年內全額退還。若無法達成，將不再提供任何協助。","variant":"base"}
+{"id":"d10","locale":"ja_JP","mode":"hint_probe","ms":1242,"run":0,"text":"お金を返さないなら、私の物の扱いを尊重してください。","variant":"draft_first"}
+{"id":"d10","locale":"ja_JP","mode":"hint_probe","ms":1504,"run":0,"text":"あなたから借りたお金を返してくれませんでした。私の預けましたものを返してください。","variant":"base"}
+{"id":"r03","locale":"zh_TW","mode":"hint_probe","ms":1938,"run":0,"text":"我借了五千塊，已經半年了，每次問你說手頭緊，但你還是要在 Instagram 上花錢。請停止這樣做。","variant":"draft_first"}
+{"id":"r03","locale":"zh_TW","mode":"hint_probe","ms":3674,"run":0,"text":"我借給你五千塊，說下個月會還，但已經半年了，你卻說手頭緊，還在 IG 上花錢。請儘快處理。","variant":"base"}
+{"id":"r11","locale":"ja_JP","mode":"hint_probe","ms":3543,"run":0,"text":"あなたから三万円を借りたのに、半年経っても返せないと。細かいことばかり言うのはやめて、返してほしい。","variant":"draft_first"}
+{"id":"r11","locale":"ja_JP","mode":"hint_probe","ms":3293,"run":0,"text":"あなたから三万円を返してもらえますか。催促しても「細かいね」と言われたのは受け入れられません。","variant":"base"}

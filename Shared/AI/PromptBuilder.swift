@@ -173,7 +173,8 @@ enum PromptBuilder {
         ventDraft: String,
         originalSituation: String,
         styleName: String,
-        locale: Locale
+        locale: Locale,
+        draftFirst: Bool = false
     ) -> (system: String, user: String) {
         let languageHint = languageHint(for: locale)
         // POINT OF VIEW is the first rule because it was the most common
@@ -216,16 +217,28 @@ enum PromptBuilder {
 
         \(universalSafetyPreamble)
         """
-        let user = """
-        Original situation (written by the user — "I" is the user):
+        // `draftFirst` is the redraw for a swapped loan (`RewriteLoanCheck`).
+        // The swap comes from retelling the third-person situation; the draft
+        // already speaks to the other party. On 12 zh/ja loan drafts it swapped
+        // 4 of 47 against 11 of 36 (docs/evidence/2026-12-23-loan-fix).
+        let situationHeader = draftFirst
+            ? "Background, only so you understand the draft — do not retell it" : "Original situation"
+        let situationBlock = """
+        \(situationHeader) (written by the user — "I" is the user):
         \"\"\"
         \(originalSituation)
         \"\"\"
-
+        """
+        let draftBlock = """
         Private vent draft (rewrite this — do not echo it back):
         \"\"\"
         \(ventDraft)
         \"\"\"
+        """
+        let user = """
+        \(draftFirst ? draftBlock : situationBlock)
+
+        \(draftFirst ? situationBlock : draftBlock)
 
         Write ONE message that I, the user, will send to the other party: \
         first person for me, second person for them. \

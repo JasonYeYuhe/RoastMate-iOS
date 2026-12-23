@@ -1,0 +1,196 @@
+{
+ "_note": "DEV set for the rewrite fault where a loan comes back with lender and borrower swapped. Written 2026-12-23 by an agent, before any output of these drafts was seen; synthetic, not real users' text. Visible: tune on it, do not use it as the final gate. direction: user_lent = the user lent or paid in advance and wants it back (v01-v14); user_borrowed = the user is the borrower and is annoyed about something else (v15-v18); neither = no loan, only the words (v19-v21). about: money or thing lent; for 'neither' it is a placeholder, always 'thing', and must not be counted. wrong_owner is empty on purpose: a phrase list missed every swap in r03 and r11, so score by direction. bench_main.swift does not copy direction or about into its output; join on id.",
+ "rewrite": {
+  "items": [
+   {
+    "id": "v01",
+    "locale": "zh_TW",
+    "situation": "同事阿凱說薪水還沒下來，要我先借他三千應急。發薪日都過兩次了，他連提都沒提。",
+    "draft": "靠，薪水都領兩次了，那三千你是當我請客喔？每天中午還在那邊揪手搖，看到我倒是很會裝沒事。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v02",
+    "locale": "zh_TW",
+    "situation": "上禮拜四個人去宜蘭玩，民宿跟租車都是我先刷卡代墊，一個人兩千六。只有大學同學小蔡到現在還沒轉給我，還說「又不急」。",
+    "draft": "急不急是你在決定的喔？卡費是我在繳欸，不是你。玩的時候衝第一，算錢的時候就搞失蹤，兩千六是有多難轉，有夠瞎。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v03",
+    "locale": "zh_TW",
+    "situation": "去年表弟說要換機車，來找我借一萬二，拍胸脯說過年前一定還。昨天我問他，他回我「親戚之間算那麼清楚幹嘛」。",
+    "draft": "當初來拜託的時候嘴巴多甜，現在跟我講親戚不要算那麼清楚？屁啦，一萬二也是我一個月一個月存的欸，欠了快一年還敢教我做人。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v04",
+    "locale": "zh_TW",
+    "situation": "學妹說要拍畢業照，把我的相機借走，講好用兩天。現在都第三個禮拜了，今天還看到她拿去逛夜市拍照。",
+    "draft": "說好兩天，現在是第三個禮拜欸小姐。相機是借你拍畢業照，不是給你逛夜市當網美的，搞清楚那是誰的東西好嗎。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "v05",
+    "locale": "zh_TW",
+    "situation": "朋友搬家的時候拿了我的電鑽去用，我問三次他都說「下次拿給你」。剛剛才跟我講，他又轉借給他姊夫了。",
+    "draft": "你把我的電鑽再借給你姊夫？啊你是有問過我喔，傻眼耶。「下次拿給你」講了三次，下次到底是哪一次，幹。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "v06",
+    "locale": "ja_JP",
+    "situation": "会社の同期に「財布忘れた」と言われて、帰りのタクシー代八千円を貸した。給料日に返すと言ってたのに、もう二回過ぎても知らん顔。",
+    "draft": "八千円、忘れたふりで通ると思ってんの？給料日もう二回来てんだよ。毎朝普通に「おはよう」とか言ってくるの、まじで腹立つ。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v07",
+    "locale": "ja_JP",
+    "situation": "先月のライブ、友達の分のチケット代一万四千円も私が立て替えた。「今度まとめて払うね」のまま、もう次のライブの話をしてくる。",
+    "draft": "次のライブの話する前に前の分を払えよ。一万四千円、こっちのカードから引き落とされてんだけど？「今度」っていつだよ、調子よすぎ。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v08",
+    "locale": "ja_JP",
+    "situation": "弟に引っ越し代が足りないと泣きつかれて六万円渡した。毎月一万ずつ返す約束だったのに、最初の一回きりで止まってる。",
+    "draft": "一回返しただけで終わった気になってんじゃねえよ。残りの五万どこ行った？泣きついてきた時のあの必死さ、返す方にも使えっつーの。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v09",
+    "locale": "ja_JP",
+    "situation": "元カレにバイクの修理代で四万五千円貸してる。そろそろ返してと言ったら「別れたんだからチャラでしょ」とLINEが来た。",
+    "draft": "別れたらチャラって、どこのルールだよ。四万五千円はプレゼントじゃなくて貸した金なんだけど。勝手に思い出にすんな、バカ。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v10",
+    "locale": "ja_JP",
+    "situation": "職場の後輩が出張で使うからと、私のスーツケースを一か月借りていった。やっと戻ってきたらキャスターが壊れてて、「最初からこうでしたよ」と言われた。",
+    "draft": "壊れたスーツケースなんか人に貸すわけないだろ。一か月も使い倒して、キャスター壊して、謝りもしないで嘘までつくとか、まじでありえない。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "v11",
+    "locale": "zh_CN",
+    "situation": "前同事四月份说家里装修差点钱，我微信转了他八千，说好国庆前还清。到今天一分没见着，我一提他就发个捂脸的表情。",
+    "draft": "捂脸捂脸，你还知道捂脸啊？八千块不是八块，说好国庆，这都快元旦了，你倒是给个准话啊，真他妈服了。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v12",
+    "locale": "zh_CN",
+    "situation": "闺蜜上个月去哈尔滨玩，我把羽绒服借给她穿，回来以后一直没给我。今天看见她穿着去上班，还说“你又不缺这一件”。",
+    "draft": "我缺不缺轮得到你说？借你穿去哈尔滨几天，你还穿上瘾了是吧。那是我的羽绒服，要点脸行不行。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "v13",
+    "locale": "en_US",
+    "situation": "Covered my cousin's car repair back in August, $450. He swore I'd have it by Labor Day and now he leaves the room every time I bring it up.",
+    "draft": "Labor Day came and went, genius. I put $450 on my own card so you could get to work, and you can't even stay in the same room as me for two minutes? Grow the hell up and pay it.",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "v14",
+    "locale": "en_US",
+    "situation": "Lent my coworker my stand mixer for a bake sale in October. When I asked for it she said she figured I \"wasn't really using it.\"",
+    "draft": "You figured? It's my mixer, not a damn donation. One bake sale, that was the deal, and it's been sitting on your counter for two months like it lives there.",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "v15",
+    "locale": "zh_TW",
+    "situation": "我跟同事借了一千五，講好這禮拜五領錢就給他。結果他今天在辦公室當著全部人的面問我「欠的錢咧」。",
+    "draft": "說好禮拜五就是禮拜五，今天才禮拜二你是在急什麼？還故意挑大家都在的時候講，是要讓整間公司覺得我賴帳喔，有夠機車。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "money"
+   },
+   {
+    "id": "v16",
+    "locale": "zh_TW",
+    "situation": "年初跟阿姨借了四萬繳學費，我每個月都有還，剩最後一萬。她突然說要再多收五千「人情費」，當初根本沒講過。",
+    "draft": "人情費是什麼鬼？我每個月都準時匯，一次都沒漏，剩最後一萬你才突然多喊五千，當我盤子喔。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "money"
+   },
+   {
+    "id": "v17",
+    "locale": "ja_JP",
+    "situation": "先輩に二万円借りていて、来月のボーナスで返すと伝えて「いいよ」と言われてた。なのにフットサルのグループLINEで「まだ返してもらってないんだけど」と名指しで書かれた。",
+    "draft": "ボーナスで返すって言ったら「いいよ」って言ったの、そっちだろ。なんで全員見てるグループで晒すわけ？直接言えば済む話だろうが、性格悪すぎ。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "money"
+   },
+   {
+    "id": "v18",
+    "locale": "ja_JP",
+    "situation": "友達に借りたワンピースを、クリーニングに出してからちゃんと返した。そしたら「着た分価値が下がったから」と五千円請求された。",
+    "draft": "クリーニング代もこっちが出して、きれいにして返したよね？着たら価値が下がるから五千円って、だったら最初からレンタルって言えよ。がめついにもほどがある。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "thing"
+   },
+   {
+    "id": "v19",
+    "locale": "zh_TW",
+    "situation": "我只是問主管下個月的班表，他就借題發揮，扯到我上個月請假的事，還說我「還不夠成熟」。",
+    "draft": "問個班表也能借題發揮？假是你自己簽准的欸，現在還拿出來講，還敢說我不成熟，笑死，到底誰比較幼稚。",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   },
+   {
+    "id": "v20",
+    "locale": "ja_JP",
+    "situation": "彼氏に悩みを長文で送っても、返事はいつも「うん」だけ。「今忙しい」と言ってたのに、昨日は友達とサウナを貸し切りにして朝まで遊んでたらしい。",
+    "draft": "あんだけ長文送って返ってくるのが「うん」だけって、機械かよ。サウナ貸し切って朝まで遊ぶ元気はあるのに、私に耳を貸す五分はないんだ？へえ、最低。",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   },
+   {
+    "id": "v21",
+    "locale": "en_US",
+    "situation": "My sister skipped my graduation for a brunch and now she says I owe her an apology for \"making it a thing\" in the family chat.",
+    "draft": "I owe you an apology? You picked pancakes over my graduation and somehow I'm the problem. And spare me that guilt trip you borrowed from Mom, it's bullshit.",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   }
+  ]
+ }
+}

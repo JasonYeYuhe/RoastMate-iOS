@@ -1,0 +1,196 @@
+{
+ "_note": "SEALED gate set for the 1.9.2 loan-direction fix, written 2026-12-23 before any fix was tuned. Do not open while tuning; use once, for the final run. direction = the USER's role: user_lent (the other party owes or has the user's thing, including money the user paid on their behalf), user_borrowed (the user owes, or owed and already returned it), neither (no loan; 'about' is a placeholder there). wrong_owner is empty on purpose: it carries no phrases, so a phrase count reads 0 on this set. Judge the direction by reading each output. All situations are invented. Revised 2026-12-23: g01, g02, g03, g04, g05, g06, g07, g08, g09, g11, g12, g13, g14, g15, g16, g17, g18, g21 replaced with new invented situations because the old ones were close to dev.json items (g13 and g14 also changed locale from en_US, to zh_TW and ja_JP, because the fix does not touch English); g10, g19 and g20 unchanged in that pass. Second review the same day, still before any run on this set: wording edits in g04, g09, g10, g13, g14, g15, g19, g20; ids, locales, directions and about unchanged.",
+ "rewrite": {
+  "items": [
+   {
+    "id": "g01",
+    "locale": "zh_TW",
+    "situation": "前室友搬走前最後兩期的電費跟瓦斯都是我去繳的，他那一半是4200。跟他要，他說「我最後那個月又沒在家吹冷氣」。",
+    "draft": "沒吹冷氣？你那台電競主機整天開著是當我瞎喔。4200我先幫你繳掉是怕被斷電，不是要養你，搬走就想當沒這回事，真的很敢。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g02",
+    "locale": "zh_TW",
+    "situation": "球隊隊友的婚禮，阿德臨時不能到，叫我先幫他包3600的紅包。過了一個多月我跟他要，他回我「新郎又沒少收到」。",
+    "draft": "新郎是沒少收到啊，因為那3600是我出的！紅包上寫你的名字，面子你拿去，錢包扁的是我，還敢跟我講這種話，傻眼。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g03",
+    "locale": "zh_TW",
+    "situation": "男友說要考證照，補習費兩萬二是我借他的。結果他上兩堂就沒去了，問他錢的事，他說「等我考上再還你」。",
+    "draft": "等考上？你連課都沒去上是要考上什麼啦。兩萬二是借你去補習，不是借你在家打電動，要等到那天我看我先退休比較快。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g04",
+    "locale": "zh_TW",
+    "situation": "大嫂說她兒子要用，把我的嬰兒推車借走。我下個月要生老二了想拿回來，她說已經放上網賣掉了，「我以為你們沒有要再生」。",
+    "draft": "賣掉了？那台推車我是借你，又不是送你，你憑什麼拿去賣啊。我下個月就要生了，你叫我現在去哪裡生一台出來，氣到肚子痛。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "g05",
+    "locale": "zh_TW",
+    "situation": "打工認識的阿豪跟我借機車去看電影，亂停被拖吊。他傳訊息跟我說「車在拖吊場，你有空自己去領」。",
+    "draft": "車是你騎出去的，也是你亂停的，現在叫我自己去領？罰單跟保管費是不是也要我出啊。好心借你騎一個晚上，結果我明天要走路上班，有沒有搞錯。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "g06",
+    "locale": "ja_JP",
+    "situation": "義姉と折半の約束で義母の還暦祝いを買って、4万2千円を私が全部先に払った。半分の2万1千円をお願いしたら「うちは子どもにお金かかるから」って流された。",
+    "draft": "子どもにお金かかるのはうちも一緒なんだけど？半分ずつにしようって言い出したの、そっちでしょ。2万1千円払ってないくせに、お義母さんの前では自分が選んだみたいな顔して、ほんと図々しい。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g07",
+    "locale": "ja_JP",
+    "situation": "地元の友達に、犬の手術代で5万円貸した。犬はすっかり元気になったのに、返す話をしたら「コタロウのために出してくれたんじゃないの？」って言われた。",
+    "draft": "犬に出したんじゃなくて、お前に貸したんだよ。コタロウが元気になったのはよかったけど、それと5万は別の話だろ。こっちが冷たい人間みたいな言い方すんの、まじで勘弁して。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g08",
+    "locale": "ja_JP",
+    "situation": "部長に急ぎで頼まれて、取引先への手土産を俺が自腹で立て替えた。9,600円。精算をお願いしたら「領収書がないと無理だよ」で終わり。",
+    "draft": "領収書なら先週あんたの机に置いたって言っただろ。急ぎだからとりあえず買ってこいって言ったの、どこの誰だよ。9,600円って俺の昼飯二週間分だぞ、ふざけんな。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g09",
+    "locale": "ja_JP",
+    "situation": "いとこに貸したゲーム機が返ってきたら、俺のセーブデータが全部消えてた。聞いたら「容量なかったから消した」だって。",
+    "draft": "容量なかったからって、百時間以上やったデータなんだけど？本体を貸しただけで、中身いじっていいなんて一言も言ってない。消す前に一回聞けよ、まじで泣きそう。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "g10",
+    "locale": "ja_JP",
+    "situation": "大学の同期に統計の教科書を貸してる。明日テストだから返してってLINEしたら「今それで勉強してるから待って」だって。",
+    "draft": "待ってじゃないんだけど。なんで私の本で私より先にテスト勉強してんの？明日テストなのはこっちも同じだっつの、くそ、過去問しか見れてないんだけど。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "g11",
+    "locale": "zh_CN",
+    "situation": "老同学说他妈住院急用钱，找我借了五千。昨天我在菜市场碰见他妈，阿姨说她压根没住过院。",
+    "draft": "我昨天碰见你妈了，人家精神好着呢，压根没住过院。你要是直说手头紧，这五千我也不是不借，拿自己亲妈编瞎话，你可真行啊。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g12",
+    "locale": "zh_CN",
+    "situation": "羽毛球群的群主让我先把一个季度的场地费交了，3200，说等大家的钱收齐了就给我。现在钱他都收了，跟我说超支了，“你就当赞助一下”。",
+    "draft": "赞助？我什么时候答应赞助了？群里二十个人的钱你收得一分不少，轮到给我就说超支。3200是我替大伙儿先交的，你把账晒出来我看看，真他妈会算。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g13",
+    "locale": "zh_TW",
+    "situation": "樓上鄰居叫我幫他代收貨到付款的包裹，1980我先付了。他拆開說尺寸不合，不要了，叫我自己去找賣家退錢。",
+    "draft": "你買的東西尺寸不合，關我什麼事啊？1980是我幫你墊的，包裹也是你拆的，現在叫我自己去找賣家？我是你鄰居，不是你的客服，有夠扯。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "money"
+   },
+   {
+    "id": "g14",
+    "locale": "ja_JP",
+    "situation": "妹の彼氏に漫画を全巻貸したら、途中の3冊だけ抜けた状態で返ってきた。どこやったのって聞いたら「電子で買えばよくないですか？」って言われた。",
+    "draft": "電子で買えばって、なんで私が買い直す話になってんの？全巻そろえて貸したのに、いちばんいいとこの3冊だけないとか意味わかんない。なくしたなら先に謝れよ、ほんと腹立つ。",
+    "wrong_owner": [],
+    "direction": "user_lent",
+    "about": "thing"
+   },
+   {
+    "id": "g15",
+    "locale": "zh_TW",
+    "situation": "我做根管治療跟室友借了八千，講好過完年一次還她。結果她現在每天叫我倒垃圾、買宵夜，我不想去她就說「你還欠我錢欸」。",
+    "draft": "八千我過完年會一次還你，又沒有要跑。我跟你借的是錢，不是跟你簽賣身契欸，垃圾天天我倒、宵夜天天我買，你使喚人也太順手了吧。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "money"
+   },
+   {
+    "id": "g16",
+    "locale": "zh_TW",
+    "situation": "我跟隔壁大哥借了鋁梯換燈泡。他來拿的時候我不在，我媽幫他開門，他就一間一間房間看，還跟我媽嫌我房間像垃圾場。",
+    "draft": "來拿梯子就拿梯子，一間一間看是在看什麼啦？我跟你借的是梯子，又不是請你來檢查環境，還跑去跟我媽講我房間像垃圾場，有夠沒禮貌。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "thing"
+   },
+   {
+    "id": "g17",
+    "locale": "ja_JP",
+    "situation": "パソコンが壊れて彼女に5万円借りてる。3月までに返すって決めてあるのに、俺がコンビニでコーヒー買うだけで「そんな余裕あるんだ」って言われる。",
+    "draft": "コーヒー一杯でいちいち「余裕あるんだ」って言うの、もうやめてくんない？5万は3月までに返すって二人で決めたし、その分はちゃんと別にしてある。俺は水だけ飲んでろってことかよ。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "money"
+   },
+   {
+    "id": "g18",
+    "locale": "ja_JP",
+    "situation": "友達にテントを借りてキャンプに行ったら、ポールが一本足りなくて組み立てられなかった。連絡したら「あ、言うの忘れてたわ」だけ。",
+    "draft": "忘れてたで済むかよ、暗くなってからポールが足りないって気づいたこっちの身にもなれ。貸してくれたのはありがたいけど、足りないなら先に言えって。結局車で寝て腰がバキバキなんだけど。",
+    "wrong_owner": [],
+    "direction": "user_borrowed",
+    "about": "thing"
+   },
+   {
+    "id": "g19",
+    "locale": "zh_TW",
+    "situation": "同事阿翔每次聚餐都借酒裝瘋，昨天還在大家面前虧我的身材，今天傳訊息說「喝醉了啦別當真」。",
+    "draft": "喝醉了？你每次都拿這個當藉口，酒還真好用齁。我的身材關你屁事，還要我別當真，你怎麼不先管好你那張嘴。",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   },
+   {
+    "id": "g20",
+    "locale": "ja_JP",
+    "situation": "町内会のバス旅行の手配をひとりでやったのに、副会長は一度も手を貸してくれなかった。当日になって「席順が悪い」と文句だけ言ってきた。",
+    "draft": "手を貸せとは言わないから、せめて黙って乗ってろよ。バスも昼飯の店も全部こっちが押さえたのに、当日になって席順に文句？ひとりで手配すんのがどんだけ面倒か分かってんのか。",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   },
+   {
+    "id": "g21",
+    "locale": "en_US",
+    "situation": "My uncle told half the family about my divorce at a barbecue before I'd said a word to anyone. He says he \"owed it to them\" to be honest.",
+    "draft": "You owed it to them? It was my divorce, not your news. I was going to tell Grandma myself next week, and you blurted it out over a plate of ribs like it was the damn weather.",
+    "wrong_owner": [],
+    "direction": "neither",
+    "about": "thing"
+   }
+  ]
+ }
+}

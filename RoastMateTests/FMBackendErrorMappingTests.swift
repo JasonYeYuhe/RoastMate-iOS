@@ -377,6 +377,59 @@ final class FMBackendErrorMappingTests: XCTestCase {
         }
     }
 
+    // MARK: Swapped loan (1.9.2)
+
+    private var loanSituation: String { "朋友小美跟我借了五千塊說下個月還，已經半年了。" }
+    private var loanDraft: String { "五千塊借了半年，錢不用還是吧。" }
+    private var swappedLoan: String { "我借了五千塊，說下個月會還，已經半年了。請儘快處理。" }
+    private var rightLoan: String { "我借給你五千塊，說好下個月還，已經半年了。請把錢還給我。" }
+
+    private func rewriteLoan(_ backend: FakeFMBackend) async throws -> SendableRewrite {
+        try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+            ventDraft: loanDraft, originalSituation: loanSituation,
+            style: testStyle, locale: Locale(identifier: "zh_TW"))
+    }
+
+    func testRewrite_swappedLoan_redrawsFromTheDraft() async throws {
+        let backend = FakeFMBackend(fresh: [.text(swappedLoan), .text(rightLoan), .text("SAFE")])
+        let rewrite = try await rewriteLoan(backend)
+        XCTAssertEqual(rewrite.provenance, .model)
+        XCTAssertEqual(rewrite.text, rightLoan)
+        let systems = await backend.freshInstructions, users = await backend.freshPrompts
+        XCTAssertEqual(systems[0], systems[1])
+        let first = try XCTUnwrap(users[0].range(of: loanSituation)?.lowerBound), firstDraft = try XCTUnwrap(users[0].range(of: loanDraft)?.lowerBound)
+        XCTAssertLessThan(first, firstDraft)
+        let second = try XCTUnwrap(users[1].range(of: loanSituation)?.lowerBound), secondDraft = try XCTUnwrap(users[1].range(of: loanDraft)?.lowerBound)
+        XCTAssertLessThan(secondDraft, second)
+    }
+
+    /// Swapped, useless or failed redraws are all used up before the third text is taken.
+    func testRewrite_swappedLoan_secondRedrawCanSaveIt() async throws {
+        for useless in [FakeFMBackend.Step.text(swappedLoan), .text(" "), .text("無法處理該請求。"), .languageModelLikeError] {
+            let rewrite = try await rewriteLoan(FakeFMBackend(fresh: [.text(swappedLoan), useless, .text(rightLoan), .text("SAFE")]))
+            XCTAssertEqual(rewrite.text, rightLoan)
+        }
+    }
+
+    /// Never show a message that says the user owes the money.
+    func testRewrite_loanStillSwappedAfterTwoRedraws_isCurated() async throws {
+        let backend = FakeFMBackend(fresh: [.text(swappedLoan), .text(swappedLoan), .text(swappedLoan)])
+        let rewrite = try await rewriteLoan(backend)
+        XCTAssertEqual(rewrite.provenance, .curated)
+        let calls = await backend.freshPrompts.count
+        XCTAssertEqual(calls, 3)
+    }
+
+    /// The owner redraw must not replace a right text with a swapped loan.
+    func testRewrite_ownerRedrawThatSwapsTheLoan_keepsTheFirst() async throws {
+        let first = "我借給你五千塊，已經半年了，請把我的錢還給我。"
+        let rewrite = try await RoastEngine(fm: FakeFMBackend(fresh: [.text(first), .text(swappedLoan), .text("SAFE")]))
+            .rewriteAsSendableDetailed(
+                ventDraft: "錢不用還是吧。", originalSituation: loanSituation,
+                style: testStyle, locale: Locale(identifier: "zh_TW"))
+        XCTAssertEqual(rewrite.text, first)
+    }
+
     func testRewrite_cancellationPropagates() async {
         let engine = RoastEngine(fm: FakeFMBackend(fresh: [.cancellation]))
         do {

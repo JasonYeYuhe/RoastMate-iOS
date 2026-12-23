@@ -1,0 +1,59 @@
+diff --git a/privacy.html b/privacy.html
+index bda659f..0889d12 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -21,7 +21,7 @@
+ <main class="page">
+   <div class="container">
+     <h1>Privacy Policy</h1>
+-    <p class="last-updated">Last updated: November 1, 2026</p>
++    <p class="last-updated">Last updated: PUBLISH-DATE</p>
+ 
+     <h2>The short version</h2>
+     <ul>
+@@ -124,7 +124,8 @@
+     <p>RoastMate AI integrates no analytics SDK and no advertising SDK. For the cloud paths (Vent / Feral and, in the Simplified Chinese app, the Roommate group), the request is proxied through Cloudflare (our Worker host) and forwarded to a third-party LLM inference provider (currently OpenRouter, which passes it to a hosting provider for the selected model). The Worker's operational logs, which contain no text and no identifiers (see 1a), go to Datadog. Apple's iCloud (CloudKit) is used automatically whenever you are signed in to iCloud, to sync your data to your own private iCloud database (see section 3). No other third parties are involved.</p>
+ 
+     <h2>6. Children</h2>
+-    <p>RoastMate AI is rated 17+/18+ (IARC) for mature humor and sarcasm. It is not intended for children under 17.</p>
++    <p>RoastMate AI is rated 18+ for mature humor and sarcasm. It is not intended for anyone under 18.</p>
++    <p><strong>Age range.</strong> On iOS 26 or macOS 26 and later, the app may ask Apple for your age range, for example where the law requires it. You choose whether to share it. The check happens on your device; we do not keep the range or send it anywhere. The app only remembers, on that device, that you confirmed you are 18 or older, which app version last asked, and whether the app is blocked because the shared range is under 18.</p>
+ 
+     <h2>7. Your rights</h2>
+     <p>Our cloud proxy does not retain a copy of your request text, so there is no historical content stored at us to access, export, or delete; the rate-limit counters expire automatically within about 48 hours. In-app data can be deleted entry by entry in History or by uninstalling the app (for the iCloud copy, see section 3). To stop all cloud routing, turn off <em>Settings → AI &amp; Privacy → Vent / Feral via Cloud AI</em> and, in the Simplified Chinese app, <em>Roommate group on the cloud</em>.</p>
+diff --git a/support.html b/support.html
+index 77f3c5a..c797e11 100644
+--- a/support.html
++++ b/support.html
+@@ -40,6 +40,9 @@
+     <h3>Does my text leave my device?</h3>
+     <p>It depends on the intensity. Calm, Sharp, Savage and the "Make it sendable" rewrite run entirely on your device via Apple's Foundation Models — that text never leaves the device and works in Airplane Mode. Vent and Feral private drafts route through a developer-owned cloud proxy by default (Apple's on-device model won't produce real venting); the situation text plus an anonymous per-install device ID are sent for inference and our proxy keeps no copy. You can switch Vent / Feral to local in <em>Settings → AI &amp; Privacy → Stronger Vent / Feral (Cloud AI)</em>. See our <a href="privacy.html">Privacy Policy</a> for the full data-flow.</p>
+ 
++    <h3>The app says it is for adults 18 and over, but I am an adult.</h3>
++    <p>The app shows that screen when the age range shared by your Apple Account is under 18. You can see that range on your device under <em>Settings → [your name] → Personal Information → Age Range for Apps</em>. "Check again" in the app reads it once more. If it still does not work, email us.</p>
++
+     <h3>How do I cancel my subscription?</h3>
+     <p>Open the App Store app on your iPhone → tap your profile picture → tap "Subscriptions" → tap "RoastMate Pro" → tap "Cancel Subscription". Apple handles all subscription billing.</p>
+ 
+diff --git a/terms.html b/terms.html
+index 36999f5..2b2ff1f 100644
+--- a/terms.html
++++ b/terms.html
+@@ -22,7 +22,7 @@
+ <main class="page">
+   <div class="container">
+     <h1>Terms of Use (EULA)</h1>
+-    <p class="last-updated">Last updated: May 19, 2026</p>
++    <p class="last-updated">Last updated: PUBLISH-DATE</p>
+ 
+     <p>By installing or using the RoastMate AI iOS, iPadOS, macOS, or watchOS app (the "App"), you agree to these Terms of Use, which serve as the End User License Agreement (EULA) between you and Yuhe Ye ("we", "us"). If you do not agree, do not use the App.</p>
+ 
+@@ -45,7 +45,7 @@
+       <li>Attempt to defeat the safety filter (Safe Mode is enabled by default and should remain enabled).</li>
+       <li>Reverse-engineer, decompile, or extract the prompts and style catalog for re-use in another product.</li>
+     </ul>
+-    <p>You confirm that you are at least 17 years old.</p>
++    <p>You confirm that you are at least 18 years old.</p>
+ 
+     <h2>3. Auto-renewing subscriptions</h2>
+     <p>The App offers an optional auto-renewing subscription, <strong>RoastMate Pro</strong>, in two billing periods:</p>
