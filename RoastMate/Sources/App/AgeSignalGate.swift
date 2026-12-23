@@ -39,17 +39,22 @@ private struct AgeSignalGate: ViewModifier {
         ContentUnavailableView {
             Label("ageGate.blocked.title", systemImage: "hand.raised")
         } description: {
-            Text("ageGate.blocked.body")
-            // Apple repeats its last answer until the person resets it there,
-            // so "Check again" alone may change nothing.
-            Text("ageGate.blocked.help")
+            VStack(spacing: 12) {
+                Text("ageGate.blocked.body")
+                // Apple repeats its last answer until the person resets it
+                // there, so "Check again" alone may change nothing.
+                Text("ageGate.blocked.help")
+            }
         } actions: {
-            Button("ageGate.blocked.retry") { trigger += 1 }
-                .buttonStyle(.borderedProminent)
-            // On iPhone this screen also covers Settings.
-            Link("settings.support", destination: URL(string: "https://jasonyeyuhe.github.io/RoastMate/support.html")!)
-            Link("settings.subscription.manage", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+            VStack(spacing: 16) {
+                Button("ageGate.blocked.retry") { trigger += 1 }
+                    .buttonStyle(.borderedProminent)
+                // On iPhone this screen also covers Settings.
+                Link("settings.support", destination: URL(string: "https://jasonyeyuhe.github.io/RoastMate/support.html")!)
+                Link("settings.subscription.manage", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+            }
         }
+        .padding(.horizontal)
     }
 }
 
