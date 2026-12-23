@@ -97,10 +97,11 @@ What this says:
 - The sealed drafts rarely produce the plain 「我借了五千塊」 the check looks for:
   it fires on 4 of the control's 11 swaps (all g07, 「あなたからお金を借りた」) and
   on none of the texts the candidate showed.
-- The 8 that got through have no loan word turned around: 「2万1千円を求められた」
-  (she asked me for it, g06 x4), one dropped quote mark (「说…再给你」), and so on.
-  I did not add patterns for them: they would be tuned on this set, with no
-  unseen drafts left to check them on.
+- The 8 that got through: g06 x4 say she asked the user for the money
+  (「2万1千円を求められた」), g12 is a dropped quote mark (「说…再给你」), and three
+  do say it outright in a shape the check misses: g07 x2 「あなたは…私に5万円を
+  貸したはず」, g05 「我知道你借我車」. I added no patterns for them: the build that
+  ships is the one that was read, and no unseen drafts are left to check a change on.
 - So the fix helps the typical draft it came from (「朋友跟我借了五千塊，說下個月
   還」: r03 swaps in 15 of 26 single draws, 0 of 10 shown now, 6 of those 10 as a
   labelled sample) and makes no measurable difference on unusual loans.
