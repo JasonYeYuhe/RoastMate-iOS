@@ -18,6 +18,8 @@ import Foundation
 /// Picked on the 538 rewrites stored on
 /// 12-17: it fires on all 18 wrong-owner outputs and on 11 of the other 520
 /// (2 %: "my shins", 「私の注意」), where the only cost is the second draw.
+/// Drafts that name the user's own thing without "my" (「我做的專案」, "the
+/// report I wrote") fire more often than that, at the same cost.
 enum RewriteOwnerCheck {
 
     static func suspectsOwnerFlip(_ rewrite: String, userText: String) -> Bool {

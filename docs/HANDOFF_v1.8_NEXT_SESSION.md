@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-17"
+1. this file — start at "Update 2026-12-23"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -31,6 +31,20 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
+## Update 2026-12-23 — two new age-rating answers due 01-12; "who owes whom" fault found; US age-signal law
+
+Record: `docs/evidence/2026-12-23-maintenance/README.md`.
+- **Due 2027-01-12:** `sharedLocation` and `datingAndRelationships` are still empty in App Store Connect (read 12-23).
+  The proposed answer is No to both. **Setting them waits for Jason's yes.**
+- **Jason's decision:** California's age-signal law (from 2027-01-01) and similar US laws. The app requests no age signal.
+- **Rewrite fault, not fixed:** lent-money drafts in zh and ja often swap lender and borrower (8 of 20 on 27.3).
+- **Owner fix:** a refused or empty second draw no longer replaces the first. Full unit suite still to run on it.
+- The 12-21 scheduled checks failed (Claude subscription payment error) and were run by hand on 12-23: 15 downloads,
+  0 paid, OpenRouter $9.04 left. Scheduled tasks run again since 12-22.
+
+**Before the next binary:** full unit suite; the two age answers; add reason `1C8F.1` to `PrivacyInfo.xcprivacy` (App
+Group defaults); one reviewer-notes line on the share card's QR line and the remote switches (guideline 2.5.19).
+
 ## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 
 Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand191.app`) on 27.2.1 and 27.3.
@@ -45,7 +59,8 @@ Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand1
   says "my X" for a thing the user never called theirs. Device check (criteria committed first): r02 7/40 → 1/40, the
   Japanese dishes draft r10 8/40 → 3/40, five other drafts 0/50, curated rate unchanged; unit tests 535/0. Commit
   `0a78421`. **It rides the next binary; nothing ships for it alone.** Record: `docs/evidence/2026-12-17-owner-fix/`.
-- This Mac now has Xcode 27.3 (27C47). Whether App Store Connect accepts it has not been tested.
+- This Mac now has Xcode 27.3 (27C47). Apple's 12-14 release note says App Store Connect accepts it; this project has
+  not uploaded with it yet.
 
 ## Update 2026-12-04 — 1.9.1 LIVE on iOS and macOS; plan 2 is finished, maintenance again
 
@@ -64,7 +79,8 @@ Record: `docs/evidence/2026-12-17-macos273-probe/README.md`. Same binary (`cand1
 - **12-08 readout.** First-time downloads since 1.8.0 went 3 → 7 in the week to 12-05. Daily Sales rows put all four
   within three days of 1.9.1's release: 12-03 TW iPhone, 12-04 US iPhone, 12-04 GB Mac, 12-05 FR iPhone. The
   usual rate is about 1 a week. With n = 4 this is only a hint that a release brings a little "updated" visibility.
-  The 01-31 line (40 first-time downloads since 11-05) stood at 7. **12-17: 14, and reachable at the current pace.**
+  The 01-31 line (40 first-time downloads since 11-05) stood at 7. 12-17: 14. **12-23: 15, and now less likely
+  than not to reach 40** (funnel README, "Update 12-23").
 - **12-08 store funnel** (`docs/evidence/2026-12-08-store-funnel/`), de-duplicated:
   - ~65–85 impressions, 5–10 page views and 1–2 Gets a week;
   - most Gets (6 of 9) happen on the search result card;

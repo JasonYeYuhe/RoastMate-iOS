@@ -106,6 +106,8 @@ Calls that overlap a run of `photos.full` are dropped by the scheduler log. Base
 - **The five new drafts: 0 of 49.** Every output was read; none gives the thing to the user. So this is not a general
   fault of the rewrite. It shows up on dishes: r02, and r10 (Japanese), which also flipped on 27.2.1 (「私の皿」, one
   run in each of two builds).
+  **Corrected 12-23:** not only dishes. The lent-money drafts swap lender and borrower more often than this, and no phrase
+  list counted it (`../2026-12-23-maintenance/README.md`).
 - r02 is over the 10 % line, so it goes to Jason as a fix. Nothing is changed until he decides.
 - Seen while reading, not counted: 「樓梯間其實是你家的空間」 (o2), a sentence that says the opposite of the draft; one
   Japanese output that only quotes the draft back (o5) and one with 「あなたはお前の」; several Japanese ones mix who said

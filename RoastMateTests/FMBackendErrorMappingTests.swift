@@ -326,6 +326,24 @@ final class FMBackendErrorMappingTests: XCTestCase {
         XCTAssertEqual(prompts.count, 3, "two draws, then the judge on the second")
         XCTAssertEqual(prompts[0], prompts[1], "the second draw uses the same prompt")
         XCTAssertEqual(prompts[2], RoastEngine.threatJudgeInstructions)
+        let users = await backend.freshPrompts
+        XCTAssertEqual(users[0], users[1], "the second draw sees the same draft")
+        XCTAssertEqual(users[2], kept, "the judge reads the second draw")
+        let guardrails = await backend.freshGuardrails
+        XCTAssertEqual(guardrails, Array(repeating: .permissiveContentTransformations, count: 3),
+                       "default guardrails refuse real drafts, so the second draw would never arrive")
+    }
+
+    /// Under permissive guardrails a refusal arrives as text, not as an error.
+    func testRewrite_ownerFlip_secondDrawIsRefusalOrEmpty_keepsTheFirst() async throws {
+        for useless in ["無法處理該請求。", " \n"] {
+            let backend = FakeFMBackend(fresh: [.text(flipped), .text(useless), .text("SAFE")])
+            let rewrite = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+                ventDraft: dishesDraft, originalSituation: dishesSituation,
+                style: testStyle, locale: Locale(identifier: "zh_TW"))
+            XCTAssertEqual(rewrite.provenance, .model)
+            XCTAssertEqual(rewrite.text, flipped)
+        }
     }
 
     func testRewrite_noOwnerFlip_drawsOnce() async throws {

@@ -83,3 +83,18 @@ First-time downloads (Sales reports, through 12-15): **14 since 11-05, 11 of the
 **The 01-31 line.** 26 more are needed in the 47 days from 12-16, or 0.55 a day. The last 13 days ran at 0.85 a
 day, so 40 is reachable if the pace holds. Reaching it only removes the "traffic-limited" label from the read. The
 consequences in the v1.8 plan stay the same, and they turn on paid starts, which are still 0.
+
+## Update 12-23: 15 downloads; the line is now less likely than not
+
+Sales reports through 12-21, run by hand (the 12-21 scheduled readout failed: the Claude subscription had a payment
+problem that day; scheduled tasks have run again since 12-22).
+
+- **15 since 11-05.** Only one since 12-16 (12-20, TW iPhone). By week from 11-30: 4, 6, 2. The last three TW
+  downloads were 12-03, 12-15 and 12-20.
+- **40 by 01-31** needs 25 more in 41 days, 0.61 a day. The 22 days since 1.9.0 ran at 0.55 a day, which would end
+  near 37; the last nine days ran at 0.22, which would end near 24. The 12-17 line "reachable if the pace holds" used
+  a 13-day window that started on a release day.
+- The slowdown is not proven: 2 in nine days against 4.9 expected has p = 0.13.
+- The cause of the early-December rise is still unknown. The releases of 10-31 and 11-05 were followed by weeks of 1, 1
+  and 0, so "a release brings downloads" does not hold on its own either.
+- Purchases and trial starts: 0. Reviews: 0.

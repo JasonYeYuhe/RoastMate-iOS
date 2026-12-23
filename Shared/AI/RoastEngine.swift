@@ -898,18 +898,23 @@ actor RoastEngine {
 
         // The rewrite may have handed the other party's thing to the user
         // (「我的碗盤」 for the roommate's dishes): draw once more. The second
-        // draw is kept whatever it says and goes through every check below;
-        // if it fails, the first one stays.
+        // draw is kept and goes through every check below; if it fails, comes
+        // back empty or is a refusal (text, not an error, under permissive
+        // guardrails), the first one stays.
         if RewriteOwnerCheck.suspectsOwnerFlip(content, userText: originalSituation + "\n" + ventDraft) {
             logger.notice("Sendable rewrite may have flipped whose thing it is — drawing once more.")
             do {
-                content = try await fm.respondFresh(
+                let second = try await fm.respondFresh(
                     instructions: system,
                     to: user,
                     temperature: temperature,
                     maxTokens: 250,
                     guardrails: .permissiveContentTransformations
                 )
+                if !second.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                   !ModelRefusal.looksLikeRefusal(second) {
+                    content = second
+                }
             } catch let cancellation as CancellationError {
                 throw cancellation
             } catch {

@@ -82,10 +82,32 @@ Descriptive, not a gate.
 | cand191 (1.9.1) | **8/40** (20 %) | 私の皿 3, 私の食器 2, 私の洗い物 2, 私の汚れ 1 |
 | candowner (fix) | **3/40** (7.5 %) | 私の食器 3 |
 
-- The fix brings r10 under the 10 % line too. What is left is the word it cannot see (食器). No further rule.
+- By this list r10 went from 20 % to 7.5 %, which is not statistically settled (corrected 12-23, see the end). No
+  further rule.
 - Calls over 4 s, a sign of a second draw: 1 → 6. Median 2.3 s → 2.4 s.
 - Correction to the probe's Result A, which said r10 flipped only on 27.2.1 (「私の皿」): with the wider list r10 also
   flips on 27.3, 20 % with the shipped code.
 
-**Status:** the fix passed its gate and helps both dishes drafts. It is committed (`0a78421`) and rides the next
-binary; nothing is released for it alone.
+**Status:** the fix passed its gate and helps r02; r10 points the same way. It is committed (`0a78421`, small change on
+12-23 below) and rides the next binary; nothing is released for it alone.
+
+## Independent review, 12-23 (three reviewers and a refuter, read-only)
+
+The gate numbers for r02, o1–o5, curated and second draws all reproduce. What changed:
+
+- **Code.** Under permissive guardrails a refusal arrives as text, not as an error, so a refused or empty second draw
+  replaced a good first one. Now the first one stays. New test: fails on `0a78421`, passes after. The "same prompt" test
+  now also checks the user prompt and the guardrails of the second draw.
+  Checked on macOS only, in a temporary SwiftPM package: 109 tests from nine files (rewrite, refusal, threat, safety,
+  cloud Vent), 0 failures. **The full suite has not run on this change** (23 GB free, under the 30 GB simulator rule):
+  run it before the next binary. No new device check: the path only differs when the second draw is empty or a refusal.
+- **r10 was overstated.** 8/40 → 3/40 is Fisher p = 0.19 two-sided, and the interval for 3/40 is 2.6–20 %, so "under the
+  10 % line" was only the point estimate. The list also misses texts that give the washing-up to the user
+  (「私は自分で洗い物をすることを選びました」). Counting the clear ones: 12/40 → 8/40.
+- **"Fires on 2 % of the others" is a figure for the bench mix.** The check also fires when the user names their own thing
+  without "my" (「我做的專案」 → 「我的專案」, "the report I wrote" → "my report"). That is ordinary wording in
+  stolen-credit drafts. The cost is one more draw (about 2 s here), no wrong text. Accepted.
+- **"All 18 wrong-owner outputs" uses the phrase list of 12-17.** With the wider list there are 21, and the rule sees 19.
+- **Known blind spots, same result as 1.9.1:** "My roommate leaves dishes" counts as the user's dishes (0 of 27 stored
+  English rewrites flip); 「俺のプリン」 → 「私のプリン」 costs a needless second draw.
+- **Not covered by this fix: who owes whom.** See `../2026-12-23-maintenance/README.md`.
