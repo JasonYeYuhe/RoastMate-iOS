@@ -85,20 +85,27 @@ struct OnboardingView: View {
 
     private var ageGatePage: some View {
         VStack(spacing: 24) {
-            Image(systemName: "exclamationmark.shield")
-                .font(.system(size: 56))
-                .foregroundStyle(.orange)
-                .padding(.top, 48)
-            Text("ageGate.title")
-                .font(.title)
-                .bold()
-                .multilineTextAlignment(.center)
-            Text("ageGate.body")
-                .font(.body)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal)
-            Spacer()
+            // Scrollable for the same reason as `onboardingPage`: this is the
+            // sentence the person confirms. The button stays outside.
+            ScrollView {
+                VStack(spacing: 24) {
+                    Image(systemName: "exclamationmark.shield")
+                        .font(.system(size: 56))
+                        .foregroundStyle(.orange)
+                        .padding(.top, 48)
+                    Text("ageGate.title")
+                        .font(.title)
+                        .bold()
+                        .multilineTextAlignment(.center)
+                    Text("ageGate.body")
+                        .font(.body)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal)
+                }
+                .frame(maxWidth: .infinity)
+            }
             Button {
                 completeOnboarding()
             } label: {

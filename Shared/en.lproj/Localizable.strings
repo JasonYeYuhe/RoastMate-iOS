@@ -28,6 +28,7 @@
 "ageGate.confirm" = "I'm 18+";
 "ageGate.blocked.title" = "For adults 18 and over";
 "ageGate.blocked.body" = "The age range shared by your Apple Account says you're under 18, so you can't use this app. The age range is only checked on this device and is never sent to us.";
+"ageGate.blocked.help" = "If that is out of date, use Share Age Range Again under Age Range for Apps in your Apple Account settings, then check again.";
 "ageGate.blocked.retry" = "Check again";
 
 // MARK: - Generator

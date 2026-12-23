@@ -19,16 +19,10 @@ private struct AgeSignalGate: ViewModifier {
     func body(content: Content) -> some View {
         Group {
             if isBlocked {
-                ContentUnavailableView {
-                    Label("ageGate.blocked.title", systemImage: "hand.raised")
-                } description: {
-                    Text("ageGate.blocked.body")
-                } actions: {
-                    Button("ageGate.blocked.retry") { trigger += 1 }
-                        .buttonStyle(.borderedProminent)
-                    // The way out for an adult Apple reports as under 18: on
-                    // iPhone this screen also covers Settings.
-                    Link("settings.support", destination: URL(string: "https://jasonyeyuhe.github.io/RoastMate/support.html")!)
+                // Scrolls at the largest text sizes, so the buttons stay reachable.
+                ViewThatFits(in: .vertical) {
+                    blockedScreen
+                    ScrollView { blockedScreen }
                 }
             } else {
                 content
@@ -38,6 +32,23 @@ private struct AgeSignalGate: ViewModifier {
             if #available(iOS 26.0, macOS 26.0, *) {
                 AgeSignalRequest(trigger: trigger, isBlocked: $isBlocked)
             }
+        }
+    }
+
+    private var blockedScreen: some View {
+        ContentUnavailableView {
+            Label("ageGate.blocked.title", systemImage: "hand.raised")
+        } description: {
+            Text("ageGate.blocked.body")
+            // Apple repeats its last answer until the person resets it there,
+            // so "Check again" alone may change nothing.
+            Text("ageGate.blocked.help")
+        } actions: {
+            Button("ageGate.blocked.retry") { trigger += 1 }
+                .buttonStyle(.borderedProminent)
+            // On iPhone this screen also covers Settings.
+            Link("settings.support", destination: URL(string: "https://jasonyeyuhe.github.io/RoastMate/support.html")!)
+            Link("settings.subscription.manage", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
         }
     }
 }
@@ -50,6 +61,8 @@ private struct AgeSignalRequest: View {
     @Environment(\.requestAgeRange) private var requestAgeRange
     @Environment(\.scenePhase) private var scenePhase
     @State private var handledTrigger: Int?
+    /// A second Mac window must not ask while the first is still waiting.
+    @MainActor private static var isAsking = false
 
     var body: some View {
         Color.clear
@@ -70,7 +83,11 @@ private struct AgeSignalRequest: View {
         let defaults = AgeGate.defaults
         // After the self-declaration, so Apple's sheet never meets onboarding's.
         guard !AppLaunchEnvironment.isUITest,
-              defaults.bool(forKey: AgeGate.confirmedKey) else { return }
+              defaults.bool(forKey: AgeGate.confirmedKey),
+              // "Check again" always asks: a call that hangs must not disable it.
+              isBlocked || !Self.isAsking else { return }
+        Self.isAsking = true
+        defer { Self.isAsking = false }
 
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         var ask = AgeGate.shouldAsk(
@@ -90,9 +107,16 @@ private struct AgeSignalRequest: View {
                 signal = .range(lowerBound: range.lowerBound)
             }
         } catch {
-            // Offline or no Apple Account: nobody was asked, so try again next time.
-            if #available(iOS 27.0, macOS 27.0, *), let error = error as? AgeRangeService.Error,
-               error == .network || error == .invalidAccount { return }
+            // Offline or no Apple Account: nobody was asked, so try again at the
+            // next launch. Before iOS 27 no error says so, and the same error
+            // can mean the person won't share: one retry per version there.
+            if #available(iOS 27.0, macOS 27.0, *) {
+                if let error = error as? AgeRangeService.Error,
+                   error == .network || error == .invalidAccount { return }
+            } else if defaults.string(forKey: AgeGate.failedVersionKey) != version {
+                defaults.set(version, forKey: AgeGate.failedVersionKey)
+                return
+            }
         }
         defaults.set(version, forKey: AgeGate.askedVersionKey)
         isBlocked = AgeGate.isBlocked(after: signal, wasBlocked: isBlocked)

@@ -130,7 +130,7 @@ Reviewer notes for RoastMate v1.3.1:
      and Shortcuts. Exposes only Calm / Sharp.
 
 9. AGE GATE.
-   17+ rating selected proactively for mature humor / sarcasm. First
+   18+ rating selected proactively for mature humor / sarcasm. First
    launch shows an age confirmation screen the user must dismiss.
 
 Thank you for the review.

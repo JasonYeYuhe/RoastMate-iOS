@@ -71,7 +71,9 @@ final class AgeGateTests: XCTestCase {
                 XCTAssertTrue(text.contains("18"), "\(language) \(key)")
                 XCTAssertFalse(text.contains("17"), "\(language) \(key)")
             }
-            XCTAssertNotNil(strings["ageGate.blocked.retry"], language)
+            for key in ["ageGate.blocked.help", "ageGate.blocked.retry", "settings.subscription.manage"] {
+                XCTAssertNotNil(strings[key], "\(language) \(key)")
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// The 18+ gate (1.9.2): the rules, and three device-local values. The app's
+/// The 18+ gate (1.9.2): the rules, and four device-local values. The app's
 /// `AgeSignalGate` is the only code that talks to Apple's Declared Age Range
 /// API. The range itself is never stored, logged, counted or sent. Don't move
 /// any of this into `UserSettings`: CloudKit syncs that off the device.
@@ -11,6 +11,8 @@ enum AgeGate {
     static let confirmedKey = "agegate.confirmed_18"
     /// The app version that last asked for the range (US rule, `shouldAsk`).
     static let askedVersionKey = "agegate.asked_version"
+    /// The app version whose first request failed (iOS 26 / macOS 26 only).
+    static let failedVersionKey = "agegate.failed_version"
     /// The last range said under 18. In the App Group, so the Share Extension
     /// and the Siri intent honor it through `RoastEngine`.
     static let blockedKey = "agegate.blocked"

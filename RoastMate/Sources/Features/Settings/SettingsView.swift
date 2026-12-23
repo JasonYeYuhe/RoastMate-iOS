@@ -7,6 +7,7 @@ struct SettingsView: View {
     @State private var languageManager = LanguageManager.shared
     @State private var showAbout = false
     @State private var showPaywall = false
+    @AppStorage(AgeGate.blockedKey, store: AgeGate.defaults) private var isAgeBlocked = false
     @State private var preparedTelemetryURL: URL?
 
     private var settings: UserSettings? { settingsQuery.first }
@@ -155,13 +156,13 @@ struct SettingsView: View {
                         showPaywall = true
                     }
                         .foregroundStyle(.orange)
-                        .disabled(AgeGate.isBlocked)
+                        .disabled(isAgeBlocked)
                     Button("settings.subscription.upgrade") {
                         EventLedger.shared.recordPaywallImpression(source: .proTap)
                         showPaywall = true
                     }
                         .foregroundStyle(.orange)
-                        .disabled(AgeGate.isBlocked)
+                        .disabled(isAgeBlocked)
                 }
                 Button("settings.subscription.restore") {
                     Task { await StoreService.shared.restorePurchases() }

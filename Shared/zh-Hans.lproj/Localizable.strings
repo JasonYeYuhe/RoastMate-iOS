@@ -24,10 +24,11 @@
 "onboarding.safety.acknowledge" = "我明白了";
 
 "ageGate.title" = "成人幽默内容";
-"ageGate.body" = "本 App 含有讽刺、阴阳、成熟幽默内容。继续即代表你已满 18 岁。";
+"ageGate.body" = "本 App 含有讽刺、阴阳怪气和成人幽默内容。继续即代表你已满 18 岁。";
 "ageGate.confirm" = "我已满 18 岁";
 "ageGate.blocked.title" = "仅供年满 18 岁者使用";
 "ageGate.blocked.body" = "你的 Apple 账户分享的年龄段显示你未满 18 岁，因此无法使用本 App。年龄段只在本机用于判断，不会发送给我们。";
+"ageGate.blocked.help" = "如果这个结果已经过时，请到 Apple 账户设置的“App 年龄段”里选“再次分享年龄段”，再回来重新检查。";
 "ageGate.blocked.retry" = "重新检查";
 
 // MARK: - Generator
