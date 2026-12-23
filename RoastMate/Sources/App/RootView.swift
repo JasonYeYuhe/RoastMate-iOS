@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query private var settingsQuery: [UserSettings]
     @State private var showOnboarding = false
+    @State private var ageCheck = 0
     @State private var selection: AppSection = .generator
 
     private var settings: UserSettings? { settingsQuery.first }
@@ -47,7 +48,9 @@ struct RootView: View {
             // UI-test mode never shows onboarding — screenshots need the
             // main UI immediately, in the forced language.
             if AppLaunchEnvironment.isUITest { return }
-            if let s = settings, !s.hasSeenOnboarding {
+            // Device-local, so it also covers everyone who confirmed 17 before
+            // 1.9.2, and a first launch, where the settings row is not there yet.
+            if !AgeGate.defaults.bool(forKey: AgeGate.confirmedKey) {
                 showOnboarding = true
             }
         }
@@ -57,8 +60,9 @@ struct RootView: View {
                 selection = .generator
             }
         }
-        .sheet(isPresented: $showOnboarding) {
-            OnboardingView(isPresented: $showOnboarding)
+        .sheet(isPresented: $showOnboarding, onDismiss: { ageCheck += 1 }) {
+            // Seen it before 1.9.2: only the age page, which now says 18.
+            OnboardingView(isPresented: $showOnboarding, startPage: settings?.hasSeenOnboarding == true ? 3 : 0)
                 .interactiveDismissDisabled(true)
         }
         .onContinueUserActivity(HandoffActivity.typeRoastSession) { activity in
@@ -67,6 +71,7 @@ struct RootView: View {
                 selection = .generator
             }
         }
+        .ageSignalGate(trigger: $ageCheck)
     }
 
     #if os(macOS)

@@ -148,16 +148,20 @@ struct SettingsView: View {
                         Text(verbatim: "\(settings?.availableCreditsNow() ?? 0)")
                             .foregroundStyle(.secondary)
                     }
+                    // The Mac Settings window stays usable while the age gate
+                    // blocks the app: nothing to sell to someone under 18.
                     Button("settings.credits.buy") {
                         EventLedger.shared.recordPaywallImpression(source: .lowCredits)
                         showPaywall = true
                     }
                         .foregroundStyle(.orange)
+                        .disabled(AgeGate.isBlocked)
                     Button("settings.subscription.upgrade") {
                         EventLedger.shared.recordPaywallImpression(source: .proTap)
                         showPaywall = true
                     }
                         .foregroundStyle(.orange)
+                        .disabled(AgeGate.isBlocked)
                 }
                 Button("settings.subscription.restore") {
                     Task { await StoreService.shared.restorePurchases() }

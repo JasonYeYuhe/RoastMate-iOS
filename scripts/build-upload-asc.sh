@@ -59,6 +59,11 @@ xcodebuild archive \
 [ -d "$ARCHIVE_PATH" ] || { echo "ERROR: archive failed"; exit 1; }
 echo "Archive OK"
 
+# Without this entitlement the app looks normal and never gets an age signal.
+codesign -d --entitlements - --xml "$ARCHIVE_PATH/Products/Applications/RoastMate.app" 2>/dev/null \
+  | grep "com.apple.developer.declared-age-range" >/dev/null \
+  || { echo "ERROR: the archive lacks the declared-age-range entitlement"; exit 1; }
+
 echo ""
 echo "=== Step 2/2: Export + upload via ASC API key (no keychain, no altool) ==="
 xcodebuild -exportArchive \

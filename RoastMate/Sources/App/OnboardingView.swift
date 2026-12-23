@@ -4,7 +4,12 @@ import SwiftData
 struct OnboardingView: View {
     @Environment(\.modelContext) private var context
     @Binding var isPresented: Bool
-    @State private var page: Int = 0
+    @State private var page: Int
+
+    init(isPresented: Binding<Bool>, startPage: Int = 0) {
+        _isPresented = isPresented
+        _page = State(initialValue: startPage)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -115,6 +120,7 @@ struct OnboardingView: View {
         settings.hasAcknowledgedAgeGate = true
         settings.hasAcknowledgedContentNotice = true
         try? context.save()
+        AgeGate.defaults.set(true, forKey: AgeGate.confirmedKey)
         isPresented = false
     }
 }

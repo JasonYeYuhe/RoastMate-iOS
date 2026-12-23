@@ -18,6 +18,8 @@
 	<array>
 		<string>iCloud.yyh.roastmate.app</string>
 	</array>
+	<key>com.apple.developer.declared-age-range</key>
+	<true/>
 	<key>aps-environment</key>
 	<string>development</string>
 </dict>

@@ -8,6 +8,8 @@ enum RoastError: LocalizedError {
     case modelUnavailable(reason: String)
     case noVariantsParsed
     case safety(SafetyError)
+    /// Apple's age signal said under 18 (`AgeGate`).
+    case ageRestricted
 
     var errorDescription: String? {
         switch self {
@@ -17,6 +19,8 @@ enum RoastError: LocalizedError {
             return String(localized: "roast.error.no_variants")
         case .safety(let safetyErr):
             return safetyErr.errorDescription
+        case .ageRestricted:
+            return String(localized: "ageGate.blocked.body")
         }
     }
 }
@@ -143,15 +147,19 @@ actor RoastEngine {
     /// lock-free copy, since `RemoteConfig` itself is main-actor bound).
     private let permissiveRetryAllowed: @Sendable () -> Bool
 
+    private let isAgeBlocked: @Sendable () -> Bool
+
     /// `fm` is injectable so the hostless unit tests can drive the
     /// error-mapping paths with a fake backend; production always uses the
-    /// factory default via `shared`. Same for the remote retry switch.
+    /// factory default via `shared`. Same for the remote retry switch and the age gate.
     init(fm: (any FMBackend)? = FMBackendFactory.make(),
          permissiveRetryAllowed: @escaping @Sendable () -> Bool = {
              RemoteConfigValues.cached().ondevicePermissiveEnabled
-         }) {
+         },
+         isAgeBlocked: @escaping @Sendable () -> Bool = { AgeGate.isBlocked }) {
         self.fm = fm
         self.permissiveRetryAllowed = permissiveRetryAllowed
+        self.isAgeBlocked = isAgeBlocked
     }
 
     /// True when the on-device model is ready to use on this device + locale.
@@ -209,6 +217,10 @@ actor RoastEngine {
         cloudClient: CloudVentService = CloudVentClient.shared,
         auth: CloudAuthProviding = CloudAuthClient.shared
     ) async throws -> GeneratedOutput {
+        // Every way in comes through here: the app, the Mac menu bar, the
+        // Share Extension and the Siri intent.
+        guard !isAgeBlocked() else { throw RoastError.ageRestricted }
+
         do {
             try SafetyFilter.validateInput(situation)
         } catch let err as SafetyError {

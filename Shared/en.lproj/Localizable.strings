@@ -24,8 +24,11 @@
 "onboarding.safety.acknowledge" = "I understand";
 
 "ageGate.title" = "Mature humor ahead";
-"ageGate.body" = "This app contains mature, sarcastic, and satirical content. By continuing, you confirm you're 17 or older.";
-"ageGate.confirm" = "I'm 17+";
+"ageGate.body" = "This app contains mature, sarcastic, and satirical content. By continuing, you confirm you're 18 or older.";
+"ageGate.confirm" = "I'm 18+";
+"ageGate.blocked.title" = "For adults 18 and over";
+"ageGate.blocked.body" = "The age range shared by your Apple Account says you're under 18, so you can't use this app. The age range is only checked on this device and is never sent to us.";
+"ageGate.blocked.retry" = "Check again";
 
 // MARK: - Generator
 

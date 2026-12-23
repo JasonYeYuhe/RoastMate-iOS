@@ -22,6 +22,8 @@
 	</array>
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<key>com.apple.developer.declared-age-range</key>
+	<true/>
 	<key>aps-environment</key>
 	<string>development</string>
 </dict>
