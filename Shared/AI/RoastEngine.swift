@@ -217,8 +217,9 @@ actor RoastEngine {
         cloudClient: CloudVentService = CloudVentClient.shared,
         auth: CloudAuthProviding = CloudAuthClient.shared
     ) async throws -> GeneratedOutput {
-        // Every way in comes through here: the app, the Mac menu bar, the
-        // Share Extension and the Siri intent.
+        // Every way in from outside the main window comes through here (Mac
+        // menu bar, Share Extension, Siri intent). The rewrite, simulator and
+        // Echoes screens sit behind the blocked window.
         guard !isAgeBlocked() else { throw RoastError.ageRestricted }
 
         do {
@@ -871,7 +872,8 @@ actor RoastEngine {
         ventDraft: String,
         originalSituation: String,
         style: StylePreset,
-        locale: Locale
+        locale: Locale,
+        mode: RoastMode = .roast
     ) async throws -> SendableRewrite {
         // The output of this call is meant to go to another human — it must
         // pass the *strict* validator, not the vent one.
@@ -909,20 +911,26 @@ actor RoastEngine {
         }
 
         // The rewrite may have turned a loan around (「我借了五千」 when the
-        // friend owes the user): draw again from the draft, at most twice. Or
-        // it may have handed the other party's thing to the user (「我的碗盤」
-        // for the roommate's dishes): draw once more. The new draw goes through
-        // every check below. One that fails, comes back empty, is a refusal
-        // (text, not an error, under permissive guardrails) or swaps the loan
-        // is not used.
-        var loanSwapped = RewriteLoanCheck.suspectsSwap(content, situation: originalSituation)
+        // friend owes the user): draw again, at most twice. Or it may have
+        // handed the other party's thing to the user (「我的碗盤」 for the
+        // roommate's dishes): draw once more. The new draw goes through every
+        // check below. One that fails, comes back empty, is a refusal (text,
+        // not an error, under permissive guardrails) or swaps the loan is not
+        // used.
+        //
+        // In Reply Helper and Social the "situation" is what the other party
+        // wrote, so its 我 is not the user and the loan check cannot read it.
+        let checksLoan = mode != .reply && mode != .social
+        var loanSwapped = checksLoan && RewriteLoanCheck.suspectsSwap(content, situation: originalSituation)
         let ownerFlipped = RewriteOwnerCheck.suspectsOwnerFlip(content, userText: originalSituation + "\n" + ventDraft)
-        let redrawPrompt = loanSwapped
+        let draftFirstPrompt = loanSwapped
             ? PromptBuilder.rewriteAsSendablePrompt(
                 ventDraft: ventDraft, originalSituation: originalSituation,
                 styleName: style.displayName, locale: locale, draftFirst: true).user
             : user
-        for _ in 0..<(loanSwapped ? 2 : ownerFlipped ? 1 : 0) {
+        // Loan: draft first, then the usual prompt again. Some drafts swap
+        // under one of the two and not under the other.
+        for redrawPrompt in loanSwapped ? [draftFirstPrompt, user] : ownerFlipped ? [user] : [] {
             logger.notice("Sendable rewrite may have flipped who owns or owes — drawing again.")
             do {
                 let next = try await fm.respondFresh(
@@ -934,7 +942,7 @@ actor RoastEngine {
                 )
                 if !next.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                    !ModelRefusal.looksLikeRefusal(next),
-                   !RewriteLoanCheck.suspectsSwap(next, situation: originalSituation) {
+                   !(checksLoan && RewriteLoanCheck.suspectsSwap(next, situation: originalSituation)) {
                     content = next
                     loanSwapped = false
                     break

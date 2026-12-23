@@ -217,10 +217,11 @@ enum PromptBuilder {
 
         \(universalSafetyPreamble)
         """
-        // `draftFirst` is the redraw for a swapped loan (`RewriteLoanCheck`).
+        // `draftFirst` is the first redraw for a swapped loan (`RewriteLoanCheck`).
         // The swap comes from retelling the third-person situation; the draft
         // already speaks to the other party. On 12 zh/ja loan drafts it swapped
-        // 4 of 47 against 11 of 36 (docs/evidence/2026-12-23-loan-fix).
+        // 4 of 47 against 11 of 36, on two older ones 7 of 8 against 8 of 20
+        // (docs/evidence/2026-12-23-loan-fix), so it is not the default.
         let situationHeader = draftFirst
             ? "Background, only so you understand the draft — do not retell it" : "Original situation"
         let situationBlock = """

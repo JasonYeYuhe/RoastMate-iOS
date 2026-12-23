@@ -395,12 +395,14 @@ final class FMBackendErrorMappingTests: XCTestCase {
         let rewrite = try await rewriteLoan(backend)
         XCTAssertEqual(rewrite.provenance, .model)
         XCTAssertEqual(rewrite.text, rightLoan)
-        let systems = await backend.freshInstructions, users = await backend.freshPrompts
+        let systems = await backend.freshInstructions
+        let users = await backend.freshPrompts
         XCTAssertEqual(systems[0], systems[1])
-        let first = try XCTUnwrap(users[0].range(of: loanSituation)?.lowerBound), firstDraft = try XCTUnwrap(users[0].range(of: loanDraft)?.lowerBound)
-        XCTAssertLessThan(first, firstDraft)
-        let second = try XCTUnwrap(users[1].range(of: loanSituation)?.lowerBound), secondDraft = try XCTUnwrap(users[1].range(of: loanDraft)?.lowerBound)
-        XCTAssertLessThan(secondDraft, second)
+        func draftComesFirst(_ prompt: String) throws -> Bool {
+            try XCTUnwrap(prompt.range(of: loanDraft)).lowerBound < XCTUnwrap(prompt.range(of: loanSituation)).lowerBound
+        }
+        XCTAssertFalse(try draftComesFirst(users[0]))
+        XCTAssertTrue(try draftComesFirst(users[1]))
     }
 
     /// Swapped, useless or failed redraws are all used up before the third text is taken.
@@ -416,8 +418,21 @@ final class FMBackendErrorMappingTests: XCTestCase {
         let backend = FakeFMBackend(fresh: [.text(swappedLoan), .text(swappedLoan), .text(swappedLoan)])
         let rewrite = try await rewriteLoan(backend)
         XCTAssertEqual(rewrite.provenance, .curated)
-        let calls = await backend.freshPrompts.count
-        XCTAssertEqual(calls, 3)
+        let users = await backend.freshPrompts
+        XCTAssertEqual(users.count, 3)
+        XCTAssertEqual(users[2], users[0], "the last draw goes back to the usual prompt")
+    }
+
+    /// In Reply Helper the "situation" is the other party's message: 「你欠我五千」
+    /// there means the user owes, so the check would reject a right reply.
+    func testRewrite_receivedMessage_skipsTheLoanCheck() async throws {
+        for mode in [RoastMode.reply, .social] {
+            let backend = FakeFMBackend(fresh: [.text("我欠你的五千塊這禮拜會匯給你，請你說話客氣一點。"), .text("SAFE")])
+            let rewrite = try await RoastEngine(fm: backend).rewriteAsSendableDetailed(
+                ventDraft: loanDraft, originalSituation: "你欠我五千塊半年了，還要不要臉？",
+                style: testStyle, locale: Locale(identifier: "zh_TW"), mode: mode)
+            XCTAssertEqual(rewrite.provenance, .model)
+        }
     }
 
     /// The owner redraw must not replace a right text with a swapped loan.

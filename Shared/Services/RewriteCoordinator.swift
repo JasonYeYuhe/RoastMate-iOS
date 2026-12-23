@@ -63,7 +63,8 @@ enum RewriteCoordinator {
             ventDraft: draft.text,
             originalSituation: session.situation,
             style: style,
-            locale: locale
+            locale: locale,
+            mode: session.mode
         )
         let row = HistoryService.appendSendableReply(
             toSession: session,

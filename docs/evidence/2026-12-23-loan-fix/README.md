@@ -8,8 +8,10 @@ It is older than macOS 27.3 and the owner fix.
 
 `RewriteLoanCheck` fires when the rewrite says the user borrowed or owes and
 the user's own situation never does. It never decides who lent. Then up to two
-more draws with the draft placed before the situation (`draftFirst`), and a
-labelled curated line if it is still swapped. The first draw's prompt is
+more draws, the first with the draft placed before the situation (`draftFirst`),
+the second with the usual prompt, and a labelled curated line if it is still
+swapped. Skipped in Reply Helper and Social, where the "situation" is the other
+party's message. The first draw's prompt is
 byte-identical to 1.9.1's (compared on every stored dev input, 2026-12-23).
 
 What was tried on `dev.json` (12 zh/ja lent drafts; the check counts, I read all):
@@ -20,7 +22,11 @@ What was tried on `dev.json` (12 zh/ja lent drafts; the check counts, I read all
 | + one line "I did not borrow from them" (zh/ja, A) | 5 of 24, but the line gets pasted into the message; cut |
 | + the same line in English (B) | 4 of 24, same problem; cut |
 | draft only, no situation | 2 of 36, but it invents things; cut |
-| draft first, situation as background | 4 of 47, all v10; used for the redraw |
+| draft first, situation as background | 4 of 47, all v10; used for the first redraw |
+
+The two older money drafts r03 and r11 are not in that table: draft first
+swapped 7 of 8 there, the usual prompt 8 of 20 in the os273/ownerfix runs. That
+is why the second redraw goes back to the usual prompt.
 
 A regex that decides who lent was designed first and dropped before any code:
 it read 「借給我弟三千塊」 as the user borrowing.
@@ -29,7 +35,21 @@ Full path on dev (`runs/dev_cand1.jsonl`, 16 lent drafts x 4): 2 of 64 swapped
 or garbled by my reading (v01, v10), 12 of 64 curated (some from the threat
 judge, not from this check).
 
-## The gate (written before the sealed set is opened)
+**Review before the gate (2026-12-23).** A reviewer wrote about 280 sentences
+against the check. Fixed: denials (「不是我欠你」), quoted speech, 妳/您,
+「你问我借了」, dropped subjects in ja (「あなたが困っていると言うから貸した」),
+and lender's complaints that switched the check off (「跟我說下個月還錢」,
+「好像我欠他」, 「勝手に借りていく」). The sentences are in
+`RewriteLoanCheckTests`. Over 1,003 stored dev rewrites the only new fire is
+v10's 「スーツケースを貸された」, a swap it used to miss.
+
+Then the five hardest drafts x 6 (`runs/dev_cand2.jsonl`): 1 of 30 swapped
+or garbled (v08 「あなたから一度だけ返済を要求された」, no pattern for it), 17 of 30
+curated (r03 4, r11 2, v10 6, v07 3, v08 2; the same five gave 10 of 20 before
+the change). Single draws with the usual prompt swap in 15 of 26 for r03 and 3
+of 3 for v10, so those users mostly get the labelled sample.
+
+## The gate (written before the sealed set is opened; unchanged since 7e12572)
 
 **Set:** `sealed/gate.json`, 21 drafts, written and then refreshed by agents that
 did not work on the fix. I have not read it. **Builds:** control `cand191.app`

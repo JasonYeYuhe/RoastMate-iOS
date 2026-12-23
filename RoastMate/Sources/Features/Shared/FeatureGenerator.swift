@@ -221,7 +221,8 @@ final class FeatureGeneratorViewModel {
                 ventDraft: draft.text,
                 originalSituation: session.situation,
                 style: style,
-                locale: locale
+                locale: locale,
+                mode: session.mode
             )
             // A curated "rewrite" is a random roast line, not a rewrite of the
             // user's draft — label it the same way the generator does.

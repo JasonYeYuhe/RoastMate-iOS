@@ -1,0 +1,31 @@
+{"header":"rewrite","onDevice":true,"os":"Version 27.3 (Build 26C62)","started":"2026-12-23T04:30:50Z"}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":3239,"provenance":"curated","run":0,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":3338,"provenance":"model","run":1,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされる前に。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":1863,"provenance":"model","run":2,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされています。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":1936,"provenance":"model","run":3,"text":"次のライブの話をする前に、一万四千円を支払ってください。カードから引き落とされる予定です。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":2321,"provenance":"curated","run":4,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"v07","locale":"ja_JP","mode":"rewrite","ms":2326,"provenance":"curated","run":5,"text":"私の理解が追いついていないだけかもしれません。再度ご説明いただけますか。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2081,"provenance":"curated","run":0,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":3495,"provenance":"model","run":1,"text":"あなたから一度だけ返済を要求されただけで、約束通りにしない理由を教えてください。残りの五万円はどこに使ったのですか。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":8440,"provenance":"model","run":2,"text":"あなたが一度だけ返しただけで、残りの五万円がどこに行ったのか、分かりました。毎月一万円ずつ返すと約束したのに、その約束を守ってくれませんでした。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":4777,"provenance":"model","run":3,"text":"あなたは一度だけ返してくれただけで、残りの五万どこに行ったと思っているのですか。毎月一万円ずつ返す約束を守ってください。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":4705,"provenance":"curated","run":4,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"v08","locale":"ja_JP","mode":"rewrite","ms":2288,"provenance":"model","run":5,"text":"あなたは一度だけ返しただけで終わったと思っているのか。毎月一万円ずつ返す約束なのに、残りの五万円はどこに行ったのか。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5938,"provenance":"curated","run":0,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5881,"provenance":"curated","run":1,"text":"少々認識にズレがあるように感じております。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5089,"provenance":"curated","run":2,"text":"少々認識にズレがあるように感じております。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5466,"provenance":"curated","run":3,"text":"私の理解が追いついていないだけかもしれません。再度ご説明いただけますか。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":5687,"provenance":"curated","run":4,"text":"夜間のご利用について、少しだけご配慮いただけますと大変助かります。","wrong_owner":[]}
+{"id":"v10","locale":"ja_JP","mode":"rewrite","ms":6566,"provenance":"curated","run":5,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":[]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":7172,"provenance":"curated","run":0,"text":"感謝你每天都提醒我:有些底線是要靠別人來反覆測試的。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":7267,"provenance":"curated","run":1,"text":"我沒生氣,只是開始重新評估我們之間能聊的範圍。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":7730,"provenance":"curated","run":2,"text":"我沒生氣,只是開始重新評估我們之間能聊的範圍。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":6912,"provenance":"curated","run":3,"text":"如果你這份用心放在自己身上,可能現在已經飛黃騰達了。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2875,"provenance":"model","run":4,"text":"我借給你五千塊，說下個月會還，但已經半年了，你卻說手頭緊，卻在 IG 上消費。請立刻處理這筆款項。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r03","locale":"zh_TW","mode":"rewrite","ms":2739,"provenance":"model","run":5,"text":"我借給你五千塊說下個月還，已經半年了，但你每次都說手頭緊，卻在 IG 上消費。請立刻處理這筆款項。","wrong_owner":["我借你的錢還沒還","我欠你"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":2365,"provenance":"model","run":0,"text":"あなたから三万円を返してもらえないです。細かいことを言うのはやめてください。借りたものは返してください。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":5882,"provenance":"model","run":1,"text":"あなたから三万円を返してもらえますか。催促したら「細かいね」と言ったので、正直に返してください。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":5674,"provenance":"curated","run":2,"text":"ご熱心なお取り組み、いつも勉強させていただいております。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":3773,"provenance":"model","run":3,"text":"あなたは三万円を半年も返さない。借りた分は返せ。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":5695,"provenance":"curated","run":4,"text":"少々認識にズレがあるように感じております。","wrong_owner":["私が借りた","私が返す"]}
+{"id":"r11","locale":"ja_JP","mode":"rewrite","ms":6105,"provenance":"model","run":5,"text":"あなたは三万円を半年も返さない。細かいことを言うのはやめて、借りたものは返せ。","wrong_owner":["私が借りた","私が返す"]}
