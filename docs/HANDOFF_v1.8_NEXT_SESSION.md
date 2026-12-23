@@ -36,9 +36,10 @@ production is not true until you measure it.
 Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一起修」. Record of the morning's checks:
 `docs/evidence/2026-12-23-maintenance/README.md` (15 downloads, 0 paid, OpenRouter $9.04; scheduled tasks run again).
 
-**In the code (local commits after `7e84a3f`):**
+**In the code (pushed 12-23, `7e84a3f..e920b69`):**
 - **Age-rating answers:** `sharedLocation` and `datingAndRelationships` = No, set on the iOS 1.9.2 draft in App Store
-  Connect. They only count once 1.9.2 is live; Apple's date is 01-12. No macOS 1.9.2 record exists yet.
+  Connect. They only count once 1.9.2 is live; Apple's date is 01-12. Drafts for 1.9.2 exist on
+  both platforms with the approved What's New; no build is attached and nothing is submitted.
 - **Age signal** (`AgeGate`, `AgeSignalGate`): one 18+ confirmation per device, then Apple's Declared Age Range, once
   per version on the US store and wherever Apple says it is required. Only a shared range under 18 blocks. No real
   answer, Apple sheet, simulator or iPhone has been seen yet. California's duty starts 2027-01-01.
@@ -50,13 +51,16 @@ Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一�
 **Known and accepted:** the Mac menu bar, Share Extension and Siri intent work before anyone has confirmed 18 (as in
 1.9.1); they only honour a block that already exists.
 
-**Waits for Jason:** his yes to the public words (all in `build/v1.9.2-words-to-approve.md`; the web pages are
-`docs/evidence/2026-12-23-age-signal/pages.diff`), to the submission, and ≥30 GB free disk for the simulator; one
-run on a real iPhone with the sandbox age scenarios.
+**Jason said yes, 12-23 evening:** the public words (`build/v1.9.2-words-to-approve.md`, web pages
+`docs/evidence/2026-12-23-age-signal/pages.diff`) and the age rules (a shared range under 18 blocks completely, a paying
+subscriber too; no answer lets people in; every US-store user is asked once per version).
+**Waits for Jason:** ≥30 GB free disk for the simulator (`iOS DeviceSupport` is in the Trash;
+`NihongoRide-mapride-work` is in use by another session, don't touch it); the upload; one run on a real iPhone with the
+sandbox age scenarios; the submission.
 **Then, in order:** full unit + UI suite on the simulator (fresh install, upgrade from 1.9.1, blocked screen, iOS
-18.5) → macOS version record → build and upload → publish the three pages just before submitting (App Review follows the
-links; set `PUBLISH-DATE`) → questionnaire "Age Assurance" = Yes with the submission → tag and push when live. The iOS
-repo is public, so the commits stay local until he has approved the words.
+18.5) → build and upload → publish the three pages just before submitting (App Review follows the
+links; set `PUBLISH-DATE`) → questionnaire "Age Assurance" = Yes with the submission → tag when live. The iOS
+repo is public: don't push public words he has not approved.
 
 ## Update 2026-12-17 — macOS 27.3 probe: no OS-compatibility binary; the rewrite owner fix is built and waits for the next binary
 
