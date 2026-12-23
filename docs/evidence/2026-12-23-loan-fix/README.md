@@ -78,3 +78,33 @@ and Jason is told it is unproven.
 One attempt. If it fails, look once for the cause; a second try needs a cause
 outside the fix and new drafts. A second failure cuts the fix and 1.9.2 ships
 without it: 2027-01-12 does not move.
+
+## Result (2026-12-23): not shown on new drafts; lines 2-5 hold, so the fix ships as unproven
+
+Candidate `b58600d` (`Shared/` from that commit). `runs/gate1.jsonl` has the 212
+rows, `runs/gate1_verdicts.json` every reader's label and reason. The two readers
+agreed on 199 of 205 model texts; the third settled 6, none of them "swapped".
+
+| | control 1.9.1 | candidate | line |
+|---|---|---|---|
+| lent, swapped | 11 of 84 | 8 of 84 (Fisher p = 0.63) | control below 17: **not shown** (8 is also more than a third of 11) |
+| borrowed, swapped | 1 of 16 | 1 of 16 | holds |
+| lent, curated | 3 of 84 | 4 of 84 | holds (+1 point) |
+| lent, other damage | 22 of 81 (27 %) | 24 of 80 (30 %) | holds (+3 points) |
+| check fires on borrowed / no-loan control texts | 0 of 22 | | holds |
+
+What this says:
+- The sealed drafts rarely produce the plain 「我借了五千塊」 the check looks for:
+  it fires on 4 of the control's 11 swaps (all g07, 「あなたからお金を借りた」) and
+  on none of the texts the candidate showed.
+- The 8 that got through have no loan word turned around: 「2万1千円を求められた」
+  (she asked me for it, g06 x4), one dropped quote mark (「说…再给你」), and so on.
+  I did not add patterns for them: they would be tuned on this set, with no
+  unseen drafts left to check them on.
+- So the fix helps the typical draft it came from (「朋友跟我借了五千塊，說下個月
+  還」: r03 swaps in 15 of 26 single draws, 0 of 10 shown now, 6 of those 10 as a
+  labelled sample) and makes no measurable difference on unusual loans.
+- **Bigger than the swap:** about 4 in 10 rewrites of these drafts are wrong in
+  some way in both builds (readers: 33 of 81 and 32 of 80). One draft (g11,
+  borrowed on a false story) came out wrong 12 of 12 times. That is the on-device
+  model, not this change.

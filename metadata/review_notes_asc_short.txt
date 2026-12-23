@@ -4,8 +4,8 @@ Reviewer notes — RoastMate v1.9.2
 - AGE CHECK. The first-launch page now asks for 18+ (existing users see it
 once). After it, on iOS 26 / macOS 26 or later, the app asks for Apple's
 Declared Age Range (gate: 18) on the US store and wherever Apple reports it
-is required. Under 18: the window shows a blocked screen with "Check again"
-and Support; the Share Extension, the Siri intent and the Mac menu bar
+is required. Under 18: the window shows a blocked screen with "Check again",
+Support and Manage subscription; the Share Extension, the Siri intent and the Mac menu bar
 refuse too. Declining does not block the app. The range is not stored or
 sent.
 - "Make it sendable" (on-device) draws again when the rewrite mixes up who
