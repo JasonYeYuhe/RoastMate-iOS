@@ -43,6 +43,8 @@ Jason: 「你直接做吧 你全权负责 你来测试吧 我不测试了」, th
 - **iOS 18 simulators start a StoreKit purchase one to several minutes late,** for any app. 1.9.2 completes one on 18.5
   when the test waits; `PaywallFlowUITests` now waits up to 5 minutes below iOS 26.
 - The list "For a later version" in that record is optional work; Jason has not chosen a next version.
+- **Waits for Jason:** corrected website texts (home page, support, terms), not published:
+  `build/web-copy-to-approve-2026-12-25.md`, changes in `build/web-copy-2026-12-25.diff` (against `cd1b346` of the Pages repo).
 
 ## Update 2026-12-24 — 1.9.2 (32) uploaded (submitted 12-25, see above): live before 2027-01-12, better by 12-31
 
