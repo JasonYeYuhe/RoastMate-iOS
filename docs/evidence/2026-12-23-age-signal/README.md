@@ -81,5 +81,9 @@ both drafts, the 1.9.2 reviewer notes, "Age Assurance" = Yes (rating still 18+),
 - The paywall shows nothing between the tap and Apple's sheet; a slow App Store looks like a dead button.
 - US users whose Apple Account can't share an age range (work or school accounts) are asked at every launch on iOS 27.
 - On a Mac, launching once with `-uitest` clears the under-18 block; keep that switch out of Release builds.
+- On iOS 18.5 the share card doesn't mask a two-character name like 「张伟」 (same on 1.9.1).
 - Web texts: the home page still says "5 generations per day" and that cloud AI is on by default; Terms §4 says credits
   buy rewrites (they are free); "delete the app" doesn't remove the data on a Mac.
+
+The restored cloud check (run 51745316601) agrees: first launch, UI and paywall tests pass on iOS 18.5 and the paywall
+on 26.2, without swapping apps; the only failure is the name-masking unit test, on 1.9.1 as well.
