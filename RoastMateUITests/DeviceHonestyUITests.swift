@@ -36,6 +36,34 @@ final class DeviceHonestyUITests: XCTestCase {
         add(shot)
     }
 
+    /// 1.9.2: a real first launch (no `-uitest`) where Apple's age signal does
+    /// not exist. The app must start without that framework, ask once, and not
+    /// ask again. The app must not be on the device yet.
+    func test_firstLaunch_confirms18Once() throws {
+        if #available(iOS 26, *) { throw XCTSkip("for iOS 18, which has no DeclaredAgeRange framework") }
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let confirm = app.buttons["I'm 18+"]
+        for page in 0..<3 {
+            let next = app.buttons["Next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 20), "no Next button on page \(page)")
+            next.tap()
+        }
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        attach(app, "age-page-en")
+        confirm.tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.tabBars.firstMatch.isHittable, "the app opens after the confirmation")
+        app.terminate()
+
+        app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        XCTAssertFalse(app.buttons["Next"].waitForExistence(timeout: 5), "asked again on the second launch")
+        XCTAssertEqual(app.state, .runningForeground)
+        attach(app, "second-launch-en")
+    }
+
     /// A4: no conversation of canned roast lines; an honest explanation and
     /// no paywall for a tool this device can't run.
     func test_argumentSimulator_explainsItNeedsAppleIntelligence() throws {
