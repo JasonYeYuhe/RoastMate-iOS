@@ -43,18 +43,15 @@ jobs:
 
   ui-ios18:
     needs: build
-    runs-on: xcode-27
-    timeout-minutes: 90
+    # Has iOS 18.5 built in; Apple no longer offers it for download (12-25).
+    # Its Xcode 26.3 runs the tests that Xcode 27.3 built.
+    runs-on: macos-15
+    timeout-minutes: 60
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: products
-      - name: Get the iOS 18.5 runtime
-        run: |
-          sudo xcode-select -s /Applications/Xcode_27.3.app
-          df -h / | tail -1
-          xcodebuild -downloadPlatform iOS -buildVersion 18.5 | tail -3
-          xcrun simctl list runtimes
+      - run: sudo xcode-select -s /Applications/Xcode_26.3.app && xcodebuild -version
       - name: Test
         run: |
           tar xzf products.tgz
