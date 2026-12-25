@@ -22,8 +22,14 @@ jobs:
   build:
     runs-on: xcode-27
     timeout-minutes: 45
+    strategy:
+      matrix:
+        # The live version is the control: a failure it shares is not new.
+        ref: ['${{ github.sha }}', 'v1.9.1']
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
       - name: Build for testing (Release)
         run: |
           sudo xcode-select -s /Applications/Xcode_27.3.app
@@ -37,46 +43,56 @@ jobs:
           tar -C "$RUNNER_TEMP/dd/Build" -czf products.tgz Products
       - uses: actions/upload-artifact@v4
         with:
-          name: products
+          name: products-${{ matrix.ref }}
           path: products.tgz
           retention-days: 1
 
-  ui-ios18:
+  tests:
     needs: build
     # Has iOS 18.5 built in; Apple no longer offers it for download (12-25).
     # Its Xcode 26.3 runs the tests that Xcode 27.3 built.
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: ui-18.5,           ref: '${{ github.sha }}', ios: '18.5', only: RoastMateUITests/DeviceHonestyUITests}
+          - {name: unit-18.5,         ref: '${{ github.sha }}', ios: '18.5', only: RoastMateTests}
+          - {name: paywall-18.5,      ref: '${{ github.sha }}', ios: '18.5', only: RoastMateUITests/PaywallFlowUITests}
+          - {name: paywall-26.2,      ref: '${{ github.sha }}', ios: '26.2', only: RoastMateUITests/PaywallFlowUITests}
+          - {name: paywall-18.5-live, ref: 'v1.9.1',            ios: '18.5', only: RoastMateUITests/PaywallFlowUITests}
+          - {name: unit-18.5-live,    ref: 'v1.9.1',            ios: '18.5', only: RoastMateTests}
     steps:
+      # Some unit tests read the sources at the path they were built from.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
       - uses: actions/download-artifact@v4
         with:
-          name: products
-      - run: sudo xcode-select -s /Applications/Xcode_26.3.app && xcodebuild -version
+          name: products-${{ matrix.ref }}
       - name: Test
         run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
           tar xzf products.tgz
-          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version']=='18.5'][0])")
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version']=='${{ matrix.ios }}'][0])")
           U=$(xcrun simctl create older com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro "$RT")
           xcrun simctl bootstatus "$U" -b | tail -1
-          X=$(ls Products/*.xctestrun)
-          # The first-launch test goes first, on a device that never had the app.
-          for only in RoastMateUITests/DeviceHonestyUITests/test_firstLaunch_confirms18Once RoastMateUITests/DeviceHonestyUITests RoastMateUITests/PaywallFlowUITests RoastMateTests; do
-            n=$(basename "$only")
-            skip=(); [ "$n" = DeviceHonestyUITests ] && skip=(-skip-testing:"$only/test_firstLaunch_confirms18Once")
-            xcodebuild test-without-building -xctestrun "$X" -destination "id=$U" \
-              -only-testing:"$only" "${skip[@]}" -resultBundlePath "results/$n.xcresult" > "$n.log" 2>&1 || echo "$n" >> failed
-            echo "=== $n"
-            grep -E "^Test Case .*(failed|skipped)|^Test Case .*UITests.*passed|Executed .* tests|error:|TEST EXECUTE" "$n.log" | sort -u | cut -c1-300 | head -40
-            xcrun xcresulttool export attachments --path "results/$n.xcresult" --output-path "shots/$n" >/dev/null 2>&1 || true
-          done
-          test ! -e failed
+          code=0
+          xcodebuild test-without-building -xctestrun Products/*.xctestrun -destination "id=$U" \
+            -only-testing:"${{ matrix.only }}" -resultBundlePath t.xcresult > test.log 2>&1 || code=$?
+          grep -E "^Test Case .*(failed|skipped)|^Test Case .*UITests.*passed|Executed [0-9]+ tests|error:|TEST EXECUTE" test.log | sort -u | cut -c1-300 | tail -45
+          xcrun xcresulttool export attachments --path t.xcresult --output-path shots >/dev/null 2>&1 || true
+          xcrun simctl spawn "$U" log show --last 6m --style compact --predicate 'process == "storekitd" OR (process == "RoastMate" AND subsystem CONTAINS[c] "storekit")' > storekit.log 2>/dev/null || true
+          exit $code
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ui-ios18
+          name: ${{ matrix.name }}
           path: |
             shots
-            *.log
+            test.log
+            storekit.log
           retention-days: 3
 
   launch:
@@ -90,7 +106,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: products
+          name: products-${{ github.sha }}
       - name: Install, launch, confirm, launch again
         run: |
           tar xzf products.tgz
