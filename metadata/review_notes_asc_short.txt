@@ -1,13 +1,14 @@
 Reviewer notes — RoastMate v1.9.2
 
 1. WHAT'S NEW IN 1.9.2. No new data collection or SDK.
-- AGE CHECK. The first-launch page now asks for 18+ (existing users see it
-once). After it, on iOS 26 / macOS 26 or later, the app asks for Apple's
-Declared Age Range (gate: 18) on the US store and wherever Apple reports it
-is required. Under 18: the window shows a blocked screen with "Check again",
-Support and Manage subscription; the Share Extension, the Siri intent and the Mac menu bar
-refuse too. Declining does not block the app. The range is not stored or
-sent.
+- AGE ASSURANCE. First launch: tap Next three times to the 18+ page (existing
+users see only that page, once). After it, on iOS 26 / macOS 26 or later, the
+app requests Apple's Declared Age Range (gate: 18) on the US store and where
+Apple reports it is required. Declined or no answer: the app opens as usual.
+A range under 18 (e.g. a sandbox Age Assurance scenario) shows a blocked
+screen with "Check again", Support and Manage
+subscription; the Share Extension, Siri intent and Mac menu bar refuse too.
+The range is not stored or sent.
 - "Make it sendable" (on-device) draws again when a text check suspects the
 rewrite mixed up who owns something or who owes money.
 - Unchanged: a static JSON file read at launch can switch features off, and
@@ -41,8 +42,8 @@ second pass that strips profanity, slurs, threats, sexual content and doxxing.
 TEST PATH (no purchase or sign-in): a fresh install gets 10 free credits plus
 2 free generations a day in its first week. Roast Generator > Intensity
 "Vent" > type any situation > Generate. The consent sheet appears first; tap
-"Allow Cloud AI". The card is labelled "Vent draft · for yourself only" with
-a do-not-send banner; the credit count drops by one. "Make it sendable"
+"Allow Cloud AI". The card is labelled "Vent draft · for yourself only";
+the credit count drops by one. "Make it sendable"
 rewrites it on-device at no charge (without Apple Intelligence: a labelled
 curated example).
 
@@ -52,18 +53,16 @@ of the device's Apple Account (iCloud.yyh.roastmate.app) — the user's own
 storage. It never reaches our servers; we cannot read it.
 
 5. ACCOUNTS. Sign in with Apple is OPTIONAL and gates no feature; only the
-Apple user ID and any shared name are stored locally in Keychain. No content
-shared between users, no social features, no analytics, advertising or other
-third-party SDKs.
+Apple user ID and any shared name/email are stored, locally in Keychain. No
+social features, no analytics, advertising or other third-party SDKs.
 
 6. PURCHASES (unchanged since 1.3.1).
 - yyh.roastmate.app.pro.monthly ($2.99/mo)
 - yyh.roastmate.app.pro.yearly ($19.99/yr, 7-day trial)
 - Consumable credit packs: .credits.10 / .70 / .160 / .380
 Pro unlocks Savage, Feral and the Pro styles and removes the credit meter.
-Pro is verified server-side: our Worker checks the StoreKit 2 transaction
-JWS (no name, email or payment detail) and issues a short-lived token for the
-higher cloud quota.
+Our Worker verifies Pro from the StoreKit 2 transaction JWS (no name, email or
+payment detail) and issues a short-lived token for the higher cloud quota.
 
 7. The Share Extension and the Generate Roast intent offer only Composed / Sharp.
 "Quick Vent" (Shortcuts / Control Center) only opens the app on Vent, where

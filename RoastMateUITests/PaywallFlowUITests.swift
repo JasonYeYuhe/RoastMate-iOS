@@ -90,7 +90,10 @@ final class PaywallFlowUITests: XCTestCase {
 
         yearlyRow.tap()
         let done = app.alerts.buttons["Got it"]
-        XCTAssertTrue(done.waitForExistence(timeout: 20), "the success alert after the purchase")
+        // iOS 18 simulators start any app's purchase one to four minutes late.
+        var wait: TimeInterval = 300
+        if #available(iOS 26, *) { wait = 20 }
+        XCTAssertTrue(done.waitForExistence(timeout: wait), "the success alert after the purchase")
         done.tap()
 
         // Hand-off: the paywall closes, the Pro style the user reached for is

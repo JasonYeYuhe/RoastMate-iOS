@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-24"
+1. this file — start at "Update 2026-12-25"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -31,7 +31,20 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-24 — 1.9.2 (32) is uploaded for iOS and macOS, not submitted: live before 2027-01-12, better by 12-31
+## Update 2026-12-25 — 1.9.2 (32) is SUBMITTED for iOS and macOS, WAITING_FOR_REVIEW, released automatically
+
+Jason: 「你直接做吧 你全权负责 你来测试吧 我不测试了」, then 「没问题就直接提交审核」. Submitted 16:04 JST. Record:
+`docs/evidence/2026-12-23-age-signal/README.md` (both 12-25 sections).
+- **Next:** when both are live, tag `v1.9.2` on `b57e1bb` (the commit build 32 was made from), push it, read the age
+  rating back on the live version (18+, the two questions answered No), and close the 01-12 deadline.
+- **If App Review asks where the age check is:** three taps on Next lead to the 18+ page; Apple's sheet needs a US store
+  account on iOS/macOS 26+. It is in section 1 of the reviewer notes.
+- **Never seen:** a real age range from Apple (Jason waived the iPhone test).
+- **iOS 18 simulators start a StoreKit purchase one to several minutes late,** for any app. 1.9.2 completes one on 18.5
+  when the test waits; `PaywallFlowUITests` now waits up to 5 minutes below iOS 26.
+- The list "For a later version" in that record is optional work; Jason has not chosen a next version.
+
+## Update 2026-12-24 — 1.9.2 (32) uploaded (submitted 12-25, see above): live before 2027-01-12, better by 12-31
 
 Jason, 12-23: 「两题都答否，开 1.9.2 把年龄信号和借钱写反一起修」. Record of the morning's checks:
 `docs/evidence/2026-12-23-maintenance/README.md` (15 downloads, 0 paid, OpenRouter $9.04; scheduled tasks run again).
