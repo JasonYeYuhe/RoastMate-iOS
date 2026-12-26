@@ -34,8 +34,10 @@ production is not true until you measure it.
 ## Update 2026-12-26 — iOS 1.9.2 (32) REJECTED for a crash; build 33 fixes two voice crashes; macOS (32) still in review
 
 Record: `docs/evidence/2026-12-26-voice-crash/README.md`. Allowing speech recognition stopped the app (seen on an iPad with
-27.3), and the first microphone buffer stopped it again. Live 1.9.1 has both. The reviewer's own crash is not known.
-- **Next:** voice on a real device with build 33 and a spoken sentence, then upload 33 for iOS, attach it to the 1.9.2
+27.3), and the first microphone buffer stopped it again. A review then found that tapping Allow twice also ends the app and that a pause
+drops earlier phrases; fixed too. Live 1.9.1 has all of these. The reviewer's own crash is not known.
+- **Next:** voice on a real device with build 33 (`96e2357`, archive `build/RoastMate-v192-b33.xcarchive`, not uploaded) and two
+  spoken sentences with a pause, then upload 33 for iOS, attach it to the 1.9.2
   version, resubmit (`AFTER_APPROVAL`). Jason's 「没问题就提交审核」 covers that; new public words still need his yes.
 - **macOS 32 has no voice code.** Leave its submission in the queue.
 - **Tags when live:** `v1.9.2` on the commit the iOS build is made from; macOS 32 is `b57e1bb`.
