@@ -57,7 +57,7 @@ interface with 3 or more inputs gives silence; the iOS 18 recognizer may also re
 | iPad, build 32, voice | crash 1 |
 | iPad, 33 with fix 1 only, voice | crash 2 |
 | iPad, 33 with both fixes: onboarding, 18+, relaunch, four tabs | passed |
-| iPad, 33 with all fixes (`96e2357`), voice with two spoken sentences | **not done yet**: the iPad was touched, then locked, then out of reach |
+| iPad, 33 with all fixes (`96e2357`), voice with two spoken sentences | **not done**: the iPad was touched, then locked, then taken along; Jason, 12-26: 「不用管ipad了 跳过」 |
 | iPad, 33 with fix 1 only, "blocked" planted so Apple's age request runs | no crash; Japan store, no sheet shown |
 | iOS 18.5 simulator, voice: build 32 / fix 1 | crashed twice / passed twice |
 | iOS 27.2 simulator, voice: build 32 / fix 1 | crashed when asked for permission, passed once allowed / passed twice |
@@ -65,5 +65,14 @@ interface with 3 or more inputs gives silence; the iOS 18 recognizer may also re
 | unit tests on the Mac | 554, one skipped, one known failure (iPhone wording) |
 | GitHub run 51921178343, all fixes (`96e2357`), iOS 18.5 and 26.2 | same tests, "Allow" now tapped twice: all passed, with the same single unit-test failure as 1.9.1 |
 | GitHub run 51915025417, both fixes (`d75a31c`), iOS 18.5 and 26.2 | launch, first launch, voice, paywall passed on what they cover; unit tests on 18.5 fail only `testCatchesBareTwoCharChineseName`, as 1.9.1 does |
+
+## Resubmitted
+
+Build 33 (made from `96e2357`) uploaded 12-26 17:46 JST, attached to iOS 1.9.2, the rejected item marked resolved, the same
+submission `64139c91` sent again at 17:49 JST: `WAITING_FOR_REVIEW`, `AFTER_APPROVAL`. What's New is
+unchanged. No reply was written to App Review. macOS 32 was not touched.
+
+**Never seen:** the final voice code with a real microphone. The conversion that fixes crash 2 passed a unit test and the
+Mac end-to-end program; simulators can't show that crash. If App Review reports a crash again, ask for the log first.
 
 The crash logs stay out of the repo: they carry device identifiers.

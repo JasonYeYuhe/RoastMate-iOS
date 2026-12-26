@@ -31,16 +31,18 @@ own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
 
-## Update 2026-12-26 — iOS 1.9.2 (32) REJECTED for a crash; build 33 fixes two voice crashes; macOS (32) still in review
+## Update 2026-12-26 — iOS 1.9.2 (32) REJECTED for a crash; build 33 fixes the voice crashes and is RESUBMITTED; macOS (32) still in review
 
 Record: `docs/evidence/2026-12-26-voice-crash/README.md`. Allowing speech recognition stopped the app (seen on an iPad with
 27.3), and the first microphone buffer stopped it again. A review then found that tapping Allow twice also ends the app and that a pause
 drops earlier phrases; fixed too. Live 1.9.1 has all of these. The reviewer's own crash is not known.
-- **Next:** voice on a real device with build 33 (`96e2357`, archive `build/RoastMate-v192-b33.xcarchive`, not uploaded) and two
-  spoken sentences with a pause, then upload 33 for iOS, attach it to the 1.9.2
-  version, resubmit (`AFTER_APPROVAL`). Jason's 「没问题就提交审核」 covers that; new public words still need his yes.
+- **Resubmitted 12-26 17:49 JST: iOS 1.9.2 (33), `WAITING_FOR_REVIEW`, released automatically.** Made from `96e2357`, archive
+  `build/RoastMate-v192-b33.xcarchive`. Jason skipped the iPad voice test (「不用管ipad了 跳过」), so the final voice code has never run
+  with a real microphone.
+- **Next:** wait for App Review. If iOS is rejected for a crash again, get the crash log before changing anything.
 - **macOS 32 has no voice code.** Leave its submission in the queue.
-- **Tags when live:** `v1.9.2` on the commit the iOS build is made from; macOS 32 is `b57e1bb`.
+- **Tags when live:** `v1.9.2` on `96e2357` (iOS 33); `v1.9.2-macos32` on `b57e1bb`. Then read the age rating back.
+- **Test apps left on his iPad:** RoastMate 33, `yyh.padprobe.host`, `yyh.padprobe.ui.xctrunner`. He was told how to delete them.
 - **Hard date unchanged:** live before 2027-01-12, better by 12-31.
 - **Ask before using his iPad or iPhone, every time,** and say when the test is over. On 12-26 a test covered his game.
 
