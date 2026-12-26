@@ -7,7 +7,7 @@ Taiwan is the target market. Solo developer (Jason). Branch
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
 **Read in this order:**
-1. this file — start at "Update 2026-12-25"
+1. this file — start at "Update 2026-12-26"
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -30,6 +30,17 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-26 — iOS 1.9.2 (32) REJECTED for a crash; build 33 fixes two voice crashes; macOS (32) still in review
+
+Record: `docs/evidence/2026-12-26-voice-crash/README.md`. Allowing speech recognition stopped the app (seen on an iPad with
+27.3), and the first microphone buffer stopped it again. Live 1.9.1 has both. The reviewer's own crash is not known.
+- **Next:** voice on a real device with build 33 and a spoken sentence, then upload 33 for iOS, attach it to the 1.9.2
+  version, resubmit (`AFTER_APPROVAL`). Jason's 「没问题就提交审核」 covers that; new public words still need his yes.
+- **macOS 32 has no voice code.** Leave its submission in the queue.
+- **Tags when live:** `v1.9.2` on the commit the iOS build is made from; macOS 32 is `b57e1bb`.
+- **Hard date unchanged:** live before 2027-01-12, better by 12-31.
+- **Ask before using his iPad or iPhone, every time,** and say when the test is over. On 12-26 a test covered his game.
 
 ## Update 2026-12-25 — 1.9.2 (32) is SUBMITTED for iOS and macOS, WAITING_FOR_REVIEW, released automatically
 

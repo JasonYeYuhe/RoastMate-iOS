@@ -1,0 +1,45 @@
+# 1.9.2 (32) rejected on iOS for a crash; two voice crashes found and fixed for build 33
+
+2026-12-26. App Review's automated notice said "The app crashed after the initial launch". No log, device or
+OS version was attached. **What the reviewer hit is not known.** Both crashes below are real, both are in code that has
+not changed since 1.6.0, so the live 1.9.1 has them too.
+
+## What crashed
+
+| # | where | needs | seen on |
+|---|---|---|---|
+| 1 | the answer to Apple's speech-recognition prompt (`VoiceVentTranscriber.requestPermissions`) | tapping the microphone and allowing both prompts | iPad Pro 13 (M4), iPadOS 27.3; iOS 18.5 simulator, twice |
+| 2 | the first microphone buffer given to `AnalyzerInput(buffer:)` (`ModernSpeechBackend`) | getting past 1 | the same iPad, with only 1 fixed |
+
+1. The system answers on a background thread. The closure was written inside a `@MainActor` class without `@Sendable`,
+   so Swift 6 checks for the main thread and ends the process. Crash log, build 32: `_dispatch_assert_queue_fail` ←
+   `swift_task_isCurrentExecutor…` ← `closure #1 in closure #2 in static VoiceVentTranscriber.requestPermissions`.
+   The microphone tap (both backends) and the `recognitionTask` handler had the same mistake.
+2. The speech framework logs `Failed precondition: Audio sample data must be 16-bit signed integers` and stops the app.
+   The microphone delivers 48 kHz floats. The code asked for the model's format and never converted to it. A ten-line
+   program on macOS 27.3 reproduces it: 32-bit float buffers stop it, 16-bit ones do not.
+
+So voice can't have worked on iOS 27 in any version since 1.6.0. Simulators did not show crash 2: with only crash 1 fixed, the
+iOS 27.2 simulator passed the voice test twice.
+
+## Fixes
+
+- `5386eb5` closures the system calls on its own threads are `@Sendable`.
+- `7541de6` `MicBufferConverter` turns each buffer into the model's format; unit test
+  `MicBufferConverterTests`; UI test `test_voice_survivesPermissionPromptsAndRecording`.
+- `fddb92e` build 33.
+
+## Checks
+
+| check | result |
+|---|---|
+| iPad, build 32, voice | crash 1 |
+| iPad, 33 with fix 1 only, voice | crash 2 |
+| iPad, 33 with both fixes: onboarding, 18+, relaunch, four tabs | passed |
+| iPad, 33 with both fixes, voice with a spoken sentence | **not done yet** (the iPad was touched, then locked) |
+| iPad, 33 with fix 1 only, "blocked" planted so Apple's age request runs | no crash; Japan store, no sheet shown |
+| iOS 18.5 simulator, voice: build 32 / fix 1 | crashed twice / passed twice |
+| unit tests on the Mac | 554, one skipped, one known failure (iPhone wording) |
+| "Older iOS check" on GitHub for build 33 | see the run on `feature/v1.4-track-b` |
+
+The crash logs stay out of the repo: they carry device identifiers.
