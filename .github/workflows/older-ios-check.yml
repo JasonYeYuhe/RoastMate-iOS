@@ -4,7 +4,7 @@
 # Runs only when this file changes: `main` has no `.github/`, so GitHub offers
 # no manual start. To run it again for other code, `gh run rerun <id>` (same
 # commit) or edit the line below and push.
-# last run for: 1.9.2 (32)
+# last run for: 1.9.2 (33)
 name: Older iOS check
 
 on:
@@ -61,6 +61,7 @@ jobs:
           - {name: first-18.5,        ref: '${{ github.sha }}', ios: '18.5', only: RoastMateUITests/DeviceHonestyUITests/test_firstLaunch_confirms18Once}
           - {name: ui-18.5,           ref: '${{ github.sha }}', ios: '18.5', only: RoastMateUITests/DeviceHonestyUITests, skip: RoastMateUITests/DeviceHonestyUITests/test_firstLaunch_confirms18Once}
           - {name: unit-18.5,         ref: '${{ github.sha }}', ios: '18.5', only: RoastMateTests}
+          - {name: voice-26.2,        ref: '${{ github.sha }}', ios: '26.2', only: RoastMateUITests/DeviceHonestyUITests/test_voice_survivesPermissionPromptsAndRecording}
           - {name: paywall-18.5,      ref: '${{ github.sha }}', ios: '18.5', only: RoastMateUITests/PaywallFlowUITests}
           - {name: paywall-26.2,      ref: '${{ github.sha }}', ios: '26.2', only: RoastMateUITests/PaywallFlowUITests}
           - {name: unit-18.5-live,    ref: 'v1.9.1',            ios: '18.5', only: RoastMateTests}
