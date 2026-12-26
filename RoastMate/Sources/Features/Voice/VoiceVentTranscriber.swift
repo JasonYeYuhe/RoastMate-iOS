@@ -55,7 +55,10 @@ final class VoiceVentTranscriber {
             AVAudioApplication.requestRecordPermission { c.resume(returning: $0) }
         }
         _ = await withCheckedContinuation { (c: CheckedContinuation<SFSpeechRecognizerAuthorizationStatus, Never>) in
-            SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0) }
+            // `@Sendable`: the system calls this on a background thread. Without
+            // it the closure inherits this class's main-actor isolation, and
+            // Swift 6 stops the app when that check fails.
+            SFSpeechRecognizer.requestAuthorization { @Sendable status in c.resume(returning: status) }
         }
         return await currentGate(appLocale: appLocale)
     }

@@ -111,9 +111,10 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
 
             let input = engine.inputNode
             let tapFormat = input.outputFormat(forBus: 0)
-            input.installTap(onBus: 0, bufferSize: 4096, format: tapFormat) { buffer, _ in
+            input.installTap(onBus: 0, bufferSize: 4096, format: tapFormat) { @Sendable buffer, _ in
                 // Realtime thread: copy the transient buffer, forward the copy,
-                // capture ONLY the Sendable continuation.
+                // capture ONLY the Sendable continuation. `@Sendable` keeps the
+                // closure off the main actor; see `requestPermissions`.
                 if let safe = ModernSpeechBackend.detachedCopy(of: buffer) {
                     continuation.yield(AnalyzerInput(buffer: safe))
                 }

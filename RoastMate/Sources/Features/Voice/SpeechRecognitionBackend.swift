@@ -105,7 +105,7 @@ final class LegacySpeechBackend: SpeechRecognitionBackend {
         // No model-download phase on the legacy path; we're already prepared.
         onPreparing(false)
 
-        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+        task = recognizer.recognitionTask(with: request) { @Sendable [weak self] result, error in
             // Runs on an arbitrary queue — extract plain value types first,
             // then hop to the main actor to touch state.
             let text = result?.bestTranscription.formattedString
@@ -127,9 +127,12 @@ final class LegacySpeechBackend: SpeechRecognitionBackend {
         let tapFormat = input.outputFormat(forBus: 0)
         // SFSpeechAudioBufferRecognitionRequest is built for live mic buffers;
         // the tap already delivers copies, so (unlike the modern AnalyzerInput
-        // stream) no manual deep-copy is needed.
-        input.installTap(onBus: 0, bufferSize: 4096, format: tapFormat) { [request] buffer, _ in
-            request.append(buffer)
+        // stream) no manual deep-copy is needed. `@Sendable` keeps the closure
+        // off the main actor (see `requestPermissions`). Appending from the tap
+        // is this class's intended use, but it is not marked `Sendable`.
+        nonisolated(unsafe) let tapRequest = request
+        input.installTap(onBus: 0, bufferSize: 4096, format: tapFormat) { @Sendable buffer, _ in
+            tapRequest.append(buffer)
         }
         tapInstalled = true
         engine.prepare()

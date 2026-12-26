@@ -64,6 +64,33 @@ final class DeviceHonestyUITests: XCTestCase {
         attach(app, "second-launch-en")
     }
 
+    /// 1.9.2 (32) and earlier stopped right after the person answered the
+    /// speech prompt: the system answers on a background thread. The next step,
+    /// the first microphone buffer, had the same mistake.
+    func test_voice_survivesPermissionPromptsAndRecording() throws {
+        let app = launch("en", "en_US")
+        let mic = app.buttons["Vent by voice"]
+        guard mic.waitForExistence(timeout: 20) else {
+            throw XCTSkip("no on-device voice for English on this simulator")
+        }
+        mic.tap()
+        let grant = app.buttons["Allow"]
+        if grant.waitForExistence(timeout: 10) {
+            grant.tap()
+            let prompts = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts
+            let allow = prompts.buttons.matching(NSPredicate(format: "label IN {'Allow', 'OK'}")).firstMatch
+            for prompt in ["microphone", "speech"] {
+                XCTAssertTrue(allow.waitForExistence(timeout: 15), "no \(prompt) prompt")
+                allow.tap()
+                sleep(2)
+                XCTAssertEqual(app.state, .runningForeground, "the app stopped after the \(prompt) prompt")
+            }
+        }
+        sleep(8)
+        attach(app, "voice-after-permission")
+        XCTAssertEqual(app.state, .runningForeground, "the app stopped while recording")
+    }
+
     /// A4: no conversation of canned roast lines; an honest explanation and
     /// no paywall for a tool this device can't run.
     func test_argumentSimulator_explainsItNeedsAppleIntelligence() throws {
