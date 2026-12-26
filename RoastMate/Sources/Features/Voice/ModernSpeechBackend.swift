@@ -10,8 +10,8 @@ import Speech
 /// (`VoiceVentTranscriber`). This is the v1.1 shipping pipeline, moved here
 /// verbatim and reporting through `onPartial`/`onPreparing` instead of writing
 /// observable state directly. Audio is ephemeral: the realtime mic tap
-/// deep-COPIES each transient engine buffer (the engine reuses its own),
-/// forwards the copy through a BOUNDED `Sendable` stream, and never writes
+/// converts each transient engine buffer into a new one (`MicBufferConverter`),
+/// forwards that through a BOUNDED `Sendable` stream, and never writes
 /// audio anywhere. Every error path and dismissal tears capture down.
 @available(iOS 26.0, *)
 @MainActor
@@ -27,27 +27,6 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
 
     static func isLocaleSupported(_ appLocale: Locale) async -> Bool {
         await DictationTranscriber.supportedLocale(equivalentTo: appLocale) != nil
-    }
-
-    /// Deep-copies a transient engine buffer so it can safely outlive the
-    /// realtime tap callback (the engine reuses its own buffer). `nonisolated
-    /// static` — runs on the audio thread, touches no actor state.
-    nonisolated static func detachedCopy(of buffer: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
-        guard let copy = AVAudioPCMBuffer(pcmFormat: buffer.format,
-                                          frameCapacity: buffer.frameCapacity) else { return nil }
-        copy.frameLength = buffer.frameLength
-        let channels = Int(buffer.format.channelCount)
-        let frames = Int(buffer.frameLength)
-        if let s = buffer.floatChannelData, let d = copy.floatChannelData {
-            for ch in 0..<channels { memcpy(d[ch], s[ch], frames * MemoryLayout<Float>.size) }
-        } else if let s = buffer.int16ChannelData, let d = copy.int16ChannelData {
-            for ch in 0..<channels { memcpy(d[ch], s[ch], frames * MemoryLayout<Int16>.size) }
-        } else if let s = buffer.int32ChannelData, let d = copy.int32ChannelData {
-            for ch in 0..<channels { memcpy(d[ch], s[ch], frames * MemoryLayout<Int32>.size) }
-        } else {
-            return nil
-        }
-        return copy
     }
 
     func start(
@@ -111,12 +90,15 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
 
             let input = engine.inputNode
             let tapFormat = input.outputFormat(forBus: 0)
+            guard let converter = MicBufferConverter(from: tapFormat, to: format) else {
+                throw VoiceVentError.unavailable
+            }
             input.installTap(onBus: 0, bufferSize: 4096, format: tapFormat) { @Sendable buffer, _ in
-                // Realtime thread: copy the transient buffer, forward the copy,
-                // capture ONLY the Sendable continuation. `@Sendable` keeps the
-                // closure off the main actor; see `requestPermissions`.
-                if let safe = ModernSpeechBackend.detachedCopy(of: buffer) {
-                    continuation.yield(AnalyzerInput(buffer: safe))
+                // Audio thread: convert the transient buffer into a new one and
+                // forward that. `@Sendable` keeps the closure off the main
+                // actor; see `requestPermissions`.
+                if let converted = converter.convert(buffer) {
+                    continuation.yield(AnalyzerInput(buffer: converted))
                 }
             }
             tapInstalled = true
