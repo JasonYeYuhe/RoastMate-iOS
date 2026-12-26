@@ -39,7 +39,9 @@ iOS 27.2 simulator passed the voice test twice.
 | iPad, 33 with both fixes, voice with a spoken sentence | **not done yet** (the iPad was touched, then locked) |
 | iPad, 33 with fix 1 only, "blocked" planted so Apple's age request runs | no crash; Japan store, no sheet shown |
 | iOS 18.5 simulator, voice: build 32 / fix 1 | crashed twice / passed twice |
+| iOS 27.2 simulator, voice: build 32 / fix 1 | crashed when asked for permission, passed once allowed / passed twice |
+| iOS 27.2 simulator, build 32: four launches with the age page in each state | no crash |
 | unit tests on the Mac | 554, one skipped, one known failure (iPhone wording) |
-| "Older iOS check" on GitHub for build 33 | see the run on `feature/v1.4-track-b` |
+| GitHub run 51915025417, both fixes (`d75a31c`), iOS 18.5 and 26.2 | launch, first launch, voice, paywall passed on what they cover; unit tests on 18.5 fail only `testCatchesBareTwoCharChineseName`, as 1.9.1 does |
 
 The crash logs stay out of the repo: they carry device identifiers.
