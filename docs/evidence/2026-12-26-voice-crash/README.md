@@ -27,7 +27,28 @@ iOS 27.2 simulator passed the voice test twice.
 - `5386eb5` closures the system calls on its own threads are `@Sendable`.
 - `7541de6` `MicBufferConverter` turns each buffer into the model's format; unit test
   `MicBufferConverterTests`; UI test `test_voice_survivesPermissionPromptsAndRecording`.
-- `fddb92e` build 33.
+- `fddb92e` build number 33.
+
+## A review of the fixed code found more; also fixed in 33
+
+Three reviewers and two refuters, each claim proved with the repo's own files on macOS 27.3. All are older than 1.9.2.
+
+| what happened | fix |
+|---|---|
+| Tapping "Allow" twice started recording twice; the second microphone tap ends the app | one capture per sheet (`VoiceVentTranscriber`) |
+| A pause of about 2 s, or about a minute of talking, dropped everything said before it | finished phrases are kept (`ModernSpeechBackend`) |
+| Closing the sheet while the speech model downloads: the microphone opened afterwards, with no sheet | the start stops if the sheet has closed |
+| iOS 18: `installTap` with a 0 Hz format ends the app (never seen on a device) | a check before it |
+
+End to end on the Mac (final code, file audio in place of the microphone, three sentences with 2.6 s pauses): all three
+come back, in English and Chinese. Without these fixes the same program returns only the last sentence, ends on a double start,
+and leaves the microphone running after an early close.
+
+The reviewers found no crash outside voice: 571 main-actor checks in the app were listed, and the only ones the system calls on
+a background thread were the four fixed ones.
+
+**For a later version:** a call, Siri or the screen locking ends the recording while the sheet still shows it as running; a USB
+interface with 3 or more inputs gives silence; the iOS 18 recognizer may also restart its text after a pause (not checked).
 
 ## Checks
 

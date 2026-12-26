@@ -125,6 +125,10 @@ final class LegacySpeechBackend: SpeechRecognitionBackend {
 
         let input = engine.inputNode
         let tapFormat = input.outputFormat(forBus: 0)
+        // `installTap` ends the app for a 0 Hz format (no usable microphone).
+        guard tapFormat.sampleRate > 0, tapFormat.channelCount > 0 else {
+            throw VoiceVentError.unavailable
+        }
         // SFSpeechAudioBufferRecognitionRequest is built for live mic buffers;
         // the tap already delivers copies, so (unlike the modern AnalyzerInput
         // stream) no manual deep-copy is needed. `@Sendable` keeps the closure

@@ -24,6 +24,7 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
     private var resultsTask: Task<Void, Never>?
     private var tapInstalled = false
     private var lastText = ""
+    private var stopRequested = false
 
     static func isLocaleSupported(_ appLocale: Locale) async -> Bool {
         await DictationTranscriber.supportedLocale(equivalentTo: appLocale) != nil
@@ -68,9 +69,13 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
 
             let log = logger
             resultsTask = Task { [weak self] in
+                // Each result covers one phrase, and a pause of about 2 s ends a
+                // phrase. Later phrases bring their own leading space or comma.
+                var finished = ""
                 do {
                     for try await result in transcriber.results {
-                        let text = String(result.text.characters)
+                        let text = finished + String(result.text.characters)
+                        if result.isFinal { finished = text }
                         self?.lastText = text
                         onPartial(text)
                     }
@@ -82,6 +87,10 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
             // 3. Prepare the analyzer BEFORE the mic starts feeding it, so the
             //    first words aren't lost to startup latency.
             try await analyzer.prepareToAnalyze(in: format)
+
+            // The sheet may have closed during the download. No `await` follows,
+            // so the microphone can't open after a stop.
+            if stopRequested { throw CancellationError() }
 
             // See VoiceAudioSession: the default category does not permit
             // input, and the failure is silent. Activate before touching
@@ -113,6 +122,7 @@ final class ModernSpeechBackend: SpeechRecognitionBackend {
 
     @discardableResult
     func stop() async -> String {
+        stopRequested = true
         guard analyzer != nil || tapInstalled || engine.isRunning else { return lastText }
         if tapInstalled { engine.inputNode.removeTap(onBus: 0); tapInstalled = false }
         if engine.isRunning { engine.stop() }

@@ -24,6 +24,12 @@ final class VoiceVentTranscriber {
     /// only; the legacy path has no download phase).
     private(set) var isPreparing = false
 
+    /// One capture per instance (each sheet makes its own). A second start, from
+    /// tapping "Allow" twice, would install a second microphone tap, which ends
+    /// the app. A start after `stop()` would open the microphone behind a closed sheet.
+    private var hasStarted = false
+    private var hasStopped = false
+
     /// The OS-appropriate backend, or nil if none could be made. Private,
     /// immutable, existential — not an observed model dependency.
     private let backend: (any SpeechRecognitionBackend)? = VoiceBackendFactory.make()
@@ -67,6 +73,8 @@ final class VoiceVentTranscriber {
     /// down before propagating (no invisible live mic).
     func start(appLocale: Locale) async throws {
         guard let backend else { throw VoiceVentError.unavailable }
+        guard !hasStarted, !hasStopped else { return }
+        hasStarted = true
         partialText = ""
         do {
             try await backend.start(
@@ -86,6 +94,7 @@ final class VoiceVentTranscriber {
     /// Stops capture and returns the final transcript. Idempotent.
     @discardableResult
     func stop() async -> String {
+        hasStopped = true
         guard let backend else { return partialText }
         let final = await backend.stop()
         isRecording = false

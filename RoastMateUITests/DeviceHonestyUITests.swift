@@ -76,7 +76,7 @@ final class DeviceHonestyUITests: XCTestCase {
         mic.tap()
         let grant = app.buttons["Allow"]
         if grant.waitForExistence(timeout: 10) {
-            grant.tap()
+            grant.doubleTap() // a second tap used to start recording twice, which ended the app
             let prompts = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts
             let allow = prompts.buttons.matching(NSPredicate(format: "label IN {'Allow', 'OK'}")).firstMatch
             for prompt in ["microphone", "speech"] {
