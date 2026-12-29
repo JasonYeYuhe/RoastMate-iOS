@@ -11,14 +11,15 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 | In review | iOS 1.9.2 (33) since 12-26, macOS 1.9.2 (32) since 12-25; release themselves after approval |
 | Hard date | 1.9.2 live before **2027-01-12** (Apple's new age questions, both answered No) |
 | Business | 15 first downloads 11-05 to 12-26, 0 new paid starts; the 2027-02-04 read decides what follows |
-| Disk | 18 GB free. Under 30 GB no local simulator: use the GitHub check |
+| Disk | 38 GB free on 12-29 evening, 18 GB that morning. Run `df -h /System/Volumes/Data` before each simulator run; under 30 GB use the GitHub check |
 | Not proven | the final voice code never ran with a real microphone; the reviewer's own 12-26 crash is unknown |
 
 ## First three steps
 1. Read both 1.9.2 versions' state from App Store Connect. **Live on both:** do plan Step 0 (tags, age rating,
-   cleanup). **Rejected:** `docs/evidence/2026-12-26-voice-crash/README.md`, crash log first. **Waiting:** go on.
-2. Do Step A. Write the web and README words, together with the app strings, names and What's New for
-   1.9.3, on one page in gitignored `build/v1.9.3-words-to-approve.md`, and send it to Jason once.
+   cleanup). **Rejected:** read the reason in the browser and follow Step 0. **Waiting:** add the daily read-only
+   watch from Step 0, then go on.
+2. Do Step A. Put every public word on one page, gitignored `build/v1.9.3-words-to-approve.md`: website, README,
+   GitHub description, app strings, names, What's New, and the six screenshots to delete (B10). Send it to Jason once.
 3. Write Step B in the plan's order. Build and test at any time; **submit nothing before 1.9.2 is live on both.**
 
 ## Tools that work
@@ -27,25 +28,26 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 | All unit tests, no simulator | `scripts/mac-unit-tests.sh`, about 15 s; 554 tests, one known failure it accepts |
 | Older iOS on GitHub's Macs | edit the "last run for" line in `.github/workflows/older-ios-check.yml` and push; it runs only when that file changes |
 | App Store Connect | `scripts/asc_analytics.py` (`token()`, `get()`, `BASE`), `asc_bind_version.py`, `asc_submit_review.py`; app id 6769317103, always explicit |
-| Build and upload | `scripts/build-upload-asc.sh`. Until A3 is done it overwrites `build/RoastMate.xcarchive` and `RoastMateMac.xcarchive`; named copies of 1.9.2 exist (`-v192-b32`, `-v192-b33`) |
+| Build and upload | `scripts/build-upload-asc.sh`. Do A3 first: today it works inside `~/Documents` and overwrites `build/RoastMate.xcarchive` and `RoastMateMac.xcarchive`; named copies of 1.9.2 exist (`-v192-b32`, `-v192-b33`) |
 | Resubmit a rejected version | PATCH the version's build → `reviewSubmissionItems/{id}` `resolved:true` → `reviewSubmissions/{id}` `submitted:true` |
 | Voice on a real device | `docs/evidence/2026-12-26-voice-crash/device-test/voice.sh`; ask Jason every time |
 | Push when SSH hangs | `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/JasonYeYuhe/RoastMate-iOS.git feature/v1.4-track-b` |
 | Live website | separate repo `JasonYeYuhe/RoastMate`; `docs/site/` here is stale |
 
 ## Rules that bite
-- Debug builds are always Pro: test the paywall in Release with `ENABLE_TESTABILITY=YES`, against `v1.9.2`.
+- Debug builds are always Pro: test the paywall in Release with `ENABLE_TESTABILITY=YES`, against `v1.9.2` (`96e2357` until tagged).
 - `RoastMateTests` sees `Shared/` only. `Voice/` is frozen except the one guard in B7.
 - Archives inside `~/Documents` fail `codesign --strict` (iCloud attributes): export and upload from outside it.
 - Every new string in 4 languages, Traditional and Simplified in pairs.
 - Never flip `cloud_sendable_enabled`. Never turn iCloud sync on by deploying the CloudKit schema.
-- The repo is public: no crash logs, device ids, phone numbers or unapproved public words.
+- The repo is public: no crash logs, device ids or phone numbers. New app strings may be pushed to the work branch as
+  drafts before Jason approves them; README, GitHub description, website and store text may not.
 - Every public word and every message needs Jason's yes. Ask before each use of his iPad or iPhone.
 - Add files to git by name; the `* 2.*` files are iCloud copies.
 - More: "Hazards" in `docs/HANDOFF_v1.8_NEXT_SESSION.md`.
 
 ## Runs by itself
-Monday balance and readout tasks (read-only); the final payer read on 2027-02-04. It needs
+Monday balance and readout tasks (read-only). Nothing watches the 1.9.2 review until you add that task; the final payer read on 2027-02-04. It needs
 `docs/HANDOFF_v1.8_NEXT_SESSION.md` clean and everything pushed.
 
 ## Jason's

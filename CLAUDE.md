@@ -18,8 +18,9 @@ Verify their claims before acting on them. Everything older is history.
   target is iOS 18.** It is the only way on this Mac to test a device with no
   Apple on-device model (curated output, cloud-only Vent). It is used rarely, so
   it looks idle — do not delete it in a disk cleanup. Devices on it are
-  disposable: create one when needed (recipe in the v1.8 handoff, "DEBUG builds are
-  always Pro" section); Jason deletes it after. Decided by Jason 2026-09-30.
+  disposable: create one when needed (recipe in
+  `docs/HANDOFF_v1.6_NEXT_SESSION.md`, "DEBUG builds are always Pro"; skip its
+  `simctl delete` line), then shut it down and give Jason the delete command. Decided by Jason 2026-09-30.
 - `RoastMate-UITests` simulator — the isolated device `scripts/preflight.sh` uses.
 - `build/` in this repo — `scripts/build-upload-asc.sh` writes the shipped
   `.xcarchive`s there (dSYMs), and the gitignored `build/v*-release-notes*.md`

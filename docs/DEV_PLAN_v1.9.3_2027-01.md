@@ -1,6 +1,6 @@
 # RoastMate — plan for binary 1.9.3: a first session that works, and true words (2026-12-29 → ~2027-01-25)
 
-**Status: draft 2, after two outside reviews (section 7). Scope: the trimmed 1.9.3 below, chosen by Jason on 2026-12-29 (AskUserQuestion). He also chose: phone number out of the files, repo stays public.**
+**Status: final. Two outside reviews (section 7), then two fresh readers (section 8). Scope: the trimmed 1.9.3 below, chosen by Jason on 2026-12-29 (AskUserQuestion). He also chose: phone number out of the files, repo stays public.**
 Research, both reviews word for word and the prompt: `docs/evidence/2026-12-29-next-phase/`.
 
 ## 1. Where things stand
@@ -35,43 +35,48 @@ the app and the privacy page say something untrue.
 ## 3. Order of work
 
 ### Step 0. 1.9.2 goes live (nothing below may use the review slot before that)
-- Check App Store Connect at the start of every session, and daily until both platforms are live.
+- Check App Store Connect at the start of every session. No existing task watches 1.9.2: add a daily read-only one
+  (state of both versions; notify Jason on a change, and on 01-08 if either is not live; switch itself off when both are).
 - When live: tag `v1.9.2` → `96e2357` and `v1.9.2-macos32` → `b57e1bb`, push, read the age rating back
-  (18+, both new questions No), close the 01-12 deadline, then clean the 1.9.2 build roots.
-- iOS rejected for a crash again: get the crash log first (`docs/evidence/2026-12-26-voice-crash/README.md`).
+  (18+, both new questions No), close the 01-12 deadline. Then trash only `~/Library/Caches/RoastMate-build/dd-192rel` and `rel-192.xcresult`.
+  Touch nothing in `build/`: its numbered archives are real shipped versions, not iCloud copies.
+- Rejected: read the reason and attachments in App Store Connect in the browser (the API does not show them). A crash with
+  a log: read it before changing code. A crash without one: draft a reply asking for it, Jason approves it before it
+  goes. iOS background: `docs/evidence/2026-12-26-voice-crash/README.md`. macOS 32 has no voice code.
   Not live by 01-08: tell Jason and prepare an expedited-review request; he approves the text.
 
-### Step A. No binary needed (about 5 h, can start now)
+### Step A. No binary needed (can start now)
 | # | what | check | whose |
 |---|---|---|---|
 | A1 | Web: true iCloud words in privacy (short version, §1, 2, 3, 5, 7) and support, in the separate Pages repo; the same in `docs/PRIVACY_POLICY.md`. The old copies in `docs/site/` get a "not live" note | live pages read back | Jason approves the words |
-| A2 | Public repo: true README and description; Jason's phone number and the contact lines out of `docs/SHIP_HANDOFF.md` and `docs/ASC_FINAL_SUBMISSION_CHECKLIST.md` | grep on `main` and the work branch | phone number: done 12-29 on `main` and the work branch, it stays in git history and old branches. README: Jason approves the words |
-| A3 | `build-upload-asc.sh`: work from its own checkout, name archives by version and build, never overwrite | run with a stub `xcodebuild` | agent |
-| A4 | `openrouter-balance.sh`: warn when either model id has an expiry date or is gone; existing line and exit codes unchanged | live list, and a fake id | agent |
-| A5 | `older-ios-check.yml`: mark the one known iOS 18.5 failure as expected so green means green; control `v1.9.2` once tagged; an iOS 27.2 launch and voice job on the `xcode-27` runner (the build already uses it) | one green run | agent |
+| A2 | Public repo: true README and description; Jason's phone number out of `docs/SHIP_HANDOFF.md` and `docs/ASC_FINAL_SUBMISSION_CHECKLIST.md` | grep on `main` and the work branch | phone number: done 12-29 on `main` and the work branch, it stays in git history and old branches. his name and email stay (the public support page shows them). README and description: Jason approves the words, then the same one-file commit on the work branch and on `main` (the public front page) from a temporary worktree, no merge |
+| A3 | `build-upload-asc.sh`: archive, export and upload in `~/Library/Caches/RoastMate-build/release-<version>-b<build>/`, then copy the archive to `build/<scheme>-v<version>-b<build>.xcarchive`. Stop if that name exists or tracked files are modified | run with a stub `xcodebuild` | agent |
+| A4 | `openrouter-balance.sh`: one extra line per model id (OK, EXPIRES date, MISSING), also when the preview fails; existing line and exit codes unchanged. Step 3 of the `roastmate-openrouter-balance` task gets one line: report and notify on EXPIRES or MISSING | live list, and a fake id | agent |
+| A5 | `older-ios-check.yml`: `XCTExpectFailure` below iOS 26 for `testCatchesBareTwoCharChineseName` (`ShareCardTests`), and delete the `unit-18.5-live` job (a tag can't get the mark, so it stays red). Paywall control: `v1.9.2`, or `96e2357` until tagged. Add iOS 27.2 on the `xcode-27` runner: launch job from `ios27-check-from-87608f1.yml`, voice job from `ios27-voice-check-from-96af5e2.yml` (both in the evidence folder; the voice job there reads an old run's products, point it at this build) | one green run | agent |
 | A6 | California and Utah facts corrected in `docs/evidence/2026-12-23-maintenance/README.md` | read back | agent |
 
-### Step B. Binary 1.9.3, iOS and macOS (about 14 h)
+### Step B. Binary 1.9.3, iOS and macOS
 **Two rules.** (1) `RoastMateTests` compiles `Shared/` only, so every rule that needs a test is a pure
 function in `Shared/`; the view models only call it. (2) `RoastMate/Sources/Features/Voice/` is frozen,
 except the one guard in B7. It can't be tested here without a device, and it is what got 1.9.2 rejected.
 
 | # | what | done when |
 |---|---|---|
-| B1 | **True iCloud words** in `onboarding.privacy.body`, `settings.about_ai.body`, `account.sign_in.footer` (4 languages) and the reviewer notes. Fix the old mode names in the same strings (「體面」 → 「得體」) | a `StoreCopyTests` check bans the sync claim |
-| B2 | **Tiles lead to a real answer.** Scenario: its own intensity only with Apple's model, else Vent. Sample with a Pro style, free user: keep the user's current free style, else the default, and don't print the Pro style's name on that tile. This takes back the 1.8.0 paywall hand-off for samples only; locked chips keep it. The three tools stay on Sharp: the Worker gets no tool name, so Vent there would write a rant instead of a translation | tests over every scenario and sample × tier × model; both `PaywallFlowUITests` moved to a locked chip with typed text |
-| B3 | **Chip order** Sharp, Vent, Composed, Savage, Feral: one `Intensity.displayOrder`, `allCases` untouched | screenshot at 375 pt (340 of 343 pt used); `DeviceHonestyUITests` still finds Feral |
+| B1 | **True iCloud words** in `onboarding.privacy.body`, `settings.about_ai.body`, `account.sign_in.footer` (4 languages) and the reviewer notes. The first two strings and the reviewer notes also promise an example rewrite without Apple's model; B5 removes it, so say it isn't offered there. Old mode names, only in `settings.about_ai.body`: en Calm → Composed, zh-Hant 體面 → 得體, ja 冷静 / 鋭利 → 穏やか / 鋭い (zh-Hans 体面 is current) | a `StoreCopyTests` check bans the sync claim |
+| B2 | **Tiles lead to a real answer.** Scenario: its own intensity only with Apple's model, else Vent. Sample with a Pro style, free user: keep the user's current free style, else the default, and don't print the Pro style's name on that tile. This takes back the 1.8.0 paywall hand-off for samples only; locked chips keep it. The three tools stay on Sharp: the Worker gets no tool name, so Vent there would write a rant instead of a translation | tests over every scenario and sample × tier × model; both `PaywallFlowUITests` open the paywall from a locked chip that is on screen (Savage). The purchase test then checks that the chip is selected and drops its "generation ran" check: a chip tap never sets `runAfterPurchase`, and that is right |
+| B3 | **Chip order** Sharp, Vent, Composed, Savage, Feral: one `Intensity.displayOrder`, `allCases` untouched | screenshot at 375 pt (340 of 343 pt used); `DeviceHonestyUITests` drags the row by coordinates, as `ScreenshotTests.selectVent` does: Sharp now leaves the screen before Feral appears |
 | B4 | "Composing…" (`generator.loading`) while loading instead of "Generate again" | UI test accepts it |
-| B5 | **Rewrite, in all three code paths** (`RoastGeneratorViewModel`, `FeatureGenerator`, `RewriteCoordinator`). Curated result: save nothing, show `rewrite.fallback.unavailable`, never the "curated" banner. No model: no button, one true line instead of "tap below". With the model: the button stays and adds one more reply; a second tap while one runs is ignored in the coordinator; `ThreadService` takes the newest reply | three `RewriteCoordinatorTests` rewritten to the new rule; `ScreenshotTests` no longer wait for the button |
-| B6 | **Paywall.** While buying or restoring: spinner, plan, credit and Restore rows disabled, close stays enabled. Products missing or failed, per section: Retry, which also re-reads trial eligibility. Restore in Settings reports success, nothing found and failure. Simulator: Start is enabled; crisis check first, then the paywall for free users, then start; no paywall on open | Release build with StoreKit (`ENABLE_TESTABILITY=YES`), `v1.9.2` as control |
-| B7 | **Voice text is added after typed text**, not over it, in both branches. `VoiceVentSheet.finish` runs once, or a double tap would add the text twice | unit test of the joining rule; cloud UI run |
+| B5 | **Rewrite, in all three code paths** (`RoastGeneratorViewModel`, `FeatureGenerator`, `RewriteCoordinator`). Curated result: save nothing, show `rewrite.fallback.unavailable`, never the "curated" banner. No model: no button, one true line instead of "tap below". With the model: the button stays and adds one more reply; a second tap while one runs is ignored in the coordinator; `ThreadService` takes the newest reply. The button is hidden in the views, so drop `hasSendableReply` in `RoastCard`, `HistorySessionDetailView` and `ThreadDetailView`. Reword `rewrite.fallback.unavailable`: it says "vent draft" and also shows under Feral. Date the seeded sample's second round in the past, or its own reply stays the newest for a day | `rewriteAsSendable` gets an `engine:` parameter (default `.shared`), so the three rewritten `RewriteCoordinatorTests` use a fake model, plus one without a model; `ScreenshotTests` no longer wait for the button |
+| B6 | **Paywall.** While buying or restoring: spinner, plan, credit and Restore rows disabled, close stays enabled. Products missing or failed, per section: Retry, which also re-reads trial eligibility. Load state and busy flag live in `StoreService`, so closing and reopening the sheet keeps rows disabled. Restore in Settings reports success, nothing found and failure; `PurchaseNotice.forRestore` stays as it is (nil on success is pinned by a test), Settings shows the existing success text itself. Simulator: Start is enabled; the Pro check moves into `startArgument`, after its crisis guard, because the grey button is the only gate today; no paywall on open | Release build with StoreKit (`ENABLE_TESTABILITY=YES`), `v1.9.2` as control (`96e2357` until tagged) |
+| B7 | **Voice text is added after text the user typed and has not had answered.** If the editor holds the last answered text, the text being answered or an untouched tile, voice replaces it as today. `VoiceVentSheet.finish` runs once, or a double tap would add the text twice | unit tests for those four cases; cloud UI run |
 | B8 | Cloud consent sheet scrolls, buttons pinned. On a small iPhone its disclosure lines are cut today. macOS needs its own frame or the sheet collapses | SE-size shots in en and ja; one Mac window |
 | B9 | Small: no number in "17 samples"; gallery in the user's language first; the tools' and the Mac menu bar's canned banner says why; onboarding page 3 no longer says names are stripped automatically; `-uitest` clears the under-18 block only in Debug | string tests |
-| B10 | Store, with this version only: descriptive tail on the zh-Hant and ja names (a phrase, not a word list); six false or risky screenshots deleted by hand or one-off API call, never `asc_product_page.py screenshots --apply` | Jason approves names and deletions |
+| B10 | Store, with this version only: descriptive tail on the zh-Hant and ja names (a phrase, not a word list); six false or risky screenshots deleted (zh-Hans Mac Feral; both Mac Settings; iPhone shot 04 in en, zh-Hant, ja) by hand or one-off API call, never `asc_product_page.py screenshots --apply` | Jason approves names and deletions |
 
 **Try, then decide in the first hour:** `cloudKitDatabase: .none` in `SharedModelContainer`, so the app stops
-attempting a sync it doesn't have. Only if a copy of a real 1.9.1 store opens with every row and takes a
-write. Otherwise leave it: a store that opens read-only would be far worse than a failed sync.
+attempting a sync it doesn't have. Only if a copy of a real 1.9.1 store (with its `-wal` and `-shm`
+files) opens with every row, takes a write and shows it after a reopen, on this Mac and on the iOS 18.5 runner. The
+fallback container needs it too. Otherwise leave it: a store that opens read-only would be far worse than a failed sync.
 
 **Cut order if it grows:** B8, the "one more reply" part of B5, B9, the name part of B10. B1, B2, B3 and the
 first half of B5 are the reason for the release.
@@ -81,7 +86,8 @@ first half of B5 are the reason for the release.
   signed macOS build by hand. `preflight.sh` needs 30 GB free; without that the GitHub check replaces its
   simulator part, and the record says so.
 - Independent review of the diff before the build.
-- All words on one page (web, README, app strings, names, What's New), so Jason approves once.
+- All words on one page (web, README, GitHub description, app strings, names, What's New, the six deletions), so
+  Jason approves once. Set the promotional text again on both versions, copied from 1.9.2: it is not inherited.
 - **Submit by 01-22** on both platforms, release after approval. If 1.9.2 is not live by 01-15, this date
   moves with it. If it can't be submitted by 01-29, stop and wait for the 02-04 read. Last sensible iOS
   upload is 03-31: from April Apple requires iPhone Duo screenshots.
@@ -127,3 +133,9 @@ first half of B5 are the reason for the release.
 | Cut the consent sheet fix | both, if short of time | first in the cut order. It stays because the lines that get cut off are the disclosure |
 | No iOS 27.2 runner in the workflow | Carbon | rejected: its build job already runs on `xcode-27` |
 | Remove `-uitest` from Release | Carbon | reduced to one line in B9; the Release UI tests need the argument |
+
+## 8. What the two fresh readers changed
+One started from the prompt as a new session, one tried to prove Step B wrong against the code. All 29 findings were
+accepted, most as wording. The ones that would have hurt: B1 and B5 together would have shipped a new false sentence;
+the paywall test could not pass the way draft 2 moved it; joined voice text would have dragged along text already
+answered; removing the grey button would have given the simulator away; nobody was watching the 1.9.2 review.

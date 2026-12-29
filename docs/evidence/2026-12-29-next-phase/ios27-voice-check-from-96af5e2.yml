@@ -1,0 +1,76 @@
+# Temporary: looks for the launch crash App Review reported for 1.9.2 (32).
+# Voice: the same test on the submitted code and on the fix. Age: proves Apple's age request really ran. Reuses the build of run 51904644494.
+name: Launch on iOS 27
+on:
+  push:
+    branches: ['ci/launch-ios27']
+permissions:
+  contents: read
+  actions: read
+env:
+  BUNDLE: yyh.roastmate.app
+jobs:
+  age:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: iphone-27.2, ios: '27.2', type: iPhone-18-Pro}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: products, run-id: 51904644494, github-token: '${{ github.token }}'}
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_27.3.app
+          tar xzf products.tgz; mkdir -p shots
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['identifier'].endswith('iOS-'+'${{ matrix.ios }}'.replace('.','-'))][0])")
+          U=$(xcrun simctl create l27 com.apple.CoreSimulator.SimDeviceType.${{ matrix.type }} "$RT" || xcrun simctl create l27 "$(xcrun simctl list devicetypes | grep -F '${{ matrix.type }}' | head -1 | sed 's/.*(\(com[^)]*\)).*/\1/')" "$RT")
+          xcrun simctl boot "$U"; for i in $(seq 60); do xcrun simctl spawn "$U" launchctl print system 2>/dev/null | grep -q SpringBoard && break; sleep 5; done; sleep 20
+          alive() { xcrun simctl spawn "$U" launchctl list | grep "UIKitApplication:$BUNDLE" | awk '$1!="-"' | grep -q . && echo "$1: running" || { echo "$1: NOT RUNNING"; touch dead; }; }
+          start() { xcrun simctl launch "$U" "$BUNDLE" -AppleLanguages "(en)" -AppleLocale en_US; sleep 30; alive "$1"; xcrun simctl io "$U" screenshot "shots/$1.png" >/dev/null 2>&1; xcrun simctl spawn "$U" defaults read "$P" 2>/dev/null | grep agegate || true; xcrun simctl terminate "$U" "$BUNDLE"; }
+          xcrun simctl install "$U" Products/Release-iphonesimulator/RoastMate.app
+          G=$(xcrun simctl get_app_container "$U" "$BUNDLE" groups | awk '/group.yyh.roastmate.app/{print $2}'); P="$G/Library/Preferences/group.yyh.roastmate.app"
+          start first
+          xcrun simctl spawn "$U" defaults write "$P" agegate.confirmed_18 -bool true; start confirmed; start confirmed-again
+          xcrun simctl spawn "$U" defaults write "$P" agegate.blocked -bool true; start blocked
+          xcrun simctl spawn "$U" log show --last 8m --style compact --predicate 'eventMessage CONTAINS[c] "AgeRange" OR subsystem CONTAINS[c] "agerange"' > age.log 2>/dev/null || true
+          echo "age log lines: $(wc -l < age.log)"; grep -iE "requestAgeRange|entitlement|storefront" age.log | cut -c1-230 | head -12
+          ls ~/Library/Logs/DiagnosticReports | grep -i roast && { cp ~/Library/Logs/DiagnosticReports/*oast* shots/; touch dead; } || echo "no crash reports"
+          test ! -e dead
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'age-${{ matrix.name }}', path: "shots\nage.log", retention-days: 3}
+  voice:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [submitted, fixed]
+        ios: ['27.2']
+        include:
+          - {ios: '27.2', runner: xcode-27, xcode: '27.3', type: iPhone-18-Pro}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: 'products-${{ matrix.variant }}', run-id: 51911986235, github-token: '${{ github.token }}'}
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode }}.app
+          tar xzf products.tgz
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['identifier'].endswith('iOS-'+'${{ matrix.ios }}'.replace('.','-'))][0])")
+          U=$(xcrun simctl create voice com.apple.CoreSimulator.SimDeviceType.${{ matrix.type }} "$RT")
+          xcrun simctl boot "$U"; for i in $(seq 60); do xcrun simctl spawn "$U" launchctl print system 2>/dev/null | grep -q SpringBoard && break; sleep 5; done; sleep 20
+          code=0
+          for n in 1 2; do
+            xcodebuild test-without-building -xctestrun Products/*.xctestrun -destination "id=$U" \
+              -only-testing:RoastMateUITests/DeviceHonestyUITests/test_voice_survivesPermissionPromptsAndRecording \
+              -resultBundlePath t$n.xcresult > test$n.log 2>&1 || code=$?
+            echo "== pass $n (1 = asks for permission, 2 = already allowed)"
+            grep -E "^Test Case|error:|skipped" test$n.log | sort -u | cut -c1-300 | tail -8
+            xcrun xcresulttool export attachments --path t$n.xcresult --output-path shots$n >/dev/null 2>&1 || true
+          done
+          mkdir -p crash; cp ~/Library/Logs/DiagnosticReports/*oast* crash/ 2>/dev/null || true; ls crash
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'voice-${{ matrix.variant }}-${{ matrix.ios }}', path: "crash\nshots1\nshots2\ntest1.log\ntest2.log", retention-days: 3}

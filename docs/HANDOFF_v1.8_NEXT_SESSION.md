@@ -6,8 +6,8 @@ Taiwan is the target market. Solo developer (Jason). Branch
 `feature/v1.4-track-b` (every release since v1.4 shipped from it; `main` stopped
 in May and is far behind — don't merge or rebase onto it as a side quest).
 
-**Read in this order:**
-1. this file — start at "Update 2026-12-26"
+**Old reading order (history):**
+1. this file
 2. `docs/DEV_PLAN_v1.9_2026-11.md` — **D+ (maintenance mode plus three $0
    store-page items), chosen by Jason on 11-12.** §2 is what you are executing;
    the section "Update 2026-11-12" below gives the order. Background:
@@ -56,7 +56,7 @@ drops earlier phrases; fixed too. Live 1.9.1 has all of these. The reviewer's ow
 
 Jason: 「你直接做吧 你全权负责 你来测试吧 我不测试了」, then 「没问题就直接提交审核」. Submitted 16:04 JST. Record:
 `docs/evidence/2026-12-23-age-signal/README.md` (both 12-25 sections).
-- **Next:** when both are live, tag `v1.9.2` on `b57e1bb` (the commit build 32 was made from), push it, read the age
+- **Next:** when both are live, tag as in "Update 2026-12-26" (`b57e1bb` is the commit build 32 was made from), push it, read the age
   rating back on the live version (18+, the two questions answered No), and close the 01-12 deadline.
 - **If App Review asks where the age check is:** three taps on Next lead to the 18+ page; Apple's sheet needs a US store
   account on iOS/macOS 26+. It is in section 1 of the reviewer notes.
@@ -1225,7 +1225,7 @@ wait for his explicit confirmation of the exact recipient and text,** every time
 ## Keep / never clean up
 
 - iOS 18.5 simulator **runtime** (22F77, ~8.8 GB). Devices on it are disposable:
-  create one for a check, use it by UDID, delete it afterwards.
+  create one for a check, use it by UDID, shut it down and give Jason the delete command.
 - `RoastMate-UITests` simulator (preflight); shared `iPhone 17 Pro` / `iPhone 17 Pro
   Max` (screenshots) — reuse, don't delete, don't shut down another session's.
 - `build/` in this repo (shipped `.xcarchive`s, dSYMs, gitignored release notes that
