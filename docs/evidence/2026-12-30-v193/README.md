@@ -30,6 +30,6 @@ A second review looked only at `db62208` (two reviewers, two verifiers): 4 small
 commit. The trial line now follows whichever price load fills the list; the Argument Simulator test skips a Debug build;
 an example no longer counts as an answer in the sample test, with a positive check of the same match on iOS 18.5; this
 record no longer says the purchase was tested on 27.2. After it: 561 unit tests, both builds and the six paywall tests on
-iOS 27.0 passed again.
+iOS 27.0 passed again, and GitHub run 52566730570 (`0c24981`) passed every job, same coverage as above.
 
 Not covered: a real microphone, a real purchase, a real device.
