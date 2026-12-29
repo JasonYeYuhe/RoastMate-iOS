@@ -1,4 +1,4 @@
-# RoastMate — handoff for the v1.8 wave (start here)
+# RoastMate — handoff for the v1.8 wave (history since 2026-12-29; start in `HANDOFF_v1.9.3_NEXT_SESSION.md`)
 
 You are picking up **RoastMate** (幫你罵 / 帮你骂 / RoastMate AI, `~/Documents/RoastMate`) —
 Swift 6, iOS 18+ / macOS 14+, plus a Cloudflare Worker in `cloud-worker/`.
@@ -30,6 +30,12 @@ in May and is far behind — don't merge or rebase onto it as a side quest).
 own docs that were false when checked; the 10-27 review of this plan found more
 (plan §9). A claim about code is not true until you open the file; a claim about
 production is not true until you measure it.
+
+## Update 2026-12-29 — the next phase is 1.9.3; start in `docs/HANDOFF_v1.9.3_NEXT_SESSION.md`
+
+This file is now history plus the record of the 2027-02-04 read. **Keep its path, the "Update 2026-11-15" section and a line
+starting with `## Update`:** the scheduled task `roastmate-final-read-0131` edits it. On 02-04 it must be clean and pushed.
+Still valid below: "Hazards", "Keep / never clean up", "Owner decisions already made".
 
 ## Update 2026-12-26 — iOS 1.9.2 (32) REJECTED for a crash; build 33 fixes the voice crashes and is RESUBMITTED; macOS (32) still in review
 

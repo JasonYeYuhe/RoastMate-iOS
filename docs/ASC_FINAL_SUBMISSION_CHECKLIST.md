@@ -119,7 +119,7 @@ Privacy Policy: https://jasonyeyuhe.github.io/RoastMate/privacy.html
 (updated to describe the Cloud Vent path and the user-controllable
 toggle).
 
-Contact for review: Yuhe Ye · +81 080 3526 7088 ·
+Contact for review: Yuhe Ye · (phone: in App Store Connect) ·
 yyyyy.yeyuhe@icloud.com
 ```
 

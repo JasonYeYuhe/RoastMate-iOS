@@ -1,21 +1,16 @@
 # RoastMate — project rules for Claude sessions
 
 Read these first, in order:
-1. `docs/HANDOFF_v1.8_NEXT_SESSION.md`: current state, the plan being executed,
-   what is Jason's.
-2. `docs/DEV_PLAN_PRO_QUALITY_2_2026-12.md`: binary 1.9.1, the second round of
-   paid-feature quality. Chosen 2026-12-01. Scope P1 (3 versions) → P3 (rewrite
-   retry) → P2 (Q4 simulator code; Jason overrode the two-failure rule for it) →
-   P4 + P5 (cloud names, en strong word; one shared deploy). Release after
-   approval; submit 12-11.
-3. `docs/DEV_PLAN_PRO_QUALITY_2026-11.md`: binary 1.9.0, now live. Its bench, §2
-   measurement rules and §7 guardrails carry over.
-4. `docs/DEV_PLAN_v1.9_2026-11.md`: D+ maintenance. Its maintenance duties still
-   apply.
-5. `docs/DEV_PLAN_v1.8_2026-11.md`: it still governs the 01-31 payer read.
+1. `docs/HANDOFF_v1.9.3_NEXT_SESSION.md`: current state, first steps, what is Jason's.
+2. `docs/DEV_PLAN_v1.9.3_2027-01.md`: the plan being executed. Binary 1.9.3, a first
+   session that works and true words. Chosen by Jason 2026-12-29.
 
-Verify their claims before acting on them. The v1.7 handoff and plan are history,
-except the sections the v1.8 handoff names.
+Only when you need them: `docs/HANDOFF_v1.8_NEXT_SESSION.md` ("Hazards" and the older
+record; the 2027-02-04 task edits this file, so keep its path),
+`docs/DEV_PLAN_v1.8_2026-11.md` §2.1 and §2.3 (the 02-04 payer read), and
+`docs/DEV_PLAN_v1.9_2026-11.md` (maintenance duties).
+
+Verify their claims before acting on them. Everything older is history.
 
 ## Keep / never clean up
 
@@ -23,8 +18,8 @@ except the sections the v1.8 handoff names.
   target is iOS 18.** It is the only way on this Mac to test a device with no
   Apple on-device model (curated output, cloud-only Vent). It is used rarely, so
   it looks idle — do not delete it in a disk cleanup. Devices on it are
-  disposable: create one when needed and delete it after (recipe in the handoff,
-  "DEBUG builds are always Pro" section). Decided by Jason 2026-09-30.
+  disposable: create one when needed (recipe in the v1.8 handoff, "DEBUG builds are
+  always Pro" section); Jason deletes it after. Decided by Jason 2026-09-30.
 - `RoastMate-UITests` simulator — the isolated device `scripts/preflight.sh` uses.
 - `build/` in this repo — `scripts/build-upload-asc.sh` writes the shipped
   `.xcarchive`s there (dSYMs), and the gitignored `build/v*-release-notes*.md`
