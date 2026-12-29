@@ -97,17 +97,16 @@ struct PaywallView: View {
         // double-counting and keeps the source attribution accurate.
         .task {
             installSettlerIfNeeded()
-            await loadPlans()
+            await store.loadProducts()
             await store.settleConsumables()
         }
-    }
-
-    private func loadPlans() async {
-        await store.loadProducts()
-        for product in store.products {
-            guard let subscription = product.subscription,
-                  subscription.introductoryOffer?.paymentMode == .freeTrial else { continue }
-            trialEligible[product.id] = await subscription.isEligibleForIntroOffer
+        // Whichever load fills the list, a late one or a retry included.
+        .task(id: store.products.map(\.id)) {
+            for product in store.products {
+                guard let subscription = product.subscription,
+                      subscription.introductoryOffer?.paymentMode == .freeTrial else { continue }
+                trialEligible[product.id] = await subscription.isEligibleForIntroOffer
+            }
         }
     }
 
@@ -449,7 +448,7 @@ struct PaywallView: View {
     private var loadingRow: some View {
         if store.productLoadEnded {
             Button {
-                Task { await loadPlans() }
+                Task { await store.loadProducts() }
             } label: {
                 Label("paywall.load_failed", systemImage: "arrow.clockwise")
                     .font(.callout)

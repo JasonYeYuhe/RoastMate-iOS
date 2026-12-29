@@ -25,7 +25,7 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
    cleanup). **Rejected:** read the reason in the browser and follow Step 0. **Waiting:** add the daily read-only
    watch from Step 0, then go on.
 2. Do Step A. Put every public word on one page, gitignored `build/v1.9.3-words-to-approve.md`: website, README,
-   GitHub description, app strings, names, What's New, and the six screenshots to delete (B10). Send it to Jason once.
+   GitHub description, app strings, names, What's New, and the seven screenshots to delete (B10). Send it to Jason once.
 3. Write Step B in the plan's order. Build and test at any time; **submit nothing before 1.9.2 is live on both.**
 
 ## Tools that work

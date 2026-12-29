@@ -133,6 +133,10 @@ final class PaywallFlowUITests: XCTestCase {
         var tries = 0
         while !consent.exists && !copy.exists && tries < 60 { sleep(1); tries += 1 }
         XCTAssertTrue(consent.exists || copy.exists, "neither the consent sheet nor an answer")
+        // The banner reads as one label, so match its start.
+        let canned = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Curated example")).firstMatch
+        XCTAssertFalse(canned.exists, "a canned example is not an answer")
         XCTAssertFalse(app.buttons["Continue with free"].exists, "no paywall")
     }
 
@@ -167,6 +171,9 @@ final class PaywallFlowUITests: XCTestCase {
     /// (the button used to be grey), and a line that may be more than venting
     /// leaves the help line on the screen. Needs Apple's on-device model.
     func test_argumentSimulator_startOpensPaywall_andHelpStays() throws {
+        #if DEBUG
+        throw XCTSkip("Debug is always Pro. Run with -configuration Release.")
+        #endif
         let app = launchEnglish()
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 15))

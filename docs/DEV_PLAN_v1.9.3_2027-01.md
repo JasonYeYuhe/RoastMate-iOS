@@ -90,7 +90,7 @@ first half of B5 are the reason for the release.
   signed macOS build by hand. `preflight.sh` needs 30 GB free; without that the GitHub check replaces its
   simulator part, and the record says so.
 - Independent review of the diff before the build.
-- All words on one page (web, README, GitHub description, app strings, names, What's New, the six deletions), so
+- All words on one page (web, README, GitHub description, app strings, names, What's New, the seven deletions), so
   Jason approves once. Set the promotional text again on both versions, copied from 1.9.2: it is not inherited.
 - **Submit by 01-22** on both platforms, release after approval. If 1.9.2 is not live by 01-15, this date
   moves with it. If it can't be submitted by 01-29, stop and wait for the 02-04 read. Last sensible iOS

@@ -122,6 +122,8 @@ final class DeviceHonestyUITests: XCTestCase {
     /// on screen. Whether a line is cut short shows only in the screenshots:
     /// look at them. Nothing is sent.
     func test_smallPhone_ventInReach_consentReadable() throws {
+        // With Apple's model the sample is answered on the device: no sheet.
+        if #available(iOS 26, *) { throw XCTSkip("needs a device without Apple's model; run it on iOS 18.5") }
         for (lang, locale, sample, allowText, lastLine) in [
             ("en", "en_US", "sample.sample_02", "Allow Cloud AI", "You can change this anytime in Settings."),
             ("ja", "ja_JP", "sample.sample_01", "クラウドAIを許可", "設定でいつでも変更できます。"),
@@ -148,6 +150,15 @@ final class DeviceHonestyUITests: XCTestCase {
             attach(app, "B8-consent-end-\(lang)")
             XCTAssertLessThanOrEqual(last.frame.maxY, allow.frame.minY, "\(lang): the last line stays hidden")
             XCTAssertLessThanOrEqual(allow.frame.maxY, window.maxY, "\(lang): the button is cut off")
+            if lang == "en" {
+                // Declining shows a marked example. `PaywallFlowUITests` relies on
+                // this same match to tell an example from an answer.
+                app.buttons["Don't allow"].tap()
+                let canned = app.descendants(matching: .any)
+                    .matching(NSPredicate(format: "label BEGINSWITH %@", "Curated example")).firstMatch
+                XCTAssertTrue(canned.waitForExistence(timeout: 15), "the example is not marked")
+                attach(app, "B8-declined-en")
+            }
             app.terminate()
         }
     }
