@@ -23,7 +23,7 @@ App Store Connect (filled + saved by Claude via browser):
   text with the full cloud-accurate description.
 - **App Review Notes** — full reviewer brief (two AI paths, how to
   disable cloud, how vent-draft framing works, safety, contact).
-- **Contact Information** — Yuhe Ye / +81 08035267088 /
+- **Contact Information** — Yuhe Ye / (phone: in App Store Connect) /
   yyyyy.yeyuhe@icloud.com.
 - **Sign-in required** — UNCHECKED (app works without sign-in; this
   was checked-with-no-credentials, which would have blocked review).
