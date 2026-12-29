@@ -1,0 +1,17 @@
+name: PadUI
+options: {deploymentTarget: {iOS: "18.0"}}
+settings: {base: {DEVELOPMENT_TEAM: KHMK6Q3L3K, CODE_SIGN_STYLE: Automatic, SWIFT_VERSION: "5.0"}}
+targets:
+  PadHost:
+    type: application
+    platform: iOS
+    sources: [Host]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: yyh.padprobe.host, GENERATE_INFOPLIST_FILE: YES}}
+  PadUI:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UI]
+    dependencies: [{target: PadHost}]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: yyh.padprobe.ui, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: PadHost}}
+schemes:
+  PadUI: {build: {targets: {PadHost: all, PadUI: all}}, test: {targets: [PadUI]}}
