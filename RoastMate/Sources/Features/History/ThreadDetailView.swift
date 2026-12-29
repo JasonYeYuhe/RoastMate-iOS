@@ -25,6 +25,8 @@ struct ThreadDetailView: View {
     /// instance has its own independent loading state.
     @State private var rewritingDraftId: UUID?
     @State private var rewriteError: String?
+    /// The draft the message is about; it shows right under that draft.
+    @State private var rewriteErrorDraftId: UUID?
 
     private var orderedSessions: [RoastSession] {
         (thread.sessions ?? []).sorted { $0.createdAt < $1.createdAt }
@@ -52,13 +54,6 @@ struct ThreadDetailView: View {
 
                 ForEach(Array(orderedSessions.enumerated()), id: \.element.id) { index, session in
                     roundCard(session: session, roundNumber: index + 1)
-                }
-
-                if let rewriteError {
-                    Text(rewriteError)
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                        .padding(.horizontal, 4)
                 }
 
                 continueButton
@@ -195,6 +190,12 @@ struct ThreadDetailView: View {
                     hasSendableReply: sendableReplyExists(for: result, in: orderedResults),
                     onRewrite: { triggerRewrite(draft: result, in: session) }
                 )
+                if let rewriteError, rewriteErrorDraftId == result.id {
+                    Text(rewriteError)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .padding(.horizontal, 4)
+                }
             }
         }
         .padding(.vertical, 6)
@@ -213,6 +214,7 @@ struct ThreadDetailView: View {
                 }
             } catch {
                 rewriteError = error.localizedDescription
+                rewriteErrorDraftId = draft.id
                 Haptics.play(.error)
             }
         }

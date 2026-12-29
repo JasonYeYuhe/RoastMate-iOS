@@ -52,9 +52,10 @@ enum VoiceVentGate: Sendable, Equatable {
 }
 
 enum VoiceTranscript {
-    /// What the vent box holds after a voice vent. Text still waiting for an
-    /// answer is kept and the spoken words follow it; otherwise they replace it.
-    static func joined(existing: String, spoken: String, existingIsPending: Bool) -> String {
-        existingIsPending && !existing.isEmpty ? existing + "\n" + spoken : spoken
+    /// What the vent box holds after a voice vent. The spoken words replace
+    /// `settled` text (answered, being answered, or an untouched tile) and
+    /// follow anything else the user wrote.
+    static func joined(existing: String, settled: String?, spoken: String) -> String {
+        existing.isEmpty || existing == settled ? spoken : existing + "\n" + spoken
     }
 }

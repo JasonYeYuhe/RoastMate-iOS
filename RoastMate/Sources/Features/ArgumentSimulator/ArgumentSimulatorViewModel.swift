@@ -54,9 +54,11 @@ final class ArgumentSimulatorViewModel {
     func startArgument(context: ModelContext, locale: Locale) async {
         let setupText = setup.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !setupText.isEmpty else { return }
+        crisisBanner = false
         guard !routeToCrisis(setupText) else { return }
-        // The only Pro check for this tool, and after the crisis check: someone
-        // in danger must not get a paywall.
+        // The only Pro check for this tool, and after the crisis check: a hard
+        // signal gets the help page, never a paywall. A soft one still gets the
+        // paywall, with the help line on the screen behind it.
         guard StoreService.shared.isPro else {
             EventLedger.shared.recordPaywallImpression(source: .proTap)
             showPaywall = true

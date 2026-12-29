@@ -12,7 +12,7 @@ enum RewriteCoordinator {
     /// saved: a curated line never read the draft, and a saved reply can be
     /// shared.
     struct NothingWritten: LocalizedError {
-        var errorDescription: String? { String(localized: "rewrite.fallback.unavailable") }
+        var errorDescription: String? { AppLocalization.string("rewrite.fallback.unavailable") }
     }
 
     /// Drafts being rewritten right now, on any screen.

@@ -78,6 +78,10 @@ attempting a sync it doesn't have. Only if a copy of a real 1.9.1 store (with it
 files) opens with every row, takes a write and shows it after a reopen, on this Mac and on the iOS 18.5 runner. The
 fallback container needs it too. Otherwise leave it: a store that opens read-only would be far worse than a failed sync.
 
+**Done 2026-12-30** (evidence: `docs/evidence/2026-12-30-v193/`). `.none` passed the store test on this Mac and on iOS 18.5
+and 26.2, so it is in. Two differences from the table: `hasSendableReply` stays, because the button says "Rewrite again"
+once a reply exists; B10 deletes seven screenshots, not six (iPhone shot 04 in zh-Hans makes the iCloud claim too).
+
 **Cut order if it grows:** B8, the "one more reply" part of B5, B9, the name part of B10. B1, B2, B3 and the
 first half of B5 are the reason for the release.
 

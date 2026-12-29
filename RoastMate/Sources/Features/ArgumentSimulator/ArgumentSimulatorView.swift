@@ -64,6 +64,7 @@ struct ArgumentSimulatorView: View {
     private var setupView: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                if viewModel.crisisBanner { CrisisBanner() }
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "person.2.wave.2")
                         .font(.title2)

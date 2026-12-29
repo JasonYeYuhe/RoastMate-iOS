@@ -16,6 +16,8 @@ struct HistorySessionDetailView: View {
 
     @State private var rewritingDraftId: UUID?
     @State private var rewriteError: String?
+    /// The draft the message is about; it shows right under that draft.
+    @State private var rewriteErrorDraftId: UUID?
 
     private var orderedResults: [GeneratedRoast] {
         (session.results ?? []).sorted { $0.generatedAt < $1.generatedAt }
@@ -36,13 +38,12 @@ struct HistorySessionDetailView: View {
                         hasSendableReply: hasSendableReply(for: result),
                         onRewrite: { triggerRewrite(draft: result) }
                     )
-                }
-
-                if let rewriteError {
-                    Text(rewriteError)
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                        .padding(.horizontal, 4)
+                    if let rewriteError, rewriteErrorDraftId == result.id {
+                        Text(rewriteError)
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                            .padding(.horizontal, 4)
+                    }
                 }
 
                 Button(action: onContinue) {
@@ -78,6 +79,7 @@ struct HistorySessionDetailView: View {
                 }
             } catch {
                 rewriteError = error.localizedDescription
+                rewriteErrorDraftId = draft.id
                 Haptics.play(.error)
             }
         }

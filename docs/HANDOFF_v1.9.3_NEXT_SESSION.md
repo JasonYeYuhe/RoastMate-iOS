@@ -4,6 +4,12 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 `cloud-worker/`. Solo developer (Jason), main market Taiwan. Work stays in this checkout on
 `feature/v1.4-track-b`; `main` is far behind, don't merge it. The plan: `docs/DEV_PLAN_v1.9.3_2027-01.md`.
 
+## Progress, 2026-12-30
+- Step A3 to A6 and Step B are written, tested, independently reviewed and pushed: `docs/evidence/2026-12-30-v193/README.md`.
+- The daily watch `roastmate-192-review-watch` exists (read-only, log `review-192-log.tsv`).
+- Open: Jason's yes to the words page (`build/v1.9.3-words-to-approve.md`); then A1, A2 and the texts of B10. Then Step C,
+  only after 1.9.2 is live on both.
+
 ## State on 2026-12-29
 | | |
 |---|---|
@@ -25,10 +31,10 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 ## Tools that work
 | what | how |
 |---|---|
-| All unit tests, no simulator | `scripts/mac-unit-tests.sh`, about 15 s; 554 tests, one known failure it accepts |
+| All unit tests, no simulator | `scripts/mac-unit-tests.sh`, about 15 s; 561 tests, one known failure it accepts |
 | Older iOS on GitHub's Macs | edit the "last run for" line in `.github/workflows/older-ios-check.yml` and push; it runs only when that file changes |
 | App Store Connect | `scripts/asc_analytics.py` (`token()`, `get()`, `BASE`), `asc_bind_version.py`, `asc_submit_review.py`; app id 6769317103, always explicit |
-| Build and upload | `scripts/build-upload-asc.sh`. Do A3 first: today it works inside `~/Documents` and overwrites `build/RoastMate.xcarchive` and `RoastMateMac.xcarchive`; named copies of 1.9.2 exist (`-v192-b32`, `-v192-b33`) |
+| Build and upload | `scripts/build-upload-asc.sh`. Works outside `~/Documents`, keeps a named copy of the archive in `build/` and never overwrites one (A3, done) |
 | Resubmit a rejected version | PATCH the version's build → `reviewSubmissionItems/{id}` `resolved:true` → `reviewSubmissions/{id}` `submitted:true` |
 | Voice on a real device | `docs/evidence/2026-12-26-voice-crash/device-test/voice.sh`; ask Jason every time |
 | Push when SSH hangs | `git -c credential.helper= -c credential.helper='!gh auth git-credential' push https://github.com/JasonYeYuhe/RoastMate-iOS.git feature/v1.4-track-b` |
@@ -47,7 +53,7 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 - More: "Hazards" in `docs/HANDOFF_v1.8_NEXT_SESSION.md`.
 
 ## Runs by itself
-Monday balance and readout tasks (read-only). Nothing watches the 1.9.2 review until you add that task; the final payer read on 2027-02-04. It needs
+Monday balance and readout tasks (read-only). The daily 1.9.2 review watch, which switches itself off when both are live. The final payer read on 2027-02-04. It needs
 `docs/HANDOFF_v1.8_NEXT_SESSION.md` clean and everything pushed.
 
 ## Jason's

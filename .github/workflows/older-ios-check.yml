@@ -4,7 +4,7 @@
 # Runs only when this file changes: `main` has no `.github/`, so GitHub offers
 # no manual start. To run it again for other code, `gh run rerun <id>` (same
 # commit) or edit the line below and push.
-# last run for: 1.9.3 first full draft (run 52544437171 is 1.9.2, to compare with)
+# last run for: 1.9.3 after the first review (run 52544437171 is 1.9.2, to compare with; its paywall-18.5 failure is the late simulator)
 name: Older iOS check
 
 on:

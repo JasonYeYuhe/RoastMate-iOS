@@ -85,7 +85,18 @@ final class StoreService {
         // Its own task: closing the paywall must not cancel it.
         let task = Task { await fetchProducts() }
         productLoad = task
+        // A stalled request must not keep Retry away. Its late answer still counts.
+        let limit = Task {
+            try? await Task.sleep(for: .seconds(15))
+            endProductLoad(task)
+        }
         await task.value
+        limit.cancel()
+        endProductLoad(task)
+    }
+
+    private func endProductLoad(_ task: Task<Void, Never>) {
+        guard productLoad == task else { return }
         productLoad = nil
         productLoadEnded = true
     }

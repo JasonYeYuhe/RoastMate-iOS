@@ -55,10 +55,15 @@ final class VoiceVentTests: XCTestCase {
     }
 
     func testSpokenWordsFollowTextThatIsStillWaiting() {
-        XCTAssertEqual(VoiceTranscript.joined(existing: "He did it again.", spoken: "And then he lied.", existingIsPending: true),
+        // Typed, nothing answered yet.
+        XCTAssertEqual(VoiceTranscript.joined(existing: "He did it again.", settled: nil, spoken: "And then he lied."),
                        "He did it again.\nAnd then he lied.")
-        XCTAssertEqual(VoiceTranscript.joined(existing: "Old story.", spoken: "New story.", existingIsPending: false), "New story.")
-        XCTAssertEqual(VoiceTranscript.joined(existing: "", spoken: "New story.", existingIsPending: true), "New story.")
+        // Typed over a tile or an answered text.
+        XCTAssertEqual(VoiceTranscript.joined(existing: "Old story, and more.", settled: "Old story.", spoken: "New."),
+                       "Old story, and more.\nNew.")
+        // Answered, being answered, or an untouched tile.
+        XCTAssertEqual(VoiceTranscript.joined(existing: "Old story.", settled: "Old story.", spoken: "New story."), "New story.")
+        XCTAssertEqual(VoiceTranscript.joined(existing: "", settled: nil, spoken: "New story."), "New story.")
     }
 
     // MARK: - Voice input inherits the safety net (parity with typed)

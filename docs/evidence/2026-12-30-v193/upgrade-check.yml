@@ -1,0 +1,51 @@
+# One-off, on a temporary branch: 1.9.2 installed, then 1.9.3 over it. The
+# store must stay where it is, keep every row and still take a write.
+name: Upgrade check
+on:
+  push:
+    branches: ['ci/upgrade-193']
+permissions:
+  contents: read
+  actions: read
+env:
+  BUNDLE: yyh.roastmate.app
+  OLD_RUN: '52544437171'
+  NEW_RUN: '52548548238'
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  upgrade:
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ['18.5', '26.2']
+    steps:
+      - name: Upgrade
+        run: |
+          for r in old:$OLD_RUN new:$NEW_RUN; do
+            gh run download "${r#*:}" --repo "$GITHUB_REPOSITORY" -n products -D "${r%%:*}"
+            tar -C "${r%%:*}" -xzf "${r%%:*}/products.tgz"
+          done
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['version']=='${{ matrix.ios }}'][0])")
+          U=$(xcrun simctl create older com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro "$RT")
+          xcrun simctl bootstatus "$U" -b | tail -1
+          run() { xcrun simctl install "$U" "$1/Products/Release-iphonesimulator/RoastMate.app"; xcrun simctl launch "$U" "$BUNDLE" -uitest -AppleLanguages "(en)" -AppleLocale en_US; sleep 30; xcrun simctl spawn "$U" launchctl list | grep -q "UIKitApplication:$BUNDLE" && echo "$1: running" || { echo "$1: NOT RUNNING"; touch dead; }; xcrun simctl io "$U" screenshot "$1.png" >/dev/null 2>&1; xcrun simctl terminate "$U" "$BUNDLE"; sleep 2; }
+          stores() { find "$(xcrun simctl get_app_container "$U" "$BUNDLE" groups | awk '/group.yyh.roastmate.app/{print $2}')" "$(xcrun simctl get_app_container "$U" "$BUNDLE" data)" -name '*.store' | sort; }
+          rows() { for t in ZROASTSESSION ZGENERATEDROAST ZUSERSETTINGS ZCREDITLEDGERENTRY ZSITUATIONTHREAD; do echo "$t $(sqlite3 "$1" "select count(*) from $t")"; done; echo "text $(sqlite3 "$1" 'select total(length(ZSITUATION)) from ZROASTSESSION')"; }
+          run old; stores | tee old.paths; ST=$(head -1 old.paths); rows "$ST" | tee old.rows
+          # Set by hand to what the next launch has to change back: proves the write.
+          sqlite3 "$ST" "update ZUSERSETTINGS set ZHASSEENONBOARDING=0"; sqlite3 "$ST" "select 'before', ZHASSEENONBOARDING from ZUSERSETTINGS"
+          run new; stores | tee new.paths; ST=$(head -1 new.paths); rows "$ST" | tee new.rows
+          sqlite3 "$ST" "select 'after', ZHASSEENONBOARDING from ZUSERSETTINGS; pragma integrity_check"
+          test "$(wc -l < new.paths)" = "$(wc -l < old.paths)" && test "${ST##*/Library/}" = "$(sed 's|.*/Library/||' old.paths | head -1)" || { echo "store moved"; touch dead; }
+          diff old.rows new.rows || touch dead
+          test "$(sqlite3 "$ST" 'select min(ZHASSEENONBOARDING) from ZUSERSETTINGS')" = 1 || { echo "no write"; touch dead; }
+          ls ~/Library/Logs/DiagnosticReports | grep -i roastmate && touch dead || echo "no crash reports"
+          test ! -e dead
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upgrade-${{ matrix.ios }}
+          path: '*.png'
+          retention-days: 3

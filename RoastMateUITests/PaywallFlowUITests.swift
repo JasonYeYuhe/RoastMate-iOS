@@ -81,7 +81,12 @@ final class PaywallFlowUITests: XCTestCase {
         app.terminate()
         app = launchEnglish()
         if tapSavage(app) { return app }
+        #if DEBUG
         throw XCTSkip("No paywall: this is a Debug build (always Pro). Run with -configuration Release.")
+        #else
+        XCTFail("The locked chip did not open the paywall")
+        return app
+        #endif
     }
 
     func test_lockedChip_opensPaywall_yearlyFirst_trialShown_purchaseHandsOff() throws {
@@ -89,7 +94,7 @@ final class PaywallFlowUITests: XCTestCase {
 
         let yearlyRow = element(app, "paywall.plan.\(yearly)")
         let monthlyRow = element(app, "paywall.plan.\(monthly)")
-        XCTAssertTrue(monthlyRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(monthlyRow.waitForExistence(timeout: 20))
         XCTAssertLessThan(yearlyRow.frame.minY, monthlyRow.frame.minY, "yearly is listed first")
 
         let trial = element(app, "paywall.trial")
@@ -98,8 +103,8 @@ final class PaywallFlowUITests: XCTestCase {
 
         yearlyRow.tap()
         let done = app.alerts.buttons["Got it"]
-        // iOS 18 simulators start any app's purchase one to four minutes late.
-        var wait: TimeInterval = 300
+        // iOS 18 simulators start any app's purchase up to five minutes late.
+        var wait: TimeInterval = 480
         if #available(iOS 26, *) { wait = 20 }
         XCTAssertTrue(done.waitForExistence(timeout: wait), "the success alert after the purchase")
         done.tap()
@@ -122,8 +127,12 @@ final class PaywallFlowUITests: XCTestCase {
         let generate = element(app, "generate_button")
         scrollTo(generate, in: app)
         generate.tap()
-        // The first Vent stops at the consent sheet. Nothing is sent.
-        XCTAssertTrue(app.buttons["Allow Cloud AI"].waitForExistence(timeout: 15))
+        // Without Apple's model the first Vent stops at the consent sheet, and
+        // nothing is sent. With it, the answer is written on the device.
+        let consent = app.buttons["Allow Cloud AI"], copy = app.buttons["Copy"].firstMatch
+        var tries = 0
+        while !consent.exists && !copy.exists && tries < 60 { sleep(1); tries += 1 }
+        XCTAssertTrue(consent.exists || copy.exists, "neither the consent sheet nor an answer")
         XCTAssertFalse(app.buttons["Continue with free"].exists, "no paywall")
     }
 
@@ -154,12 +163,53 @@ final class PaywallFlowUITests: XCTestCase {
         XCTAssertTrue(nothing.exists || pro.exists, "Restore gave no answer")
     }
 
+    /// 1.9.3: Start in the Argument Simulator opens the paywall for a free user
+    /// (the button used to be grey), and a line that may be more than venting
+    /// leaves the help line on the screen. Needs Apple's on-device model.
+    func test_argumentSimulator_startOpensPaywall_andHelpStays() throws {
+        let app = launchEnglish()
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 15))
+        tabBar.buttons.element(boundBy: 1).tap()
+        let tile = element(app, "argument.tile")
+        scrollTo(tile, in: app)
+        tile.tap()
+        let start = element(app, "argument.start")
+        guard start.waitForExistence(timeout: 10) else {
+            throw XCTSkip("no on-device model on this simulator")
+        }
+        XCTAssertFalse(start.isEnabled, "nothing to start with yet")
+        let help = app.buttons["Find help"], close = app.buttons["Continue with free"]
+        let box = app.textViews.firstMatch
+        box.tap()
+        box.typeText("My roommate ate my food again.")
+        start.tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 15), "Start opens the paywall")
+        scrollTo(close, in: app)
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10))
+        XCTAssertFalse(help.exists, "no help line for an ordinary text")
+
+        box.tap()
+        box.typeText(" I want to die.")
+        start.tap()
+        XCTAssertTrue(close.waitForExistence(timeout: 15))
+        scrollTo(close, in: app)
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10))
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "argument-help-line"
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(help.exists, "the help line is on the setup screen")
+    }
+
     func test_trialLine_hiddenOnceTheIntroIsUsed() throws {
         try session.buyProduct(productIdentifier: yearly)
         try session.expireSubscription(productIdentifier: yearly)
 
         let app = try launchToPaywall()
-        XCTAssertTrue(element(app, "paywall.plan.\(yearly)").exists)
+        XCTAssertTrue(element(app, "paywall.plan.\(yearly)").waitForExistence(timeout: 20))
         sleep(2)  // eligibility resolves before the row renders; give it time to (wrongly) appear
         XCTAssertFalse(element(app, "paywall.trial").exists, "no trial line once the intro offer was used")
     }

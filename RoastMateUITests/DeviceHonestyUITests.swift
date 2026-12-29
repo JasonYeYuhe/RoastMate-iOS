@@ -118,12 +118,13 @@ final class DeviceHonestyUITests: XCTestCase {
     }
 
     /// 1.9.3, meant for a 375 pt wide iPhone: Vent is in reach without dragging
-    /// the row, and the consent sheet can be read to its last line with the
-    /// buttons on screen. Nothing is sent.
+    /// the row, and the consent sheet scrolls to its last line with the buttons
+    /// on screen. Whether a line is cut short shows only in the screenshots:
+    /// look at them. Nothing is sent.
     func test_smallPhone_ventInReach_consentReadable() throws {
-        for (lang, locale, allowText, lastLine) in [
-            ("en", "en_US", "Allow Cloud AI", "You can change this anytime in Settings."),
-            ("ja", "ja_JP", "クラウドAIを許可", "設定でいつでも変更できます。"),
+        for (lang, locale, sample, allowText, lastLine) in [
+            ("en", "en_US", "sample.sample_02", "Allow Cloud AI", "You can change this anytime in Settings."),
+            ("ja", "ja_JP", "sample.sample_01", "クラウドAIを許可", "設定でいつでも変更できます。"),
         ] {
             let app = launch(lang, locale)
             let window = app.windows.firstMatch.frame
@@ -132,7 +133,7 @@ final class DeviceHonestyUITests: XCTestCase {
             attach(app, "B3-chips-\(lang)")
             XCTAssertLessThanOrEqual(vent.frame.maxX, window.maxX, "\(lang): Vent is cut off")
             vent.tap()
-            for id in ["sample.sample_01", "generate_button"] {
+            for id in [sample, "generate_button"] {
                 let target = element(app, id)
                 var tries = 0
                 while !(target.exists && target.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }

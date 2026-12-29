@@ -170,6 +170,7 @@ final class RoastGeneratorViewModel {
         proPreview = .none
         curatedNotice = false
         curatedReason = nil
+        let wasSettled = settledText == text
         settledText = text
         let requestedIntensity = selectedIntensity
         do {
@@ -204,6 +205,8 @@ final class RoastGeneratorViewModel {
                 try? context.save()
             }
             curatedNotice = output.isCurated
+            // An example is not an answer: what the user wrote still waits for one.
+            if output.isCurated, !wasSettled { settledText = nil }
             curatedReason = output.isCurated
                 ? .forGeneration(
                     intensity: requestedIntensity,
@@ -290,7 +293,7 @@ final class RoastGeneratorViewModel {
         guard !trimmed.isEmpty else { return }
         let typed = situation.trimmingCharacters(in: .whitespacesAndNewlines)
         situation = VoiceTranscript.joined(
-            existing: typed, spoken: trimmed, existingIsPending: typed != settledText)
+            existing: typed, settled: settledText, spoken: trimmed)
         // Never clobber an in-flight run. This used to reset `state` to `.idle`
         // unconditionally, which re-enabled the Generate button mid-generation
         // and walked straight past the `state == .loading` re-entrancy guard —
