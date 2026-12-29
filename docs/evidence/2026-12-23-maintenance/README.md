@@ -29,8 +29,8 @@ reads as if they borrowed it: 「我借了五千塊說下個月還…」 (r03), 
 |---|---|---|
 | **2027-01-12** | Two new age-rating answers, Shared Location and Dating and Relationships, are mandatory for every app ([Apple, 11-02](https://developer.apple.com/news/?id=yxkh08us)). Apple does not say what happens if they are missing. | **Both empty** (read from the API 12-23). No to both fits: no location code; no matching of people and no romantic companion (relationship topics are complaints about real people). |
 | 2027-04 | iOS uploads need the 27 SDK and a target of iOS 15 or later | met |
-| 2027-04 | iPhone Duo screenshots for any submitted app built with SDK 27.1 or later | none exist; matters only for an update from April on |
-| 2027-05-13 | this team's Apple Distribution certificate expires (read from the keychain) | check signing before the first build after that |
+| 2027-04 | iPhone Duo screenshots. Apple's [specification](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications) says apps built with SDK 27.1 or later, its [news post](https://developer.apple.com/news/?id=kkphp5qo) says any submitted app; both cover this one | none exist; matters only for an update from April on |
+| 2027-05-13 | the Apple Distribution certificate in this Mac's keychain expires. The team has two more (05-09 and 2027-12-26) and two Mac Installer ones (05-22 and 2027-12-26), read from the API 12-29 | live apps are unaffected; check signing before the first build after that |
 
 - **Year-end holidays:** Apple has announced no closure for 2026.
 - **Xcode 27.3 (27C47)** is accepted ([release notes](https://developer.apple.com/help/app-store-connect/release-notes/), 12-14).
@@ -41,14 +41,22 @@ reads as if they borrowed it: 「我借了五千塊說下個月還…」 (r03), 
 
 ## 3. US age-signal laws: a decision for Jason, not legal advice
 
-- **California AB 1043.** From 2027-01-01 developers must request an age signal when the app is downloaded and launched;
-  for copies downloaded earlier, by 2027-07-01. Civil penalties up to $2,500 per affected child for negligent violations.
-  Source: [a law-firm article, 11-19](https://www.privacyworld.blog/2026/11/app-store-age-verification-laws-your-questions-answered-updated/).
-  The statute text could not be opened, and Apple has not posted about it.
+**Corrected 2026-12-29** from the statute texts and Apple's page of 12-23. 1.9.2 (in review) already asks for the signal.
+
+- **California AB 1043, as amended by AB 1856** ([text](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1856),
+  opens only in a real browser). From 2027-01-01 the developer requests a signal when the app is downloaded and launched;
+  for copies downloaded earlier, before 2027-07-01. Not needed at every login, and the app must not prompt anyone to change
+  their age. Up to $2,500 per affected child if negligent, $7,500 if intentional; only the Attorney General can sue.
+  Apple names the Declared Age Range API for this and shares the category for accounts made from 2027-01-01 on
+  iOS, iPadOS or macOS 27.3 and later ([Apple](https://developer.apple.com/support/age-assurance/)).
 - **Texas SB 2420** has applied to new Apple Accounts since 2026-06-04
-  ([Apple](https://developer.apple.com/news/?id=sg176nne)). Alabama follows on 2027-01-01; Utah and Louisiana in mid-2027.
-- **Here:** the app is sold in the US and uses none of Apple's age APIs. Its own gate is a self-confirmation. An 18+ store
-  rating does not remove the duty, according to the source checker's reading of Apple's Q&A.
+  ([Apple](https://developer.apple.com/news/?id=sg176nne)).
+- **Utah:** developer duties begin **2027-05-06**, for phones and tablets, not Macs: request the category at download, and
+  again at most once in 12 months ([13-76-202](https://le.utah.gov/xcode/Title13/Chapter76/13-76-S202.html)). 1.9.2 asks once per app version on
+  the US store, which can be more often than that; check before 05-06.
+- **Alabama** takes effect 2027-01-01, but Apple has paused its rollout there. **Louisiana:** 2027-07-01 (statute not read).
+- **Here, on 12-23:** the app used none of Apple's age APIs; its own gate was a self-confirmation. An 18+ store rating does
+  not remove the duty: Apple's page says an 18+ app must still ask where the law requires it.
 - App Review does not check this today, so it does not block a submission.
 
 ## 4. Live checks

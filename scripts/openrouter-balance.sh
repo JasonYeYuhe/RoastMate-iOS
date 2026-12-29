@@ -16,6 +16,8 @@
 #
 # Usage:  scripts/openrouter-balance.sh [threshold_usd]   (default 2)
 # Prints: OPENROUTER total=<usd> used=<usd> remaining=<usd> threshold=<usd> status=<OK|LOW>
+#         MODEL <id> OK | EXPIRES <date> | MISSING | UNKNOWN   (one per model in
+#         wrangler.toml, from OpenRouter's public list; also when the balance fails)
 # Exit:   0 = OK, 1 = LOW (remaining below threshold), 2 = the check itself failed
 set -uo pipefail
 
@@ -35,6 +37,28 @@ cleanup() {
   rm -rf "$TMP"
 }
 trap cleanup EXIT
+
+# Public list, no key. A model that expires or is gone stops cloud Vent and Feral.
+curl -s -m 30 -A "RoastMate-balance-check" https://openrouter.ai/api/v1/models > "$TMP/models.json"
+python3 - "$TMP/models.json" "${WRANGLER_TOML:-$WORKER_DIR/wrangler.toml}" <<'EOF'
+import json, re, sys
+toml = open(sys.argv[2]).read()
+ids = [i.strip() for k in ("DEFAULT_MODEL", "FALLBACK_MODELS")
+       for v in re.findall(rf'^{k}\s*=\s*"([^"]*)"', toml, re.M) for i in v.split(",") if i.strip()]
+try:
+    live = {m["id"]: m for m in json.load(open(sys.argv[1]))["data"]}
+except Exception:
+    live = None
+for i in ids:
+    if not live:
+        print(f"MODEL {i} UNKNOWN (list not readable)")
+    elif i not in live:
+        print(f"MODEL {i} MISSING")
+    elif live[i].get("expiration_date"):
+        print(f"MODEL {i} EXPIRES {live[i]['expiration_date']}")
+    else:
+        print(f"MODEL {i} OK")
+EOF
 
 cat > "$TMP/probe.js" <<'EOF'
 export default {

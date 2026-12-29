@@ -20,12 +20,22 @@ set -euo pipefail
 # The ASC API key (DMMFP6XTXX) is shared across Jason's apps. Override
 # via API_KEY_ID / API_ISSUER / API_KEY_PATH if needed.
 
-PROJECT_DIR="/Users/jason/Documents/RoastMate"
+PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SCHEME="${SCHEME:-RoastMate}"
 DESTINATION="${DESTINATION:-generic/platform=iOS}"
 EXPORT_PLIST="${EXPORT_PLIST:-$PROJECT_DIR/ExportOptions-upload.plist}"
-ARCHIVE_PATH="$PROJECT_DIR/build/${SCHEME}.xcarchive"
-EXPORT_PATH="$PROJECT_DIR/build/Export-${SCHEME}"
+
+# Work outside ~/Documents: iCloud's file attributes break `codesign --strict`
+# there. The finished archive is copied to build/ under a name of its own, so a
+# shipped version's dSYMs are never overwritten.
+setting() { awk -v k="$1:" '$1 == k { gsub(/"/, "", $2); print $2; exit }' "$PROJECT_DIR/project.yml"; }
+VERSION="$(setting MARKETING_VERSION)"
+BUILD="$(setting CURRENT_PROJECT_VERSION)"
+[ -n "$VERSION" ] && [ -n "$BUILD" ] || { echo "ERROR: no version or build number in project.yml"; exit 1; }
+WORK_DIR="${WORK_ROOT:-$HOME/Library/Caches/RoastMate-build}/release-$VERSION-b$BUILD"
+ARCHIVE_PATH="$WORK_DIR/$SCHEME.xcarchive"
+EXPORT_PATH="$WORK_DIR/Export-$SCHEME"
+KEEP_PATH="$PROJECT_DIR/build/$SCHEME-v$VERSION-b$BUILD.xcarchive"
 
 API_KEY_ID="${API_KEY_ID:-DMMFP6XTXX}"
 API_ISSUER="${API_ISSUER:-c5671c11-49ec-47d9-bd38-5e3c1a249416}"
@@ -37,6 +47,16 @@ if [ ! -f "$API_KEY_PATH" ]; then
   exit 1
 fi
 
+if [ -e "$KEEP_PATH" ]; then
+  echo "ERROR: $KEEP_PATH exists. Raise the build number, or move that archive away if it was never uploaded."
+  exit 1
+fi
+if ! git -C "$PROJECT_DIR" diff --quiet HEAD --; then
+  echo "ERROR: tracked files are modified. Commit first, so the build matches a commit."
+  git -C "$PROJECT_DIR" status --short --untracked-files=no
+  exit 1
+fi
+
 # Passed to BOTH archive and export so automatic signing can talk to ASC.
 AUTH=(
   -authenticationKeyPath "$API_KEY_PATH"
@@ -45,9 +65,10 @@ AUTH=(
   -allowProvisioningUpdates
 )
 
+mkdir -p "$WORK_DIR"
 rm -rf "$ARCHIVE_PATH" "$EXPORT_PATH"
 
-echo "=== Step 1/2: Archiving $SCHEME ($DESTINATION) ==="
+echo "=== Step 1/2: Archiving $SCHEME $VERSION ($BUILD) for $DESTINATION at $(git -C "$PROJECT_DIR" rev-parse --short HEAD) ==="
 xcodebuild archive \
   -project "$PROJECT_DIR/RoastMate.xcodeproj" \
   -scheme "$SCHEME" \
@@ -72,6 +93,9 @@ xcodebuild -exportArchive \
   -exportPath "$EXPORT_PATH" \
   "${AUTH[@]}" \
   -quiet
+
+ditto "$ARCHIVE_PATH" "$KEEP_PATH"
+echo "Archive kept at $KEEP_PATH"
 
 echo ""
 echo "Done — uploaded to App Store Connect via the API key. Check ASC processing."

@@ -348,6 +348,10 @@ final class ShareCardTests: XCTestCase {
         // a guarantee across all names, which is why the layered design stands.
         let zh = Locale(identifier: "zh-Hans")
         let out = Redactor.redactForPublicShare("张伟，你他妈脸皮是有多厚？", locale: zh)
+        // Older systems' tagger misses this name (iOS 18.5, also in 1.9.1).
+        if #unavailable(iOS 26, macOS 26) {
+            XCTExpectFailure("NLTagger before iOS 26 misses a bare two-character name")
+        }
         XCTAssertFalse(out.contains("张伟"), out)
         XCTAssertTrue(out.contains("[对方]"), out)
     }
