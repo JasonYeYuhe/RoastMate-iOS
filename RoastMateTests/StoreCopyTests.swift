@@ -23,6 +23,11 @@ final class StoreCopyTests: XCTestCase {
         return v == "__MISSING__" ? nil : v
     }
 
+    private func table(_ locale: String) -> [String: String] {
+        let path = bundle(locale)?.path(forResource: "Localizable", ofType: "strings") ?? ""
+        return NSDictionary(contentsOfFile: path) as? [String: String] ?? [:]
+    }
+
     /// The paywall header never names Vent (free since v1.6.0) and always
     /// names Feral (the Pro-only cloud mode). Scoped to `paywall.body` on
     /// purpose: `paywall.feature.feral.detail` uses the vent word as a verb
@@ -105,8 +110,9 @@ final class StoreCopyTests: XCTestCase {
             PurchaseNotice.forPurchase(.pending), PurchaseNotice.forPurchase(.unverified),
             PurchaseNotice.forRestore(.nothingToRestore), PurchaseNotice.forRestore(.failed("x")),
             PurchaseNotice.forPurchaseError(NSError(domain: "x", code: 1)),
+            PurchaseNotice.proActive(onDeviceModelAvailable: true), PurchaseNotice.proActive(onDeviceModelAvailable: false),
         ].compactMap { $0 }
-        XCTAssertEqual(notices.count, 5)
+        XCTAssertEqual(notices.count, 7)
         for notice in notices {
             for key in [notice.titleKey] + (notice.messageKey.map { [$0] } ?? []) {
                 for locale in locales {
@@ -140,7 +146,7 @@ final class StoreCopyTests: XCTestCase {
             }
         }
         let creditWords = ["No credit", "不扣额度", "不扣額度", "クレジット"]
-        for key in ["roast.notice.curated", "rewrite.notice.curated"] {
+        for key in ["roast.notice.curated", "rewrite.fallback.unavailable"] {
             for locale in locales {
                 let value = string(key, locale) ?? ""
                 for word in creditWords where value.contains(word) {
@@ -153,6 +159,23 @@ final class StoreCopyTests: XCTestCase {
             XCTAssertTrue(iOS.contains("iPhone 15 Pro"), "\(locale) iOS reason: \(iOS)")
             let mac = string("roast.notice.reason.apple_intelligence.mac", locale) ?? ""
             XCTAssertTrue(mac.contains("Mac"), "\(locale) Mac reason: \(mac)")
+        }
+    }
+
+    /// History has never synced in an App Store build, so no string may say it
+    /// does. A string may only say that it doesn't.
+    func test_noStringClaimsHistorySyncs() {
+        let negations = ["en": ["doesn't sync", "don't sync"], "zh-Hans": ["不会同步"], "zh-Hant": ["不會同步"],
+                         "ja": ["同期されません", "同期やバックアップは行われません"]]
+        for locale in locales {
+            var checked = 0
+            for (key, value) in table(locale) {
+                XCTAssertFalse(value.contains("iCloud"), "\(locale) \(key): \(value)")
+                guard ["sync", "Sync", "同步", "同期"].contains(where: value.contains) else { continue }
+                checked += 1
+                XCTAssertTrue(negations[locale]!.contains(where: value.contains), "\(locale) \(key): \(value)")
+            }
+            XCTAssertGreaterThanOrEqual(checked, 3, "\(locale): the three texts that say history doesn't sync")
         }
     }
 

@@ -102,11 +102,6 @@ enum CuratedReason: Sendable, Equatable, CaseIterable {
         return onDeviceModelAvailable ? .modelDeclined : .needsAppleIntelligence
     }
 
-    /// "Make it sendable" has no cloud path at all.
-    static func forRewrite(onDeviceModelAvailable: Bool) -> CuratedReason {
-        onDeviceModelAvailable ? .modelDeclined : .needsAppleIntelligence
-    }
-
     /// Localizable.strings key, in all four locales. The Apple Intelligence
     /// requirement names different hardware on the Mac.
     var localizationKey: String {

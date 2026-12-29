@@ -85,10 +85,7 @@ struct MacMenuBarContent: View {
                 // so on any Mac below 26 EVERY generation is curated. This is
                 // the surface where the label matters most.
                 if viewModel.curatedNotice {
-                    CuratedNoticeBanner()
-                }
-                if viewModel.rewriteCurated {
-                    CuratedNoticeBanner(messageKey: "rewrite.notice.curated")
+                    CuratedNoticeBanner(reason: viewModel.curatedReason)
                 }
                 if let session = viewModel.currentSession {
                     ForEach((session.results ?? []).sorted { $0.generatedAt < $1.generatedAt }, id: \.id) { result in

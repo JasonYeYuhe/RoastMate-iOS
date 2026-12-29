@@ -6,7 +6,7 @@ struct SampleGalleryView: View {
     @Environment(\.locale) private var locale
     @State private var selectedSample: SampleRoast?
 
-    private var samples: [SampleRoast] { SampleRoastsCatalog.shared.all }
+    private var samples: [SampleRoast] { SampleRoastsCatalog.shared.ordered(for: locale) }
 
     var body: some View {
         List {
@@ -118,9 +118,6 @@ private struct SampleDetailSheet: View {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(Color.orange.opacity(0.08))
                 )
-            Text("output.vent.disclosure")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
         }
 
         VStack(alignment: .leading, spacing: 8) {

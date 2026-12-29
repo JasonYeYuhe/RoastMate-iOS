@@ -357,9 +357,8 @@ struct RoastGeneratorView: View {
                 } else {
                     Image(systemName: "flame.fill")
                 }
-                Text(viewModel.state == .idle
-                     ? "generator.generate"
-                     : "result.regenerate")
+                Text(viewModel.state == .loading ? "generator.loading"
+                     : viewModel.state == .idle ? "generator.generate" : "result.regenerate")
                     .font(.headline)
             }
             .frame(maxWidth: .infinity)
@@ -377,7 +376,7 @@ struct RoastGeneratorView: View {
                 .font(.headline)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    ForEach(Intensity.allCases, id: \.self) { intensity in
+                    ForEach(Intensity.displayOrder, id: \.self) { intensity in
                         IntensityChip(
                             intensity: intensity,
                             isSelected: viewModel.selectedIntensity == intensity,
@@ -408,10 +407,6 @@ struct RoastGeneratorView: View {
                 }
                 if viewModel.curatedNotice {
                     CuratedNoticeBanner(reason: viewModel.curatedReason)
-                }
-                if viewModel.rewriteCurated {
-                    CuratedNoticeBanner(messageKey: "rewrite.notice.curated",
-                                        reason: viewModel.rewriteCuratedReason)
                 }
                 if let message = viewModel.rewriteError {
                     HStack(alignment: .top, spacing: 8) {
@@ -586,7 +581,8 @@ struct RoastGeneratorView: View {
                                 .font(.callout)
                                 .multilineTextAlignment(.leading)
                                 .foregroundStyle(.primary)
-                            if let style = StyleCatalog.shared.style(id: sample.styleId) {
+                            if let style = StyleCatalog.shared.style(id: sample.styleId),
+                               isPro || style.tier == .free {
                                 Text(style.displayName)
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)

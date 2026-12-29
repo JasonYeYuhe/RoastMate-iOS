@@ -14,13 +14,13 @@
 // MARK: - Onboarding
 
 "onboarding.welcome.title" = "Say what you really mean.";
-"onboarding.welcome.body" = "RoastMate turns frustration into witty, safe self-expression. Most modes run on Apple's on-device AI. Vent and Feral private drafts can use our cloud proxy for stronger output — but only after you explicitly allow it; until then they stay on-device.";
+"onboarding.welcome.body" = "RoastMate turns frustration into witty, safe self-expression. Most modes run on Apple's on-device AI. Vent and Feral private drafts are written in the cloud, and only after you allow it. Until then they show marked examples.";
 
 "onboarding.privacy.title" = "Private by design.";
-"onboarding.privacy.body" = "Composed / Sharp / Savage and the Make-it-sendable rewrite run on-device with Apple's Foundation Models. Where that model isn't available, these modes and the rewrite show a clearly-marked example response instead; you are never charged for an example. Vent and Feral are written by a third-party LLM through our developer-owned cloud proxy — but only if you explicitly allow it; if you don't, they show clearly-marked examples. We never keep a copy either way. Your history syncs through your own iCloud account, which we cannot read. Review or revoke cloud permission anytime in Settings → AI & Privacy.";
+"onboarding.privacy.body" = "Composed, Sharp and Savage are written on this device by Apple's model. Without that model they show examples, marked as examples when they appear and never charged. “Make it sendable” needs the same model and isn't offered on devices that don't have it. Vent and Feral are written by a third-party AI through our own cloud proxy, and only if you allow it. If you don't, they show marked examples. We never keep a copy. Your history is saved on this device and doesn't sync to your other devices. You can change the cloud permission anytime in Settings → AI & Privacy.";
 
 "onboarding.safety.title" = "For self-expression, not harassment.";
-"onboarding.safety.body" = "RoastMate is for venting your own feelings — not for targeting specific people. We strip names, threats, and slurs automatically.";
+"onboarding.safety.body" = "RoastMate is for venting your own feelings, not for targeting specific people. We tell the AI not to use real names, threats or slurs, and a filter blocks some threats. It can miss things, so read the text before you send it.";
 "onboarding.safety.acknowledge" = "I understand";
 
 "ageGate.title" = "Mature humor ahead";
@@ -115,7 +115,7 @@
 
 "account.signed_in.anonymous" = "Signed in with Apple";
 "account.sign_in.button.a11y" = "Sign in with Apple";
-"account.sign_in.footer" = "Optional. Sign in lets us greet you by name and (in a future update) sync your roast history across your Apple devices via iCloud. The app works fully without it.";
+"account.sign_in.footer" = "Optional. If you sign in, the name and email you share are shown here. Signing in doesn't sync or back up your history. Everything works without it.";
 "account.sign_out" = "Sign Out";
 
 "settings.language" = "Language";
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "Composed, Sharp, and Savage always run on-device and never use cloud.";
 
 "settings.about_ai.title" = "About the AI";
-"settings.about_ai.body" = "Calm / Sharp / Savage and the Make-it-sendable rewrite run on Apple's on-device Foundation Models — we never see that text. Where that model is unavailable, these modes and the rewrite show a clearly-marked example response instead; you are never charged for an example. Vent and Feral can use our developer-owned cloud proxy to a third-party LLM provider for stronger cathartic output, but only after you explicitly allow it (you choose the first time, and can change it here anytime). Separately, your saved history syncs through your own private iCloud account so it is on all your devices — that is Apple's storage, not ours, and we cannot read it. On iOS 26 or macOS 26 and later, the app may also ask Apple for your age range; it is checked on this device and never sent to us.";
+"settings.about_ai.body" = "Composed, Sharp, Savage and “Make it sendable” run on this device with Apple's model, so we never see that text. Without that model, the three modes show examples instead, marked as examples when they appear and never charged, and “Make it sendable” isn't offered. What you type for Vent and Feral goes through our own cloud proxy to a third-party AI, and only after you allow it. The app asks the first time, and you can change it anytime in Settings → AI & Privacy. Your history, settings and credits are saved on this device and don't sync to your other devices. On iPhone and iPad, deleting the app deletes them. On iOS 26 or macOS 26 and later, the app may also ask Apple for your age range; it is checked on this device and never sent to us.";
 
 "settings.subscription.upgrade" = "Upgrade to Pro";
 "settings.subscription.manage" = "Manage subscription";
@@ -189,7 +189,7 @@
 "paywall.continue_free" = "Continue with free";
 "paywall.success.title" = "You're Pro";
 "paywall.success.body" = "On this device: Feral (via cloud, once you allow it), Savage, all 24 styles with 3 versions per comeback, the argument simulator and unlimited history — with no credits.";
-"paywall.success.body.curated" = "On this device: Feral (via cloud, once you allow it), Feral and Vent drafts in the Pro style you pick, and unlimited history — with no credits. Savage, 3 versions, the argument simulator and styles in sendable comebacks need Apple Intelligence; here they show curated examples.";
+"paywall.success.body.curated" = "On this device: Feral (via cloud, once you allow it), Feral and Vent drafts in the Pro style you pick, and unlimited history — with no credits. Savage, 3 versions and styles in sendable comebacks need Apple Intelligence; here they show curated examples. The argument simulator needs it too and can't run here.";
 "paywall.success.done" = "Got it";
 "paywall.error.title" = "Purchase didn't go through";
 "paywall.pending.title" = "Waiting for approval";
@@ -217,6 +217,7 @@
 "settings.credits.balance" = "Credits";
 "settings.credits.buy" = "Get more credits";
 "paywall.loading" = "Loading…";
+"paywall.load_failed" = "Prices didn't load. Check your connection, then tap here to try again.";
 
 // MARK: - Paywall legal (Apple 3.1.2(c) — auto-renew disclosure + EULA/Privacy)
 "paywall.length.day" = "%d day";
@@ -237,7 +238,6 @@
 "safety.output_blocked" = "The AI produced something we couldn't accept. Please try again.";
 "roast.error.unavailable" = "On-device AI isn't available right now. Showing curated responses instead.";
 "roast.notice.curated" = "Curated example — not generated from what you typed.";
-"rewrite.notice.curated" = "The \"make it sendable\" result is a curated example — your draft wasn't rewritten.";
 "roast.notice.nocredit" = "No credit used.";
 "roast.notice.reason.apple_intelligence" = "Writing from what you type needs Apple Intelligence: iPhone 15 Pro or later on iOS 26 or later, turned on in Settings, in a supported language.";
 "roast.notice.reason.apple_intelligence.mac" = "Writing from what you type needs Apple Intelligence: a Mac with Apple silicon on macOS 26 or later, turned on in System Settings, in a supported language.";
@@ -310,7 +310,7 @@
 
 "explore.tools.section" = "Tools";
 "explore.samples.section" = "Sample gallery";
-"explore.samples.cta" = "Browse 17 sample situations";
+"explore.samples.cta" = "Browse sample situations";
 "sample.badge.standard" = "Sample";
 "sample.badge.vent_demo" = "Vent + Send";
 
@@ -446,7 +446,7 @@
 "intensity.feral.name" = "Feral";
 "intensity.feral.blurb" = "Private rage draft. Profanity unlocked.";
 "intensity.vent.name" = "Vent";
-"intensity.vent.blurb" = "Private vent draft — just for you. Rewrite later.";
+"intensity.vent.blurb" = "Private vent draft — just for you.";
 
 /* === Vent / Sendable output cards === */
 "output.kind.vent_draft.label" = "Vent draft · for yourself only";
@@ -454,7 +454,9 @@
 "output.kind.sendable_reply.label" = "Sendable reply";
 "output.vent.disclosure" = "Vent drafts are private. Don't send them — tap below for a version that actually wins.";
 "output.feral.disclosure" = "Feral drafts are private — they let the rage out raw. Don't send them. Tap below to get the version you can actually use.";
+"output.private.disclosure.no_model" = "This draft is just for you. Don't send it as it is. Turning it into something you can send needs Apple Intelligence, which is off or not available on this device.";
 "output.rewrite.button" = "Make it sendable";
+"output.rewrite.again" = "Rewrite again";
 "output.rewrite.in_progress" = "Cooling it down…";
 
 /* === Situation Thread === */
@@ -501,7 +503,7 @@
 "mood.petty.name" = "Petty";
 "mood.amused.name" = "Amused";
 
-"rewrite.fallback.unavailable" = "Couldn't rewrite right now. The vent draft is yours to keep.";
+"rewrite.fallback.unavailable" = "Couldn't rewrite right now. Your draft is still here.";
 
 /* === Crisis support (Pillar D) === */
 "crisis.title" = "You're not alone";

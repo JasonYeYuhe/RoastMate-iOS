@@ -29,6 +29,16 @@ final class StoreService {
     /// path), sorted cheapest → most credits.
     private(set) var creditProducts: [Product] = []
 
+    /// False until a load has ended, so an empty list after that means the
+    /// App Store sent nothing.
+    private(set) var productLoadEnded = false
+    private var productLoad: Task<Void, Never>?
+
+    enum Activity: Equatable { case buying(String), restoring }
+    /// The purchase or restore running now, one at a time. It lives here, not
+    /// in the paywall, because it goes on when the sheet is closed.
+    private(set) var activity: Activity?
+
     /// Persists a verified consumable's credits and returns true once
     /// the transaction is durably accounted for (just-applied OR
     /// already-applied) — only then is it safe to finish the StoreKit
@@ -70,6 +80,17 @@ final class StoreService {
     }
 
     func loadProducts() async {
+        if let productLoad { return await productLoad.value }
+        productLoadEnded = false
+        // Its own task: closing the paywall must not cancel it.
+        let task = Task { await fetchProducts() }
+        productLoad = task
+        await task.value
+        productLoad = nil
+        productLoadEnded = true
+    }
+
+    private func fetchProducts() async {
         do {
             let all = try await Product.products(
                 for: [Self.monthlyProductId, Self.yearlyProductId] + CreditCatalog.allProductIDs
@@ -103,6 +124,9 @@ final class StoreService {
     /// silent on Ask to Buy (`.pending`) or a failed verification.
     @discardableResult
     func purchase(_ product: Product, using purchaser: Purchaser) async throws -> PurchaseOutcome {
+        guard activity == nil else { return .cancelled }
+        activity = .buying(product.id)
+        defer { activity = nil }
         EventLedger.shared.recordPurchaseAttempt()  // A′
         let result = try await run(purchaser, product)
         switch result {
@@ -134,7 +158,9 @@ final class StoreService {
     /// .unfinished` and it is recovered on the next settle.
     @discardableResult
     func purchaseCredits(_ product: Product, using purchaser: Purchaser) async throws -> PurchaseOutcome {
-        guard CreditCatalog.credits(forProductID: product.id) != nil else { return .cancelled }
+        guard activity == nil, CreditCatalog.credits(forProductID: product.id) != nil else { return .cancelled }
+        activity = .buying(product.id)
+        defer { activity = nil }
         EventLedger.shared.recordPurchaseAttempt()  // A′
         let result = try await run(purchaser, product)
         switch result {
@@ -197,9 +223,11 @@ final class StoreService {
 
     /// Re-syncs with the App Store. 1.7.1 returns the outcome (it used to be
     /// `try?` and silent) so the paywall can report a failure, or that there
-    /// was nothing to restore. The Settings button still ignores it.
-    @discardableResult
+    /// was nothing to restore.
     func restorePurchases() async -> RestoreOutcome {
+        guard activity == nil else { return .cancelled }
+        activity = .restoring
+        defer { activity = nil }
         do {
             try await AppStore.sync()
         } catch let error where Self.isUserCancellation(error) {
@@ -346,6 +374,13 @@ struct PurchaseNotice: Sendable, Equatable, Identifiable {
         if StoreService.isUserCancellation(error) { return nil }
         return PurchaseNotice(titleKey: "paywall.error.title",
                               messageKey: nil, detail: error.localizedDescription)
+    }
+
+    /// Pro is on: what it gives on this device.
+    static func proActive(onDeviceModelAvailable: Bool) -> PurchaseNotice {
+        PurchaseNotice(titleKey: "paywall.success.title",
+                       messageKey: onDeviceModelAvailable ? "paywall.success.body" : "paywall.success.body.curated",
+                       detail: nil)
     }
 
     static func forRestore(_ outcome: RestoreOutcome) -> PurchaseNotice? {

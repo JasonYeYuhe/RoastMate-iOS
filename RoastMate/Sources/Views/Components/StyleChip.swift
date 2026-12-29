@@ -73,6 +73,8 @@ struct IntensityChip: View {
             .foregroundStyle(isSelected ? Color.orange : Color.primary)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("intensity.\(intensity.rawValue)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var icon: String {

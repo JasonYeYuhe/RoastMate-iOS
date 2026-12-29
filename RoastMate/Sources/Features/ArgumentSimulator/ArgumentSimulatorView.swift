@@ -8,10 +8,7 @@ struct ArgumentSimulatorView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.locale) private var locale
     @State private var viewModel = ArgumentSimulatorViewModel()
-    @State private var showPaywall = false
     @State private var userInput: String = ""
-
-    private var isPro: Bool { StoreService.shared.isPro }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -33,16 +30,15 @@ struct ArgumentSimulatorView: View {
             }
         }
         .navigationTitle(AppLocalization.string("feature.argument.title"))
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(isPresented: $showPaywall)
+        .sheet(isPresented: $viewModel.showPaywall, onDismiss: {
+            // Start opened it, so a purchase carries on from there.
+            guard StoreService.shared.isPro else { return }
+            Task { await viewModel.startArgument(context: context, locale: locale) }
+        }) {
+            PaywallView(isPresented: $viewModel.showPaywall)
         }
         .onAppear {
             EventLedger.shared.recordFeatureUsageArgumentSimulator()
-            // No paywall for a tool this device can't run.
-            if !isPro, !viewModel.needsOnDeviceModel {
-                EventLedger.shared.recordPaywallImpression(source: .proTap)
-                showPaywall = true
-            }
         }
     }
 
@@ -133,8 +129,8 @@ struct ArgumentSimulatorView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(viewModel.setup.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                          || viewModel.isThinking
-                          || !isPro)
+                          || viewModel.isThinking)
+                .accessibilityIdentifier("argument.start")
 
                 if let error = viewModel.error {
                     HStack(alignment: .top, spacing: 8) {

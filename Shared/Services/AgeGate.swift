@@ -35,7 +35,7 @@ enum AgeGate {
     /// Whether to ask without consulting Apple's "required here" flag: while
     /// blocked (so an 18+ answer lets the person back in), and once per app
     /// version on the US store. The state laws ask developers to request the
-    /// signal; Apple has published nothing about California and documents
+    /// signal; Apple names this API for California (12-23) but documents
     /// `isEligibleForAgeFeatures` as false on macOS (read 2026-12-23).
     static func shouldAsk(isBlocked: Bool, storefront: String?, askedThisVersion: Bool) -> Bool {
         isBlocked || (storefront == "USA" && !askedThisVersion)

@@ -117,6 +117,40 @@ final class DeviceHonestyUITests: XCTestCase {
         }
     }
 
+    /// 1.9.3, meant for a 375 pt wide iPhone: Vent is in reach without dragging
+    /// the row, and the consent sheet can be read to its last line with the
+    /// buttons on screen. Nothing is sent.
+    func test_smallPhone_ventInReach_consentReadable() throws {
+        for (lang, locale, allowText, lastLine) in [
+            ("en", "en_US", "Allow Cloud AI", "You can change this anytime in Settings."),
+            ("ja", "ja_JP", "クラウドAIを許可", "設定でいつでも変更できます。"),
+        ] {
+            let app = launch(lang, locale)
+            let window = app.windows.firstMatch.frame
+            let vent = element(app, "intensity.vent")
+            XCTAssertTrue(vent.waitForExistence(timeout: 15))
+            attach(app, "B3-chips-\(lang)")
+            XCTAssertLessThanOrEqual(vent.frame.maxX, window.maxX, "\(lang): Vent is cut off")
+            vent.tap()
+            for id in ["sample.sample_01", "generate_button"] {
+                let target = element(app, id)
+                var tries = 0
+                while !(target.exists && target.isHittable) && tries < 6 { app.swipeUp(); tries += 1 }
+                target.tap()
+            }
+            let allow = app.buttons[allowText]
+            XCTAssertTrue(allow.waitForExistence(timeout: 15), "\(lang): no consent sheet")
+            attach(app, "B8-consent-top-\(lang)")
+            let last = app.staticTexts[lastLine]
+            var tries = 0
+            while last.frame.maxY > allow.frame.minY && tries < 5 { app.swipeUp(); tries += 1 }
+            attach(app, "B8-consent-end-\(lang)")
+            XCTAssertLessThanOrEqual(last.frame.maxY, allow.frame.minY, "\(lang): the last line stays hidden")
+            XCTAssertLessThanOrEqual(allow.frame.maxY, window.maxY, "\(lang): the button is cut off")
+            app.terminate()
+        }
+    }
+
     /// A2 (Release only — Debug is always Pro and never shows the paywall):
     /// the paywall header here claims the style voice in Feral, not "24 styles
     /// need Apple Intelligence".
@@ -127,12 +161,14 @@ final class DeviceHonestyUITests: XCTestCase {
         // The intensity row scrolls sideways; on a narrow layout Feral starts off-screen.
         // Compare frames, not `isHittable`: on iOS 18.5 that throws for an
         // off-screen element ("Activation point invalid") instead of returning false.
-        let sharp = app.buttons.containing(NSPredicate(format: "label BEGINSWITH %@", "Sharp")).firstMatch
+        let origin = app.coordinate(withNormalizedOffset: .zero)
         let window = app.windows.firstMatch.frame
         func onScreen() -> Bool { window.contains(CGPoint(x: feral.frame.midX, y: feral.frame.midY)) }
         var tries = 0
-        while !onScreen() && tries < 4 && sharp.exists {
-            sharp.swipeLeft()
+        while !onScreen() && tries < 4 {
+            let y = feral.frame.midY
+            origin.withOffset(CGVector(dx: window.width * 0.85, dy: y)).press(
+                forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: window.width * 0.15, dy: y)))
             tries += 1
         }
         feral.tap()

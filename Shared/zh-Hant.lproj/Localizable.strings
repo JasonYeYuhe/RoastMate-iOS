@@ -14,13 +14,13 @@
 // MARK: - Onboarding
 
 "onboarding.welcome.title" = "把心裡那句話寫出來。";
-"onboarding.welcome.body" = "「幫你罵」把你的不爽變成俏皮、安全、可以發出去的話。多數模式跑在 Apple 本地 AI 上;「發洩」與「痛罵」可以走雲端代理獲得更猛的輸出 — 但僅在你明確同意後才會,在此之前一律留在本地。";
+"onboarding.welcome.body" = "「幫你罵」把你的不爽變成俏皮、安全、可以發出去的話。多數模式用 Apple 的裝置端模型生成。「發洩」和「痛罵」的私密草稿在雲端生成，而且只在你同意之後；在那之前，只顯示有標示的預設範例。";
 
 "onboarding.privacy.title" = "預設私密。";
-"onboarding.privacy.body" = "「得體 / 銳利 / 狠」三檔強度和「改成能發的」改寫,都用 Apple 裝置端的 Foundation Models 執行。在無法使用該模型的裝置上,這三檔和「改成能發的」改寫會改為顯示帶明確標註的預設範例;預設範例永遠不扣額度。「發洩」與「痛罵」由第三方 LLM 生成,經我們自有的雲端代理 —— 但僅在你明確授權後;不授權的話,會顯示帶明確標註的預設範例。無論哪種方式,我們都不會保留副本。你的歷史記錄透過你自己的 iCloud 帳戶同步,我們無法讀取。可隨時在「設定 → AI 與隱私」中查看或撤銷該授權。";
+"onboarding.privacy.body" = "「得體」「銳利」「狠」由 Apple 的裝置端模型在這台裝置上生成。沒有這個模型的裝置會顯示預設範例，有清楚標示，也不扣點數。「改成能發的」也要用這個模型，沒有的話就不提供。「發洩」和「痛罵」由第三方 AI 生成，經過我們自有的雲端代理，而且只在你同意之後；不同意的話，會顯示有標示的預設範例。我們不保留副本。你的歷史記錄儲存在這台裝置上，不會同步到你的其他裝置。雲端授權隨時可以在「設定 → AI 與隱私」變更。";
 
-"onboarding.safety.title" = "為自我表達,而非攻擊他人。";
-"onboarding.safety.body" = "「幫你罵」幫你說出自己的感受,不用於針對具體的人。我們會自動去掉姓名、威脅和侮辱性詞彙。";
+"onboarding.safety.title" = "為自我表達，而非攻擊他人。";
+"onboarding.safety.body" = "「幫你罵」幫你說出自己的感受，不是用來針對特定的人。我們要求 AI 不用真名，不寫威脅或歧視性的內容，另外有過濾器擋下一部分威脅。但不是每次都擋得住，發出去之前請先看一遍。";
 "onboarding.safety.acknowledge" = "我明白了";
 
 "ageGate.title" = "成人幽默內容";
@@ -115,7 +115,7 @@
 
 "account.signed_in.anonymous" = "已透過 Apple 登入";
 "account.sign_in.button.a11y" = "使用 Apple 登入";
-"account.sign_in.footer" = "可選。登入後我們能用您的名字稱呼您,未來還能透過 iCloud 在您的 Apple 裝置之間同步歷史記錄。不登入,所有功能照常使用。";
+"account.sign_in.footer" = "可選。登入後，這裡會顯示你選擇分享的名字和電子郵件。登入不會同步或備份歷史記錄。不登入，所有功能照常使用。";
 "account.sign_out" = "登出";
 
 "settings.language" = "語言";
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "「得體 / 銳利 / 狠」始終在本機執行,從不使用雲端。";
 
 "settings.about_ai.title" = "關於 AI";
-"settings.about_ai.body" = "「體面 / 銳利 / 狠 / 改成能發的」用 Apple 本地 Foundation Models 框架運行 —— 這些內容我們永遠看不到。在無法使用該模型的裝置上,這三檔和「改成能發的」改寫會改為顯示帶明確標註的預設範例;預設範例永遠不扣額度。「發洩 / 痛罵」可透過我們自有的雲端代理轉發給第三方 LLM 提供商以獲得更強的發洩效果,但僅在你首次明確同意後(由你選擇,且隨時可在此變更)。另外,你儲存的歷史記錄會透過你自己的私人 iCloud 帳戶在各裝置間同步 —— 那是 Apple 的儲存空間,不是我們的,我們無法讀取。在 iOS 26、macOS 26 或以上版本,App 也可能向 Apple 要求你的年齡層;只在這部裝置上判斷,不會傳給我們。";
+"settings.about_ai.body" = "「得體」「銳利」「狠」和「改成能發的」用 Apple 的裝置端模型在這台裝置上執行，這些內容我們看不到。沒有這個模型的裝置，三檔強度會改為顯示預設範例，有清楚標示，也不扣點數；「改成能發的」不提供。你用「發洩」和「痛罵」寫的內容會經過我們自有的雲端代理轉給第三方 AI，而且只在你同意之後。第一次使用時會問你，之後隨時可以在「設定 → AI 與隱私」變更。你的歷史記錄、設定和點數儲存在這台裝置上，不會同步到你的其他裝置。在 iPhone 和 iPad 上，刪除 App 會一起刪除這些內容。在 iOS 26、macOS 26 或以上版本，App 也可能向 Apple 要求你的年齡層；只在這台裝置上判斷，不會傳給我們。";
 
 "settings.subscription.upgrade" = "升級到 Pro";
 "settings.subscription.manage" = "管理訂閱";
@@ -189,7 +189,7 @@
 "paywall.continue_free" = "繼續免費使用";
 "paywall.success.title" = "你已是 Pro";
 "paywall.success.body" = "這台裝置上可以用：痛罵（經你同意後走雲端）、狠、全部 24 種風格且每則 3 個版本、吵架模擬器、無限歷史，而且不扣點數。";
-"paywall.success.body.curated" = "這台裝置上可以用：痛罵（經你同意後走雲端）、用你選的 Pro 風格寫痛罵和發洩、無限歷史，而且不扣點數。狠、3 個版本、吵架模擬器，以及風格用在可直接傳送的回擊，需要 Apple Intelligence，這台裝置上會顯示預設範例。";
+"paywall.success.body.curated" = "這台裝置上可以用：痛罵（經你同意後走雲端）、用你選的 Pro 風格寫痛罵和發洩、無限歷史，而且不扣點數。狠、3 個版本，以及風格用在可直接傳送的回擊，需要 Apple Intelligence，這台裝置上會顯示預設範例。吵架模擬器也需要 Apple Intelligence，這台裝置上無法使用。";
 "paywall.success.done" = "知道了";
 "paywall.error.title" = "購買沒有完成";
 "paywall.pending.title" = "等待核准";
@@ -217,6 +217,7 @@
 "settings.credits.balance" = "點數";
 "settings.credits.buy" = "取得更多點數";
 "paywall.loading" = "載入中…";
+"paywall.load_failed" = "價格沒有載入。檢查一下網路，再點這裡重試。";
 
 // MARK: - Paywall legal (Apple 3.1.2(c) — auto-renew disclosure + EULA/Privacy)
 "paywall.length.day" = "%d 天";
@@ -237,7 +238,6 @@
 "safety.output_blocked" = "AI 這次的輸出我們沒接受,請再試一次。";
 "roast.error.unavailable" = "本地 AI 暫不可用,顯示的是預設範例。";
 "roast.notice.curated" = "預設範例 —— 並非根據你輸入的內容生成。";
-"rewrite.notice.curated" = "「改成能發的」回傳的是預設範例 —— 你的草稿沒有被改寫。";
 "roast.notice.nocredit" = "不扣額度。";
 "roast.notice.reason.apple_intelligence" = "要根據你輸入的內容生成，需要 Apple Intelligence：iPhone 15 Pro 或更新機型、iOS 26 以上，並在「設定」中以支援的語言開啟。";
 "roast.notice.reason.apple_intelligence.mac" = "要根據你輸入的內容生成，需要 Apple Intelligence：搭載 Apple 晶片的 Mac、macOS 26 以上，並在「系統設定」中以支援的語言開啟。";
@@ -310,7 +310,7 @@
 
 "explore.tools.section" = "工具";
 "explore.samples.section" = "範例集";
-"explore.samples.cta" = "瀏覽 17 個範例情境";
+"explore.samples.cta" = "瀏覽範例情境";
 "sample.badge.standard" = "範例";
 "sample.badge.vent_demo" = "先罵後發";
 
@@ -446,7 +446,7 @@
 "intensity.feral.name" = "痛罵";
 "intensity.feral.blurb" = "私密痛罵草稿,可帶髒話。";
 "intensity.vent.name" = "發洩";
-"intensity.vent.blurb" = "只給自己看的發洩稿,稍後可改成能發的。";
+"intensity.vent.blurb" = "只給自己看的發洩稿。";
 
 /* === 發洩 / 可發送 卡片 === */
 "output.kind.vent_draft.label" = "發洩稿 · 僅自己看";
@@ -454,7 +454,9 @@
 "output.kind.sendable_reply.label" = "可發送版";
 "output.vent.disclosure" = "發洩稿是私密的,不要直接發。需要真發,點下面讓 AI 改一版能發的。";
 "output.feral.disclosure" = "痛罵稿是私密的,把火氣先吐乾淨就好。不要直接發。點下面讓 AI 改一版能用的。";
+"output.private.disclosure.no_model" = "這份草稿只給你自己看，不要直接發。要改成能發的版本，需要 Apple Intelligence，但這台裝置上現在無法使用。";
 "output.rewrite.button" = "改成能發的";
+"output.rewrite.again" = "再改一版";
 "output.rewrite.in_progress" = "正在降溫…";
 
 /* === 事件線程 === */
@@ -501,7 +503,7 @@
 "mood.petty.name" = "斤斤計較";
 "mood.amused.name" = "想笑";
 
-"rewrite.fallback.unavailable" = "這次沒改出來。發洩稿留給你。";
+"rewrite.fallback.unavailable" = "這次沒改出來。草稿還在。";
 
 /* === Crisis support (Pillar D) === */
 "crisis.title" = "你並不孤單";

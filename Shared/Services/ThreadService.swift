@@ -64,7 +64,7 @@ enum ThreadService {
         for (i, turn) in turns.enumerated() {
             let results = turn.results ?? []
             let pick = results.first(where: { $0.isFavorite })
-                ?? results.first(where: { $0.kind == .sendableReply })
+                ?? results.filter { $0.kind == .sendableReply }.max { $0.generatedAt < $1.generatedAt }
                 ?? results.first
             lines.append("Round \(i + 1) update: \(turn.situation)")
             if let pick {

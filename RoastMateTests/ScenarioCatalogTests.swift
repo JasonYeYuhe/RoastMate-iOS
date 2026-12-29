@@ -34,6 +34,27 @@ final class ScenarioCatalogTests: XCTestCase {
         }
     }
 
+    /// Without Apple's model only Vent gives an answer that read the text.
+    func testTilesStartInVentWithoutTheOnDeviceModel() {
+        for s in catalog.all {
+            XCTAssertEqual(s.startingIntensity(onDeviceModelAvailable: true), s.intensity)
+            XCTAssertEqual(s.startingIntensity(onDeviceModelAvailable: false), .vent)
+        }
+    }
+
+    /// A tapped sample never puts a free user on a locked style.
+    func testSampleTilesKeepAFreeUserOnAFreeStyle() throws {
+        let styles = StyleCatalog.shared
+        let samples = SampleRoastsCatalog.shared.all
+        let pro = try XCTUnwrap(samples.first { styles.style(id: $0.styleId)?.tier == .pro })
+        let free = try XCTUnwrap(samples.first { styles.style(id: $0.styleId)?.tier == .free })
+        let mine = try XCTUnwrap(styles.all.first { $0.tier == .free && $0.id != styles.defaultStyleId }).id
+        XCTAssertEqual(pro.startingStyleId(current: mine, isPro: false), mine)
+        XCTAssertEqual(pro.startingStyleId(current: pro.styleId, isPro: false), styles.defaultStyleId)
+        XCTAssertEqual(pro.startingStyleId(current: mine, isPro: true), pro.styleId)
+        XCTAssertEqual(free.startingStyleId(current: mine, isPro: false), free.styleId)
+    }
+
     func testPromptLocalizationAndFallback() {
         for s in catalog.all {
             XCTAssertFalse(s.prompt["en"]?.isEmpty ?? true, "\(s.id): missing en prompt")

@@ -37,15 +37,12 @@ final class RoastGeneratorViewModel {
     /// `.error` would render zero cards and block the default action on every
     /// device without an on-device model (App Review 2.1 risk).
     var curatedNotice: Bool = false
-    /// True when the "make it sendable" rewrite returned curated text.
-    /// SEPARATE from `curatedNotice` on purpose: on a no-FM device with cloud
-    /// consent, the vent draft above it can be real, PAID, model-written cloud
-    /// output while the rewrite (which has no cloud path at all) is canned.
-    /// Reusing one screen-level flag would label that paid draft as canned.
-    var rewriteCurated: Bool = false
-    /// Why the results / the rewrite are curated; shown under the banner.
+    /// Why the results are curated; shown under the banner.
     var curatedReason: CuratedReason?
-    var rewriteCuratedReason: CuratedReason?
+    /// Text in the editor that is not waiting for an answer: answered, being
+    /// answered, or an untouched tile. A voice vent replaces it; anything else
+    /// the user wrote is kept.
+    private var settledText: String?
 
     /// Drives the one-time 5.1.2(i) cloud-AI consent sheet. Set when a
     /// Vent/Feral generation needs explicit permission before any
@@ -99,6 +96,7 @@ final class RoastGeneratorViewModel {
         switch SafetyFilter.crisisSignal(text) {
         case .hard:
             crisisBanner = false
+            settledText = text
             state = .crisis
             return
         case .soft:
@@ -171,9 +169,8 @@ final class RoastGeneratorViewModel {
         rewriteError = nil
         proPreview = .none
         curatedNotice = false
-        rewriteCurated = false
         curatedReason = nil
-        rewriteCuratedReason = nil
+        settledText = text
         let requestedIntensity = selectedIntensity
         do {
             let output = try await RoastEngine.shared.generateDetailed(
@@ -240,10 +237,8 @@ final class RoastGeneratorViewModel {
             }
             state = .results
             Haptics.play(.generated)
-        } catch let err as RoastError {
-            state = .error(err.localizedDescription)
-            Haptics.play(.error)
         } catch {
+            settledText = nil
             state = .error(error.localizedDescription)
             Haptics.play(.error)
         }
@@ -269,41 +264,15 @@ final class RoastGeneratorViewModel {
         context: ModelContext,
         locale: Locale
     ) async {
-        guard draft.kind == .ventDraft, rewritingDraftId == nil else { return }
-        guard let style = StyleCatalog.shared.style(id: draft.styleId) else {
-            rewriteError = String(localized: "error.generic")
-            return
-        }
-
+        guard rewritingDraftId == nil else { return }
         rewritingDraftId = draft.id
         rewriteError = nil
-        rewriteCurated = false
-        rewriteCuratedReason = nil
         do {
-            let rewritten = try await RoastEngine.shared.rewriteAsSendableDetailed(
-                ventDraft: draft.text,
-                originalSituation: session.situation,
-                style: style,
-                locale: locale
-            )
-            // Without an on-device model this "rewrite" is a random curated
-            // ROAST line, not a rewrite of the user's draft — and it gets a
-            // Share button. Label it with the same note the generator uses.
-            rewriteCurated = (rewritten.provenance == .curated)
-            rewriteCuratedReason = rewriteCurated
-                ? .forRewrite(onDeviceModelAvailable: RoastEngine.isOnDeviceModelAvailable)
-                : nil
-            HistoryService.appendSendableReply(
-                toSession: session,
-                sourceVentDraft: draft,
-                rewrittenText: rewritten.text,
-                context: context
-            )
-            currentSession = session
-            Haptics.play(.generated)
-        } catch let err as RoastError {
-            rewriteError = err.localizedDescription
-            Haptics.play(.error)
+            if try await RewriteCoordinator.rewriteAsSendable(
+                draft: draft, session: session, context: context, locale: locale) != nil {
+                currentSession = session
+                Haptics.play(.generated)
+            }
         } catch {
             rewriteError = error.localizedDescription
             Haptics.play(.error)
@@ -319,17 +288,16 @@ final class RoastGeneratorViewModel {
     func applyVoiceTranscript(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        let typed = situation.trimmingCharacters(in: .whitespacesAndNewlines)
+        situation = VoiceTranscript.joined(
+            existing: typed, spoken: trimmed, existingIsPending: typed != settledText)
         // Never clobber an in-flight run. This used to reset `state` to `.idle`
         // unconditionally, which re-enabled the Generate button mid-generation
         // and walked straight past the `state == .loading` re-entrancy guard —
         // two concurrent runs, racing on `currentSession`. Keep the prefill,
         // leave the state alone. `generate()` captured its own copy of the text
         // before its first `await`, so mutating `situation` here is safe.
-        guard state != .loading else {
-            situation = trimmed
-            return
-        }
-        situation = trimmed
+        guard state != .loading else { return }
         currentSession = nil
         rewriteError = nil
         crisisBanner = false
@@ -342,8 +310,11 @@ final class RoastGeneratorViewModel {
     /// goes through the normal credit/Pro gating on Generate.
     func loadScenario(_ scenario: Scenario, locale: Locale) {
         situation = scenario.prompt(for: locale)
+        settledText = situation
         selectedStyleId = scenario.defaultStyleId
-        selectedIntensity = scenario.intensity
+        selectedIntensity = scenario.startingIntensity(
+            onDeviceModelAvailable: RoastEngine.isOnDeviceModelAvailable
+        )
         currentSession = nil
         rewriteError = nil
         crisisBanner = false
@@ -382,7 +353,8 @@ final class RoastGeneratorViewModel {
 
     func loadSample(_ sample: SampleRoast, locale: Locale) {
         situation = sample.situation(for: locale)
-        selectedStyleId = sample.styleId
+        settledText = situation
+        selectedStyleId = sample.startingStyleId(current: selectedStyleId, isPro: StoreService.shared.isPro)
         // Was a hard-coded `.sharp`, i.e. curated text on a device without
         // the on-device model.
         selectedIntensity = .firstSessionDefault(

@@ -16,10 +16,6 @@ struct HistorySessionDetailView: View {
 
     @State private var rewritingDraftId: UUID?
     @State private var rewriteError: String?
-    /// The rewrite returned curated text — label it. Without an on-device
-    /// model this row is a random canned roast that never read the draft, and
-    /// it gets a share-as-image button.
-    @State private var rewriteCurated = false
 
     private var orderedResults: [GeneratedRoast] {
         (session.results ?? []).sorted { $0.generatedAt < $1.generatedAt }
@@ -32,19 +28,13 @@ struct HistorySessionDetailView: View {
                     .font(.body)
                     .padding(.bottom)
 
-                if rewriteCurated {
-                    CuratedNoticeBanner(messageKey: "rewrite.notice.curated")
-                }
-
                 ForEach(orderedResults, id: \.id) { result in
                     GeneratedRoastCard(
                         result: result,
                         style: StyleCatalog.shared.style(id: result.styleId),
                         isRewriting: rewritingDraftId == result.id,
                         hasSendableReply: hasSendableReply(for: result),
-                        onRewrite: result.kind == .ventDraft && !hasSendableReply(for: result)
-                            ? { triggerRewrite(draft: result) }
-                            : nil
+                        onRewrite: { triggerRewrite(draft: result) }
                     )
                 }
 
@@ -79,23 +69,15 @@ struct HistorySessionDetailView: View {
         guard rewritingDraftId == nil else { return }
         rewritingDraftId = draft.id
         rewriteError = nil
-        rewriteCurated = false
         Task {
             defer { rewritingDraftId = nil }
             do {
-                let outcome = try await RewriteCoordinator.rewriteAsSendable(
-                    draft: draft,
-                    session: session,
-                    context: context,
-                    locale: locale
-                )
-                rewriteCurated = outcome?.isCurated ?? false
-                Haptics.play(.generated)
-            } catch let err as RoastError {
-                rewriteError = err.errorDescription
-                Haptics.play(.error)
+                if try await RewriteCoordinator.rewriteAsSendable(
+                    draft: draft, session: session, context: context, locale: locale) != nil {
+                    Haptics.play(.generated)
+                }
             } catch {
-                rewriteError = String(localized: "rewrite.fallback.unavailable")
+                rewriteError = error.localizedDescription
                 Haptics.play(.error)
             }
         }

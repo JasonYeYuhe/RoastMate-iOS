@@ -14,13 +14,13 @@
 // MARK: - Onboarding
 
 "onboarding.welcome.title" = "言いたかった一言を、形に。";
-"onboarding.welcome.body" = "RoastMateは、あなたのモヤモヤを上品で安全な言葉に変えます。多くのモードはAppleのオンデバイスAIで動作します。「吐き出し」と「罵倒」のプライベート下書きは、より強い表現のため当方のクラウドプロキシを利用できますが、あなたが明示的に許可した場合のみです — それまでは端末内で処理されます。";
+"onboarding.welcome.body" = "RoastMateは、あなたのモヤモヤを上品で安全な言葉に変えます。多くのモードはAppleのオンデバイスAIで動作します。「吐き出し」と「罵倒」の下書きは、あなたが許可した場合だけ、クラウドで生成します。許可するまでは、用意した例を、例であることを明記して表示します。";
 
 "onboarding.privacy.title" = "プライバシー優先。";
-"onboarding.privacy.body" = "「穏やか / 鋭い / 容赦なし」と「送信用書き直し」はAppleのオンデバイスFoundation Modelsで動作します。そのモデルを利用できない端末では、これらのモードと書き直しは、あらかじめ用意した例であることを明示したうえで表示されます。例の表示でクレジットを消費することはありません。「吐き出し」と「罵倒」は、あなたが明示的に許可した場合のみ、当方のクラウドプロキシ経由で第三者LLMが生成します。許可しない場合は、あらかじめ用意した例であることを明示して表示します。いずれの場合も当方が控えを保持することはありません。履歴はあなた自身のiCloudアカウントで同期され、当方は読み取れません。この許可は「設定 → AIとプライバシー」でいつでも確認・取り消しできます。";
+"onboarding.privacy.body" = "「穏やか」「鋭い」「容赦なし」は、この端末の中でAppleのモデルが書きます。このモデルを使えない端末では、代わりに用意した例を表示します。例にはその旨を明記し、クレジットは使いません。「送れる形にする」も同じモデルが必要なので、使えない端末では表示されません。「吐き出し」と「罵倒」は、あなたが許可した場合だけ、当方のクラウドプロキシを通じて第三者のAIが書きます。許可しない場合は、同じように用意した例を表示します。当方が控えを残すことはありません。履歴はこの端末に保存され、ほかの端末には同期されません。クラウドの許可は「設定 → AIとプライバシー」でいつでも変更できます。";
 
 "onboarding.safety.title" = "嫌がらせのためではなく、自己表現のために。";
-"onboarding.safety.body" = "RoastMateは自分の気持ちを言葉にするためのツールです。個人を標的にする目的ではありません。固有名、脅迫、差別的表現は自動的に除去されます。";
+"onboarding.safety.body" = "RoastMateは自分の気持ちを言葉にするためのツールです。個人を標的にするものではありません。AIには実名、脅し、差別的な表現を使わないよう指示し、フィルターで脅しの一部を止めています。見落とすこともあるので、送る前に読み返してください。";
 "onboarding.safety.acknowledge" = "理解しました";
 
 "ageGate.title" = "大人向けのユーモアを含みます";
@@ -115,7 +115,7 @@
 
 "account.signed_in.anonymous" = "Apple でサインイン済み";
 "account.sign_in.button.a11y" = "Apple でサインイン";
-"account.sign_in.footer" = "任意です。サインインするとお名前で呼びかけられ、将来のアップデートでは iCloud を通じて履歴を Apple デバイス間で同期できます。サインインしなくてもすべての機能が使えます。";
+"account.sign_in.footer" = "任意です。サインインすると、共有したお名前とメールアドレスがここに表示されます。サインインしても、履歴の同期やバックアップは行われません。サインインしなくてもすべての機能が使えます。";
 "account.sign_out" = "サインアウト";
 
 "settings.language" = "言語";
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "穏やか / 鋭い / 容赦なしは常にオンデバイスで動作し、クラウドは使いません。";
 
 "settings.about_ai.title" = "AIについて";
-"settings.about_ai.body" = "「冷静 / 鋭利 / 容赦なし / 送信用書き直し」はAppleのオンデバイスFoundation Modelsで動作し、その内容を当方が見ることはありません。そのモデルを利用できない端末では、これらのモードと書き直しは、あらかじめ用意した例であることを明示したうえで表示されます。例の表示でクレジットを消費することはありません。「吐き出し / 罵倒」は、あなたが初回に明示的に許可した場合に限り、当方のクラウドプロキシ経由で第三者LLMに転送され、より強いカタルシス出力を生成します(選ぶのはあなたで、ここでいつでも変更できます)。なお、保存された履歴はあなた自身のプライベートなiCloudアカウントで各端末に同期されます。これはAppleのストレージであり当方のものではなく、当方は読み取れません。iOS 26 / macOS 26以降では、Appleに年齢範囲を確認することもあります。判定はこの端末内だけで行い、当方には送信されません。";
+"settings.about_ai.body" = "「穏やか」「鋭い」「容赦なし」と「送れる形にする」は、Appleのモデルを使ってこの端末の中で動きます。その内容を当方が見ることはありません。このモデルを使えない端末では、3つのモードは代わりに用意した例を表示します。例にはその旨を明記し、クレジットは使いません。「送れる形にする」は表示されません。「吐き出し」と「罵倒」に入力した内容は、あなたが許可した場合だけ、当方のクラウドプロキシを通じて第三者のAIに送られます。初回に確認し、その後は「設定 → AIとプライバシー」でいつでも変更できます。履歴、設定、クレジットはこの端末に保存され、ほかの端末には同期されません。iPhoneとiPadでは、アプリを削除するとこれらも消えます。iOS 26 / macOS 26以降では、Appleに年齢範囲を確認することもあります。判定はこの端末内だけで行い、当方には送信されません。";
 
 "settings.subscription.upgrade" = "Proにアップグレード";
 "settings.subscription.manage" = "サブスクリプションを管理";
@@ -189,7 +189,7 @@
 "paywall.continue_free" = "無料のまま続ける";
 "paywall.success.title" = "Proになりました";
 "paywall.success.body" = "この端末で使えるもの：罵倒（許可するとクラウドで生成）、容赦なし、全24スタイル（返しは毎回3パターン）、口論シミュレーター、履歴無制限。クレジットは不要です。";
-"paywall.success.body.curated" = "この端末で使えるもの：罵倒（許可するとクラウドで生成）、選んだ Pro スタイルの口調での罵倒と吐き出し、履歴無制限。クレジットは不要です。容赦なし・3パターン・口論シミュレーター、送れる返しでのスタイルには Apple Intelligence が必要で、この端末ではあらかじめ用意した例を表示します。";
+"paywall.success.body.curated" = "この端末で使えるもの：罵倒（許可するとクラウドで生成）、選んだ Pro スタイルの口調での罵倒と吐き出し、履歴無制限。クレジットは不要です。容赦なし・3パターン、送れる返しでのスタイルには Apple Intelligence が必要で、この端末ではあらかじめ用意した例を表示します。口論シミュレーターにも Apple Intelligence が必要で、この端末では使えません。";
 "paywall.success.done" = "OK";
 "paywall.error.title" = "購入が完了しませんでした";
 "paywall.pending.title" = "承認待ち";
@@ -217,6 +217,7 @@
 "settings.credits.balance" = "クレジット";
 "settings.credits.buy" = "クレジットを追加";
 "paywall.loading" = "読み込み中…";
+"paywall.load_failed" = "価格を読み込めませんでした。通信環境を確認して、ここをタップしてもう一度お試しください。";
 
 // MARK: - Paywall legal (Apple 3.1.2(c) — auto-renew disclosure + EULA/Privacy)
 "paywall.length.day" = "%d 日間";
@@ -237,7 +238,6 @@
 "safety.output_blocked" = "AIの出力に問題があったため、表示できませんでした。もう一度お試しください。";
 "roast.error.unavailable" = "オンデバイスAIが現在利用できません。事前に用意した例を表示します。";
 "roast.notice.curated" = "あらかじめ用意した例です。入力内容からの生成ではありません。";
-"rewrite.notice.curated" = "「送れる形にする」の結果はあらかじめ用意した例です。あなたの下書きは書き直されていません。";
 "roast.notice.nocredit" = "クレジットは消費していません。";
 "roast.notice.reason.apple_intelligence" = "入力内容から生成するには Apple Intelligence が必要です（iPhone 15 Pro 以降、iOS 26 以降、対応言語で「設定」からオン）。";
 "roast.notice.reason.apple_intelligence.mac" = "入力内容から生成するには Apple Intelligence が必要です（Appleシリコン搭載のMac、macOS 26 以降、対応言語で「システム設定」からオン）。";
@@ -310,7 +310,7 @@
 
 "explore.tools.section" = "ツール";
 "explore.samples.section" = "サンプル集";
-"explore.samples.cta" = "17のサンプル状況を見る";
+"explore.samples.cta" = "サンプルを見る";
 "sample.badge.standard" = "サンプル";
 "sample.badge.vent_demo" = "吐き出し→送信";
 
@@ -446,7 +446,7 @@
 "intensity.feral.name" = "罵倒";
 "intensity.feral.blurb" = "非公開の罵倒下書き。下品な言葉あり。";
 "intensity.vent.name" = "吐き出し";
-"intensity.vent.blurb" = "自分だけの吐き出し草稿。後で送れる形にできます。";
+"intensity.vent.blurb" = "自分だけの吐き出し草稿。";
 
 /* === 吐き出し / 送信可 カード === */
 "output.kind.vent_draft.label" = "吐き出し草稿 · 自分用";
@@ -454,7 +454,9 @@
 "output.kind.sendable_reply.label" = "送信可能な返し";
 "output.vent.disclosure" = "吐き出し草稿はプライベートです。そのままは送らず、下のボタンで送れる版に変えましょう。";
 "output.feral.disclosure" = "罵倒草稿はプライベートで、怒りをそのまま吐き出すためのものです。そのままは送らず、下のボタンで使える形に直しましょう。";
+"output.private.disclosure.no_model" = "この下書きは自分用です。そのままは送らないでください。送れる形にするには Apple Intelligence が必要ですが、この端末では使えないか、オフになっています。";
 "output.rewrite.button" = "送れる形にする";
+"output.rewrite.again" = "もう一度書き直す";
 "output.rewrite.in_progress" = "温度を下げています…";
 
 /* === 出来事スレッド === */
@@ -501,7 +503,7 @@
 "mood.petty.name" = "ねちっこい";
 "mood.amused.name" = "あきれ笑い";
 
-"rewrite.fallback.unavailable" = "今回は書き換えられませんでした。吐き出し草稿はあなたのものです。";
+"rewrite.fallback.unavailable" = "今回は書き換えられませんでした。下書きはそのまま残っています。";
 
 /* === Crisis support (Pillar D) === */
 "crisis.title" = "あなたは一人じゃない";

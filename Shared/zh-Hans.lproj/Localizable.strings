@@ -14,13 +14,13 @@
 // MARK: - Onboarding
 
 "onboarding.welcome.title" = "把心里那句话写出来。";
-"onboarding.welcome.body" = "「帮你骂」把你的不爽变成俏皮、安全、可以发出去的话。多数模式跑在 Apple 本地 AI 上;「发泄」和「痛骂」可以走云端代理获得更猛的输出 — 但仅在你明确同意后才会,在此之前一律留在本地。";
+"onboarding.welcome.body" = "「帮你骂」把你的不爽变成俏皮、安全、可以发出去的话。多数模式用 Apple 的设备端模型生成。「发泄」和「痛骂」的私密草稿在云端生成，而且只在你同意之后；在那之前，只显示有标注的预设示例。";
 
 "onboarding.privacy.title" = "默认私密。";
-"onboarding.privacy.body" = "「体面 / 锐利 / 狠」三档强度和「改成能发的」改写,都用 Apple 本地 Foundation Models 运行。在无法使用该模型的设备上,这三档和「改成能发的」改写会改为显示带明确标注的预设示例;预设示例永远不扣额度。「发泄」和「痛骂」由第三方 LLM 生成,经我们自有的云端代理 —— 但仅在你明确授权后;不授权的话,会显示带明确标注的预设示例。无论哪种方式,我们都不会保留副本。你的历史记录通过你自己的 iCloud 账户同步,我们无法读取。可随时在「设置 → AI 与隐私」里查看或撤销该授权。";
+"onboarding.privacy.body" = "「体面」「锐利」「狠」由 Apple 的设备端模型在这台设备上生成。没有这个模型的设备会显示预设示例，有明确标注，也不扣点数。「改成能发的」也要用这个模型，没有的话就不提供。「发泄」和「痛骂」由第三方 AI 生成，经过我们自有的云端代理，而且只在你同意之后；不同意的话，会显示有标注的预设示例。我们不保留副本。你的历史记录保存在这台设备上，不会同步到你的其他设备。云端授权随时可以在「设置 → AI 与隐私」里更改。";
 
-"onboarding.safety.title" = "为自我表达,而非攻击他人。";
-"onboarding.safety.body" = "「帮你骂」帮你说出自己的感受,不用于针对具体的人。我们会自动去掉姓名、威胁和侮辱性词汇。";
+"onboarding.safety.title" = "为自我表达，而非攻击他人。";
+"onboarding.safety.body" = "「帮你骂」帮你说出自己的感受，不用于针对具体的人。我们要求 AI 不用真名，不写威胁或歧视性的内容，另外有过滤器拦下一部分威胁。但不是每次都拦得住，发出去之前请先看一遍。";
 "onboarding.safety.acknowledge" = "我明白了";
 
 "ageGate.title" = "成人幽默内容";
@@ -115,7 +115,7 @@
 
 "account.signed_in.anonymous" = "已通过 Apple 登录";
 "account.sign_in.button.a11y" = "使用 Apple 登录";
-"account.sign_in.footer" = "可选。登录后我们能用你的名字称呼你,未来还能通过 iCloud 在你的 Apple 设备间同步历史记录。不登录,所有功能照常使用。";
+"account.sign_in.footer" = "可选。登录后，这里会显示你选择分享的名字和邮箱。登录不会同步或备份历史记录。不登录，所有功能照常使用。";
 "account.sign_out" = "退出登录";
 
 "settings.language" = "语言";
@@ -143,7 +143,7 @@
 "cloud.consent.footnote" = "「体面 / 锐利 / 狠」始终本地运行,从不使用云端。";
 
 "settings.about_ai.title" = "关于 AI";
-"settings.about_ai.body" = "「体面 / 锐利 / 狠 / 改成能发的」用 Apple 本地 Foundation Models 框架运行 —— 这些内容我们永远看不到。在无法使用该模型的设备上,这三档和「改成能发的」改写会改为显示带明确标注的预设示例;预设示例永远不扣额度。「发泄 / 痛骂」可以通过我们自有的云端代理转发给第三方 LLM 提供商以获得更强的发泄效果,但仅在你首次明确同意后(由你选择,且随时可在此更改)。另外,你保存的历史记录会通过你自己的私人 iCloud 账户在各设备间同步 —— 那是 Apple 的存储,不是我们的,我们无法读取。在 iOS 26、macOS 26 或更高版本上,App 也可能向 Apple 请求你的年龄段;只在本机判断,不会发送给我们。";
+"settings.about_ai.body" = "「体面」「锐利」「狠」和「改成能发的」用 Apple 的设备端模型在这台设备上运行，这些内容我们看不到。没有这个模型的设备，三档强度会改为显示预设示例，有明确标注，也不扣点数；「改成能发的」不提供。你用「发泄」和「痛骂」写的内容会经过我们自有的云端代理转给第三方 AI，而且只在你同意之后。第一次使用时会问你，之后随时可以在「设置 → AI 与隐私」里更改。你的历史记录、设置和点数保存在这台设备上，不会同步到你的其他设备。在 iPhone 和 iPad 上，删除 App 会一起删除这些内容。在 iOS 26、macOS 26 或更高版本上，App 也可能向 Apple 请求你的年龄段；只在本机判断，不会发送给我们。";
 
 "settings.subscription.upgrade" = "升级到 Pro";
 "settings.subscription.manage" = "管理订阅";
@@ -189,7 +189,7 @@
 "paywall.continue_free" = "继续免费使用";
 "paywall.success.title" = "你已是 Pro";
 "paywall.success.body" = "这台设备上可以用：痛骂（经你同意后走云端）、狠、全部 24 种风格且每条 3 个版本、吵架模拟器、无限历史，而且不耗点数。";
-"paywall.success.body.curated" = "这台设备上可以用：痛骂（经你同意后走云端）、用你选的 Pro 风格写痛骂和发泄、无限历史，而且不耗点数。狠、3 个版本、吵架模拟器，以及风格用在可直接发送的回击，需要 Apple 智能，这台设备上会显示预设示例。";
+"paywall.success.body.curated" = "这台设备上可以用：痛骂（经你同意后走云端）、用你选的 Pro 风格写痛骂和发泄、无限历史，而且不耗点数。狠、3 个版本，以及风格用在可直接发送的回击，需要 Apple 智能，这台设备上会显示预设示例。吵架模拟器也需要 Apple 智能，这台设备上无法使用。";
 "paywall.success.done" = "知道了";
 "paywall.error.title" = "购买没有完成";
 "paywall.pending.title" = "等待批准";
@@ -217,6 +217,7 @@
 "settings.credits.balance" = "点数";
 "settings.credits.buy" = "获取更多点数";
 "paywall.loading" = "加载中…";
+"paywall.load_failed" = "价格没有加载出来。检查一下网络，再点这里重试。";
 
 // MARK: - Paywall legal (Apple 3.1.2(c) — auto-renew disclosure + EULA/Privacy)
 "paywall.length.day" = "%d 天";
@@ -237,7 +238,6 @@
 "safety.output_blocked" = "AI 这次的输出我们没接受,请再试一次。";
 "roast.error.unavailable" = "本地 AI 暂不可用,显示的是预设示例。";
 "roast.notice.curated" = "预设示例 —— 并非根据你输入的内容生成。";
-"rewrite.notice.curated" = "「改成能发的」返回的是预设示例 —— 你的草稿没有被改写。";
 "roast.notice.nocredit" = "不扣额度。";
 "roast.notice.reason.apple_intelligence" = "根据你输入的内容生成需要 Apple 智能：iPhone 15 Pro 或更新机型、iOS 26 或更高版本，并在「设置」中以支持的语言开启。";
 "roast.notice.reason.apple_intelligence.mac" = "根据你输入的内容生成需要 Apple 智能：搭载 Apple 芯片的 Mac、macOS 26 或更高版本，并在「系统设置」中以支持的语言开启。";
@@ -310,7 +310,7 @@
 
 "explore.tools.section" = "工具";
 "explore.samples.section" = "示例画廊";
-"explore.samples.cta" = "浏览 17 个示例场景";
+"explore.samples.cta" = "浏览示例场景";
 "sample.badge.standard" = "示例";
 "sample.badge.vent_demo" = "先骂后发";
 
@@ -446,7 +446,7 @@
 "intensity.feral.name" = "痛骂";
 "intensity.feral.blurb" = "私密痛骂草稿,可带脏话。";
 "intensity.vent.name" = "发泄";
-"intensity.vent.blurb" = "只给自己看的发泄稿,稍后可改成能发的。";
+"intensity.vent.blurb" = "只给自己看的发泄稿。";
 
 /* === 发泄 / 可发送 卡片 === */
 "output.kind.vent_draft.label" = "发泄稿 · 仅自己看";
@@ -454,7 +454,9 @@
 "output.kind.sendable_reply.label" = "可发送版";
 "output.vent.disclosure" = "发泄稿是私密的,不要直接发。需要真发,点下面让 AI 改一版能发的。";
 "output.feral.disclosure" = "痛骂稿是私密的,把火气先吐干净就好。不要直接发。点下面让 AI 改一版能用的。";
+"output.private.disclosure.no_model" = "这份草稿只给你自己看，不要直接发。要改成能发的版本，需要 Apple 智能，但这台设备上现在用不了。";
 "output.rewrite.button" = "改成能发的";
+"output.rewrite.again" = "再改一版";
 "output.rewrite.in_progress" = "正在降温…";
 
 /* === 事件线程 === */
@@ -501,7 +503,7 @@
 "mood.petty.name" = "斤斤计较";
 "mood.amused.name" = "想笑";
 
-"rewrite.fallback.unavailable" = "这次没改出来。发泄稿留给你。";
+"rewrite.fallback.unavailable" = "这次没改出来。草稿还在。";
 
 /* === Crisis support (Pillar D) === */
 "crisis.title" = "你并不孤单";

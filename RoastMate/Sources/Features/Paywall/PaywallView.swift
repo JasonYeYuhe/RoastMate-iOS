@@ -50,13 +50,19 @@ struct PaywallView: View {
                 Divider()
                 creditPacksSection
 
-                Button("paywall.restore") {
+                Button {
                     Task { @MainActor in
                         notice = PurchaseNotice.forRestore(await store.restorePurchases())
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("paywall.restore")
+                        if store.activity == .restoring { ProgressView().controlSize(.small) }
                     }
                 }
                 .font(.footnote)
                 .frame(maxWidth: .infinity)
+                .disabled(store.activity != nil)
 
                 Button("paywall.continue_free") {
                     isPresented = false
@@ -67,22 +73,7 @@ struct PaywallView: View {
             }
             .padding(24)
             // Separate view from the success alert below so both can attach.
-            .alert(
-                LocalizedStringKey(notice?.titleKey ?? "paywall.error.title"),
-                isPresented: Binding(
-                    get: { notice != nil },
-                    set: { if !$0 { notice = nil } }
-                ),
-                presenting: notice
-            ) { _ in
-                Button("common.ok", role: .cancel) {}
-            } message: { notice in
-                if let key = notice.messageKey {
-                    Text(LocalizedStringKey(key))
-                } else {
-                    Text(notice.detail ?? "")
-                }
-            }
+            .purchaseNoticeAlert($notice)
         }
         .frame(minWidth: 360, minHeight: 480)
         // After purchase: say what Pro gives ON THIS DEVICE, then close the
@@ -96,9 +87,8 @@ struct PaywallView: View {
         .alert("paywall.success.title", isPresented: $showProConfirmation) {
             Button("paywall.success.done") { isPresented = false }
         } message: {
-            Text(RoastEngine.isOnDeviceModelAvailable
-                 ? LocalizedStringKey("paywall.success.body")
-                 : LocalizedStringKey("paywall.success.body.curated"))
+            Text(LocalizedStringKey(PurchaseNotice.proActive(
+                onDeviceModelAvailable: RoastEngine.isOnDeviceModelAvailable).messageKey ?? ""))
         }
         // α3: callers tag the impression with a source via
         // `EventLedger.shared.recordPaywallImpression(source:)` at the
@@ -107,13 +97,17 @@ struct PaywallView: View {
         // double-counting and keeps the source attribution accurate.
         .task {
             installSettlerIfNeeded()
-            await store.loadProducts()
-            for product in store.products {
-                guard let subscription = product.subscription,
-                      subscription.introductoryOffer?.paymentMode == .freeTrial else { continue }
-                trialEligible[product.id] = await subscription.isEligibleForIntroOffer
-            }
+            await loadPlans()
             await store.settleConsumables()
+        }
+    }
+
+    private func loadPlans() async {
+        await store.loadProducts()
+        for product in store.products {
+            guard let subscription = product.subscription,
+                  subscription.introductoryOffer?.paymentMode == .freeTrial else { continue }
+            trialEligible[product.id] = await subscription.isEligibleForIntroOffer
         }
     }
 
@@ -209,9 +203,7 @@ struct PaywallView: View {
                     }
                 }
                 Spacer()
-                Text(product.displayPrice)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.orange)
+                price(product)
             }
             .padding()
             .background(
@@ -220,6 +212,7 @@ struct PaywallView: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(store.activity != nil)
     }
 
     // MARK: - Pro (PRIMARY — unlocks the marquee modes + unlimited + every style)
@@ -352,9 +345,7 @@ struct PaywallView: View {
                     }
                 }
                 Spacer()
-                Text(product.displayPrice)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.orange)
+                price(product)
             }
             .padding()
             .background(
@@ -363,7 +354,19 @@ struct PaywallView: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(store.activity != nil)
         .accessibilityIdentifier("paywall.plan.\(product.id)")
+    }
+
+    @ViewBuilder
+    private func price(_ product: Product) -> some View {
+        if store.activity == .buying(product.id) {
+            ProgressView().controlSize(.small)
+        } else {
+            Text(product.displayPrice)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.orange)
+        }
     }
 
     /// Runs a purchase and reports anything except success or the buyer
@@ -441,12 +444,26 @@ struct PaywallView: View {
         .padding(.top, 8)
     }
 
+    /// In place of prices that aren't there: still loading, or tap to retry.
+    @ViewBuilder
     private var loadingRow: some View {
-        Text("paywall.loading")
-            .font(.callout)
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
+        if store.productLoadEnded {
+            Button {
+                Task { await loadPlans() }
+            } label: {
+                Label("paywall.load_failed", systemImage: "arrow.clockwise")
+                    .font(.callout)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+            }
+            .accessibilityIdentifier("paywall.retry")
+        } else {
+            Text("paywall.loading")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
+        }
     }
 
     // MARK: - Wallet settlement
@@ -472,6 +489,28 @@ struct PaywallView: View {
             } catch {
                 ctx.rollback()
                 return false
+            }
+        }
+    }
+}
+
+extension View {
+    /// Shows a `PurchaseNotice`; the paywall and Settings share it.
+    func purchaseNoticeAlert(_ notice: Binding<PurchaseNotice?>) -> some View {
+        alert(
+            LocalizedStringKey(notice.wrappedValue?.titleKey ?? "paywall.error.title"),
+            isPresented: Binding(
+                get: { notice.wrappedValue != nil },
+                set: { if !$0 { notice.wrappedValue = nil } }
+            ),
+            presenting: notice.wrappedValue
+        ) { _ in
+            Button("common.ok", role: .cancel) {}
+        } message: { notice in
+            if let key = notice.messageKey {
+                Text(LocalizedStringKey(key))
+            } else {
+                Text(notice.detail ?? "")
             }
         }
     }

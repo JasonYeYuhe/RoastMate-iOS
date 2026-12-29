@@ -30,11 +30,7 @@ import SwiftUI
 /// One home for the rule: every surface that renders engine output shows
 /// THIS view. Do not re-implement the copy inline.
 struct CuratedNoticeBanner: View {
-    /// Which claim to make. Defaults to the whole-results case; the rewrite
-    /// passes its own key, because on a no-FM device with cloud consent the
-    /// drafts above can be real paid output while only the rewrite is canned.
-    var messageKey: LocalizedStringKey = "roast.notice.curated"
-    /// Why, when the surface knows (the generator does). 1.7.1: the banner
+    /// Why, when the surface knows. 1.7.1: the banner
     /// used to state only *that* the text was canned.
     var reason: CuratedReason? = nil
 
@@ -47,7 +43,7 @@ struct CuratedNoticeBanner: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(messageKey)
+                Text("roast.notice.curated")
                 if let reason {
                     Text(LocalizedStringKey(reason.localizationKey))
                 }

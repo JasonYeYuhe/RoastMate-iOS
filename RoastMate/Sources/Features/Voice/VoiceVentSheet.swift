@@ -16,6 +16,7 @@ struct VoiceVentSheet: View {
     @State private var transcriber = VoiceVentTranscriber()
     @State private var gate: VoiceVentGate?
     @State private var startFailed = false
+    @State private var finished = false
 
     var body: some View {
         VStack(spacing: 20) {
@@ -126,6 +127,9 @@ struct VoiceVentSheet: View {
     }
 
     private func finish(send: Bool) {
+        // Once: a second tap would hand the same words over twice.
+        guard !finished else { return }
+        finished = true
         Task {
             let text = await transcriber.stop()
             if send { onComplete(text) }

@@ -50,18 +50,26 @@ final class PaywallFlowUITests: XCTestCase {
         }
     }
 
-    /// A free user loads the Pro-style sample (MBA, sample_02) and taps
-    /// Generate. Until 1.8.0 that showed the orange "quota exhausted" error.
-    @discardableResult
-    private func tapProSampleAndGenerate(_ app: XCUIApplication) -> Bool {
-        let sample = element(app, "sample.sample_02")
-        scrollTo(sample, in: app)
-        XCTAssertTrue(sample.waitForExistence(timeout: 10), "the Pro-style sample must be among the five shown")
-        sample.tap()
-        let generate = element(app, "generate_button")
-        scrollTo(generate, in: app)
-        generate.tap()
-        return element(app, "paywall.plan.\(yearly)").waitForExistence(timeout: 15)
+    private func intensity(_ app: XCUIApplication, _ raw: String) -> XCUIElement {
+        element(app, "intensity.\(raw)")
+    }
+
+    /// A free user taps the locked Savage chip.
+    private func tapSavage(_ app: XCUIApplication) -> Bool {
+        let savage = intensity(app, "savage")
+        XCTAssertTrue(savage.waitForExistence(timeout: 15))
+        let window = app.windows.firstMatch.frame
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        var drags = 0
+        // By frame: `isHittable` throws for an off-screen chip on iOS 18.5.
+        while !window.contains(CGPoint(x: savage.frame.midX, y: savage.frame.midY)), drags < 4 {
+            let y = savage.frame.midY
+            origin.withOffset(CGVector(dx: window.width * 0.85, dy: y)).press(
+                forDuration: 0.05, thenDragTo: origin.withOffset(CGVector(dx: window.width * 0.15, dy: y)))
+            drags += 1
+        }
+        savage.tap()
+        return app.buttons["Continue with free"].waitForExistence(timeout: 15)
     }
 
     /// Returns the app with the paywall open. A purchase in an earlier run
@@ -69,14 +77,14 @@ final class PaywallFlowUITests: XCTestCase {
     /// but only after the store has read it, so one relaunch is allowed.
     private func launchToPaywall() throws -> XCUIApplication {
         var app = launchEnglish()
-        if tapProSampleAndGenerate(app) { return app }
+        if tapSavage(app) { return app }
         app.terminate()
         app = launchEnglish()
-        if tapProSampleAndGenerate(app) { return app }
+        if tapSavage(app) { return app }
         throw XCTSkip("No paywall: this is a Debug build (always Pro). Run with -configuration Release.")
     }
 
-    func test_proSample_opensPaywall_yearlyFirst_trialShown_purchaseHandsOff() throws {
+    func test_lockedChip_opensPaywall_yearlyFirst_trialShown_purchaseHandsOff() throws {
         let app = try launchToPaywall()
 
         let yearlyRow = element(app, "paywall.plan.\(yearly)")
@@ -96,24 +104,54 @@ final class PaywallFlowUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: wait), "the success alert after the purchase")
         done.tap()
 
-        // Hand-off: the paywall closes, the Pro style the user reached for is
-        // selected, and the Generate they tapped runs once.
-        let chip = element(app, "style.mba_boss")
+        // Hand-off: the paywall closes and the chip the user reached for is on.
+        let chip = intensity(app, "savage")
         XCTAssertTrue(chip.waitForExistence(timeout: 10))
-        XCTAssertTrue(chip.isSelected, "the Pro style from the sample is selected after purchase")
-        // The Generate the user tapped runs once. Without an on-device model
-        // (every simulator) the sample's intensity is Vent, whose first run
-        // stops at the cloud-consent sheet; that sheet is raised only from
-        // inside generate(), so it proves the hand-off ran. Nothing is sent.
+        XCTAssertTrue(chip.isSelected, "Savage is selected after the purchase")
+    }
+
+    /// Until 1.9.3 a sample written in a Pro style led a free user from
+    /// Generate straight to the paywall.
+    func test_proSample_givesAFreeUserAnAnswer() throws {
+        let app = try launchToPaywall()
+        app.buttons["Continue with free"].tap()
+        let sample = element(app, "sample.sample_02")
+        XCTAssertTrue(sample.waitForExistence(timeout: 10), "the Pro-style sample must be among the five shown")
+        scrollTo(sample, in: app)
+        sample.tap()
         let generate = element(app, "generate_button")
-        let consent = app.buttons["Allow Cloud AI"]
+        scrollTo(generate, in: app)
+        generate.tap()
+        // The first Vent stops at the consent sheet. Nothing is sent.
+        XCTAssertTrue(app.buttons["Allow Cloud AI"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["Continue with free"].exists, "no paywall")
+    }
+
+    /// Prices that didn't load can be loaded again, with the trial line.
+    @MainActor
+    func test_failedPrices_canBeRetried() async throws {
+        let session = try XCTUnwrap(self.session)
+        try await session.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
+        let app = try launchToPaywall()
+        let retry = element(app, "paywall.retry")
+        XCTAssertTrue(retry.waitForExistence(timeout: 30), "a failed load offers a retry")
+        try await session.setSimulatedError(nil, forAPI: .loadProducts)
+        retry.tap()
+        XCTAssertTrue(element(app, "paywall.plan.\(yearly)").waitForExistence(timeout: 30), "prices after the retry")
+        XCTAssertTrue(element(app, "paywall.trial").waitForExistence(timeout: 10), "the trial line after the retry")
+    }
+
+    /// Restore in Settings was silent until 1.9.3.
+    func test_restoreInSettings_saysWhatHappened() throws {
+        let app = launchEnglish()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        let restore = app.buttons["Restore purchases"]
+        scrollTo(restore, in: app)
+        restore.tap()
+        let nothing = app.alerts["Nothing to restore"], pro = app.alerts["You're Pro"]
         var tries = 0
-        while !generate.label.contains("Generate again") && !consent.exists && tries < 20 {
-            sleep(1)
-            tries += 1
-        }
-        XCTAssertTrue(generate.label.contains("Generate again") || consent.exists,
-                      "the generation the user asked for ran after the purchase: \(generate.label)")
+        while !nothing.exists && !pro.exists && tries < 60 { sleep(1); tries += 1 }
+        XCTAssertTrue(nothing.exists || pro.exists, "Restore gave no answer")
     }
 
     func test_trialLine_hiddenOnceTheIntroIsUsed() throws {

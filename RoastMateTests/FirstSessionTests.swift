@@ -46,8 +46,6 @@ final class FirstSessionTests: XCTestCase {
                                                        consentGranted: true, onDeviceModelAvailable: false),
                            .cloudFailed)
         }
-        XCTAssertEqual(CuratedReason.forRewrite(onDeviceModelAvailable: false), .needsAppleIntelligence)
-        XCTAssertEqual(CuratedReason.forRewrite(onDeviceModelAvailable: true), .modelDeclined)
         // This bundle runs on iOS, so the iPhone wording.
         XCTAssertEqual(CuratedReason.needsAppleIntelligence.localizationKey, "roast.notice.reason.apple_intelligence")
     }

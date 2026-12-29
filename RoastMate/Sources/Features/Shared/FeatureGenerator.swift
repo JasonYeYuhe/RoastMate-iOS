@@ -43,12 +43,8 @@ final class FeatureGeneratorViewModel {
     /// model. Same contract as `RoastGeneratorViewModel.curatedNotice` — a
     /// non-error note, never an `.error` state.
     var curatedNotice: Bool = false
-    /// True when the "make it sendable" rewrite returned curated text.
-    /// SEPARATE from `curatedNotice` on purpose: on a no-FM device with cloud
-    /// consent, the vent draft above it can be real, PAID, model-written cloud
-    /// output while the rewrite (which has no cloud path at all) is canned.
-    /// Reusing one screen-level flag would label that paid draft as canned.
-    var rewriteCurated: Bool = false
+    /// Why the results are curated; shown under the banner.
+    var curatedReason: CuratedReason?
     /// Drives the 5.1.2(i) cloud-AI consent sheet on these tools, exactly as
     /// `RoastGeneratorViewModel.pendingCloudConsent` does on the Roast tab.
     var pendingCloudConsent: Bool = false
@@ -160,7 +156,8 @@ final class FeatureGeneratorViewModel {
         currentSession = nil
         rewriteError = nil
         curatedNotice = false
-        rewriteCurated = false
+        curatedReason = nil
+        let requestedIntensity = selectedIntensity
         do {
             let output = try await RoastEngine.shared.generateDetailed(
                 situation: text,
@@ -180,6 +177,14 @@ final class FeatureGeneratorViewModel {
                 try? context.save()
             }
             curatedNotice = output.isCurated
+            curatedReason = output.isCurated
+                ? .forGeneration(
+                    intensity: requestedIntensity,
+                    cloudAllowed: cloud.cloudAllowed,
+                    consentGranted: settings.cloudConsent == .granted,
+                    onDeviceModelAvailable: RoastEngine.isOnDeviceModelAvailable
+                )
+                : nil
             currentSession = HistoryService.saveSession(
                 situation: text,
                 mode: config.mode,
@@ -207,37 +212,15 @@ final class FeatureGeneratorViewModel {
         context: ModelContext,
         locale: Locale
     ) async {
-        guard draft.kind == .ventDraft, rewritingDraftId == nil else { return }
-        guard let style = StyleCatalog.shared.style(id: draft.styleId) else {
-            rewriteError = String(localized: "error.generic")
-            return
-        }
-
+        guard rewritingDraftId == nil else { return }
         rewritingDraftId = draft.id
         rewriteError = nil
-        rewriteCurated = false
         do {
-            let rewritten = try await RoastEngine.shared.rewriteAsSendableDetailed(
-                ventDraft: draft.text,
-                originalSituation: session.situation,
-                style: style,
-                locale: locale,
-                mode: session.mode
-            )
-            // A curated "rewrite" is a random roast line, not a rewrite of the
-            // user's draft — label it the same way the generator does.
-            rewriteCurated = (rewritten.provenance == .curated)
-            HistoryService.appendSendableReply(
-                toSession: session,
-                sourceVentDraft: draft,
-                rewrittenText: rewritten.text,
-                context: context
-            )
-            currentSession = session
-            Haptics.play(.generated)
-        } catch let err as RoastError {
-            rewriteError = err.localizedDescription
-            Haptics.play(.error)
+            if try await RewriteCoordinator.rewriteAsSendable(
+                draft: draft, session: session, context: context, locale: locale) != nil {
+                currentSession = session
+                Haptics.play(.generated)
+            }
         } catch {
             rewriteError = error.localizedDescription
             Haptics.play(.error)
@@ -416,7 +399,8 @@ struct FeatureGeneratorView: View {
                 } else {
                     Image(systemName: "flame.fill")
                 }
-                Text(viewModel.state == .idle ? "generator.generate" : "result.regenerate")
+                Text(viewModel.state == .loading ? "generator.loading"
+                     : viewModel.state == .idle ? "generator.generate" : "result.regenerate")
                     .font(.headline)
             }
             .frame(maxWidth: .infinity)
@@ -432,7 +416,7 @@ struct FeatureGeneratorView: View {
             Text("generator.intensity_label").font(.subheadline.weight(.semibold))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    ForEach(Intensity.allCases, id: \.self) { intensity in
+                    ForEach(Intensity.displayOrder, id: \.self) { intensity in
                         IntensityChip(
                             intensity: intensity,
                             isSelected: viewModel.selectedIntensity == intensity,
@@ -462,10 +446,7 @@ struct FeatureGeneratorView: View {
                     CrisisBanner()
                 }
                 if viewModel.curatedNotice {
-                    CuratedNoticeBanner()
-                }
-                if viewModel.rewriteCurated {
-                    CuratedNoticeBanner(messageKey: "rewrite.notice.curated")
+                    CuratedNoticeBanner(reason: viewModel.curatedReason)
                 }
                 if let message = viewModel.rewriteError {
                     HStack(alignment: .top, spacing: 8) {

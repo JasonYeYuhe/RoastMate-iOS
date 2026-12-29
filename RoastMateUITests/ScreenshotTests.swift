@@ -132,10 +132,11 @@ final class ScreenshotTests: XCTestCase {
             return
         }
         allow.tap()
-        let rewrite = app.buttons.matching(
-            NSPredicate(format: "label CONTAINS %@", spec.rewriteLabel)).firstMatch
-        guard rewrite.waitForExistence(timeout: 20) else {
-            XCTFail("No Vent result card ('\(spec.rewriteLabel)' never appeared).")
+        // Not the rewrite button: without Apple's model there is none.
+        let copy = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", spec.copyLabel)).firstMatch
+        guard copy.waitForExistence(timeout: 20) else {
+            XCTFail("No Vent result card ('\(spec.copyLabel)' never appeared).")
             return
         }
         guard app.staticTexts.matching(
@@ -151,13 +152,13 @@ final class ScreenshotTests: XCTestCase {
         // zh-Hans set shipped its card's buttons hidden behind the tab bar.
         let tabBarTop = app.tabBars.firstMatch.frame.minY
         var swipes = 0
-        while (!rewrite.isHittable || rewrite.frame.maxY > tabBarTop) && swipes < 4 {
+        while (!copy.isHittable || copy.frame.maxY > tabBarTop) && swipes < 4 {
             app.swipeUp(velocity: .slow)
             swipes += 1
         }
-        guard rewrite.isHittable, rewrite.frame.maxY <= tabBarTop else {
+        guard copy.isHittable, copy.frame.maxY <= tabBarTop else {
             XCTFail("The Vent result card never scrolled fully above the tab bar "
-                    + "(button maxY \(rewrite.frame.maxY), tab bar top \(tabBarTop)).")
+                    + "(button maxY \(copy.frame.maxY), tab bar top \(tabBarTop)).")
             return
         }
         settle()
@@ -614,11 +615,11 @@ final class ScreenshotTests: XCTestCase {
         let ventBlurbPrefix: String
         /// Start of Scenarios.json `boss_credit` prompt in this language.
         let scenarioPrefix: String
-        /// "generator.generate", "cloud.consent.allow", "output.rewrite.button"
+        /// "generator.generate", "cloud.consent.allow", "result.copy"
         /// and the start of "output.kind.vent_draft.label" in this language.
         let generateLabel: String
         let allowCloudLabel: String
-        let rewriteLabel: String
+        let copyLabel: String
         let ventDraftLabelPrefix: String
 
         init?(_ locale: String) {
@@ -627,25 +628,25 @@ final class ScreenshotTests: XCTestCase {
                 self.init(languageCode: "zh-Hans", settingsTabLabel: "设置",
                           ventLabel: "发泄", ventBlurbPrefix: "只给自己看的发泄稿",
                           scenarioPrefix: "我做的项目", generateLabel: "开始生成",
-                          allowCloudLabel: "允许使用云端 AI", rewriteLabel: "改成能发的",
+                          allowCloudLabel: "允许使用云端 AI", copyLabel: "复制",
                           ventDraftLabelPrefix: "发泄稿")
             case let s where s.hasPrefix("zh_Hant"):
                 self.init(languageCode: "zh-Hant", settingsTabLabel: "設定",
                           ventLabel: "發洩", ventBlurbPrefix: "只給自己看的發洩稿",
                           scenarioPrefix: "我做的專案", generateLabel: "開始生成",
-                          allowCloudLabel: "允許使用雲端 AI", rewriteLabel: "改成能發的",
+                          allowCloudLabel: "允許使用雲端 AI", copyLabel: "複製",
                           ventDraftLabelPrefix: "發洩稿")
             case let s where s.hasPrefix("ja"):
                 self.init(languageCode: "ja", settingsTabLabel: "設定",
                           ventLabel: "吐き出し", ventBlurbPrefix: "自分だけの吐き出し草稿",
                           scenarioPrefix: "自分が進めたプロジェクト", generateLabel: "生成する",
-                          allowCloudLabel: "クラウドAIを許可", rewriteLabel: "送れる形にする",
+                          allowCloudLabel: "クラウドAIを許可", copyLabel: "コピー",
                           ventDraftLabelPrefix: "吐き出し草稿")
             case let s where s.hasPrefix("en"):
                 self.init(languageCode: "en", settingsTabLabel: "Settings",
                           ventLabel: "Vent", ventBlurbPrefix: "Private vent draft",
                           scenarioPrefix: "My manager took credit", generateLabel: "Generate",
-                          allowCloudLabel: "Allow Cloud AI", rewriteLabel: "Make it sendable",
+                          allowCloudLabel: "Allow Cloud AI", copyLabel: "Copy",
                           ventDraftLabelPrefix: "Vent draft")
             default:
                 return nil
@@ -654,7 +655,7 @@ final class ScreenshotTests: XCTestCase {
 
         private init(languageCode: String, settingsTabLabel: String, ventLabel: String,
                      ventBlurbPrefix: String, scenarioPrefix: String, generateLabel: String,
-                     allowCloudLabel: String, rewriteLabel: String, ventDraftLabelPrefix: String) {
+                     allowCloudLabel: String, copyLabel: String, ventDraftLabelPrefix: String) {
             self.languageCode = languageCode
             self.settingsTabLabel = settingsTabLabel
             self.ventLabel = ventLabel
@@ -662,14 +663,13 @@ final class ScreenshotTests: XCTestCase {
             self.scenarioPrefix = scenarioPrefix
             self.generateLabel = generateLabel
             self.allowCloudLabel = allowCloudLabel
-            self.rewriteLabel = rewriteLabel
+            self.copyLabel = copyLabel
             self.ventDraftLabelPrefix = ventDraftLabelPrefix
         }
     }
 
-    /// Selects the Vent chip — the last chip in the horizontally scrolling
-    /// intensity row, off-screen at launch. Drags the row left until the
-    /// chip is hittable, taps it. Returns false if it never got there.
+    /// Selects the Vent chip in the horizontally scrolling intensity row.
+    /// Drags the row left until the chip is hittable, taps it. Returns false if it never got there.
     ///
     /// Matched on the chip's BLURB, not its name: the name alone is not
     /// unique — in English the mic button over the editor is labelled

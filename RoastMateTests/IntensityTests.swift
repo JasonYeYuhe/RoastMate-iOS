@@ -18,6 +18,15 @@ final class IntensityTests: XCTestCase {
         XCTAssertTrue(Intensity.vent.isPrivateDraft)
     }
 
+    /// Every mode has a chip, and no free one sits behind a locked one.
+    func testChipsShowEveryModeFreeOnesFirst() {
+        let order = Intensity.displayOrder
+        XCTAssertEqual(Set(order), Set(Intensity.allCases))
+        XCTAssertEqual(order.count, Intensity.allCases.count)
+        XCTAssertEqual(order.prefix { !$0.requiresPro }.count, order.filter { !$0.requiresPro }.count)
+        XCTAssertEqual(order.prefix(2), [.sharp, .vent])
+    }
+
     func testLegacyDefaultIsSharp() {
         XCTAssertEqual(Intensity.legacyDefault, .sharp)
     }

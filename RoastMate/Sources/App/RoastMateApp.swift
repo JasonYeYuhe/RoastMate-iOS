@@ -94,7 +94,9 @@ struct RoastMateApp: App {
             settings.hasSeenOnboarding = true
             settings.hasAcknowledgedAgeGate = true
             settings.hasAcknowledgedContentNotice = true
+            #if DEBUG
             AgeGate.defaults.removeObject(forKey: AgeGate.blockedKey)
+            #endif
             // Reset BOTH cloud-consent surfaces to `.notAsked` so every
             // UI-test run behaves like a freshly-erased simulator w.r.t.
             // consent. Without this, the consent is persisted in the

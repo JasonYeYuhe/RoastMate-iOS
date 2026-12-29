@@ -50,3 +50,11 @@ enum VoiceVentGate: Sendable, Equatable {
     /// on-device model (then voice doesn't exist for this user).
     var showsAffordance: Bool { self != .localeUnsupported }
 }
+
+enum VoiceTranscript {
+    /// What the vent box holds after a voice vent. Text still waiting for an
+    /// answer is kept and the spoken words follow it; otherwise they replace it.
+    static func joined(existing: String, spoken: String, existingIsPending: Bool) -> String {
+        existingIsPending && !existing.isEmpty ? existing + "\n" + spoken : spoken
+    }
+}

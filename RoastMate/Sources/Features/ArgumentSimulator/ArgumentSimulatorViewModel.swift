@@ -41,6 +41,9 @@ final class ArgumentSimulatorViewModel {
     /// "opponent" there.
     var needsOnDeviceModel: Bool = !RoastEngine.isOnDeviceModelAvailable
 
+    /// Start was tapped without Pro.
+    var showPaywall: Bool = false
+
     /// Who the other person is, from their side (`RoastEngine.opponentPersona`),
     /// asked once when the argument starts and passed to every turn.
     private var persona: String?
@@ -52,6 +55,13 @@ final class ArgumentSimulatorViewModel {
         let setupText = setup.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !setupText.isEmpty else { return }
         guard !routeToCrisis(setupText) else { return }
+        // The only Pro check for this tool, and after the crisis check: someone
+        // in danger must not get a paywall.
+        guard StoreService.shared.isPro else {
+            EventLedger.shared.recordPaywallImpression(source: .proTap)
+            showPaywall = true
+            return
+        }
         guard let style = StyleCatalog.shared.style(id: styleId) else {
             error = String(localized: "error.generic")
             return

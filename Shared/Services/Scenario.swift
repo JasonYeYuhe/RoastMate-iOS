@@ -25,6 +25,12 @@ struct Scenario: Codable, Identifiable, Sendable {
         Intensity(rawValue: defaultIntensity) ?? .sharp
     }
 
+    /// The intensity a tapped tile selects: its own, or Vent where only a
+    /// curated example would come back for it.
+    func startingIntensity(onDeviceModelAvailable: Bool) -> Intensity {
+        onDeviceModelAvailable ? intensity : .vent
+    }
+
     /// Picks the prompt for the user's language, falling back to
     /// English (mirrors `SampleRoast.situation(for:)`).
     func prompt(for locale: Locale) -> String {

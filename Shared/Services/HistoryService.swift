@@ -252,6 +252,7 @@ enum HistoryService {
             intensity: .sharp,
             isSampleData: true
         )
+        round1.createdAt = Date().addingTimeInterval(-60 * 60 * 24)
         round1.thread = thread
         let round1Result = GeneratedRoast(
             text: String(localized: "sample.thread.round1.response"),
@@ -259,6 +260,7 @@ enum HistoryService {
             locale: round1Locale.identifier,
             kind: .normalRoast
         )
+        round1Result.generatedAt = round1.createdAt
         round1.results?.append(round1Result)
         context.insert(round1)
 
@@ -273,7 +275,9 @@ enum HistoryService {
             isSampleData: true
         )
         round2.thread = thread
-        round2.createdAt = Date().addingTimeInterval(60 * 60 * 24)  // a day later
+        // A day after round 1, and not in the future: a rewrite the user adds
+        // must sort after the sample's own reply.
+        round2.createdAt = Date().addingTimeInterval(-60)
         let ventDraft = GeneratedRoast(
             text: String(localized: "sample.thread.round2.vent"),
             styleId: "high_eq",

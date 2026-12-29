@@ -21,6 +21,10 @@ enum Intensity: String, Codable, CaseIterable, Sendable {
     case feral
     case vent
 
+    /// Order of the chips. Free modes first: Vent, the app's main free mode,
+    /// used to sit last, off screen behind the two locked ones.
+    static let displayOrder: [Intensity] = [.sharp, .vent, .calm, .savage, .feral]
+
     /// Default intensity for legacy sessions that pre-date this field.
     static var legacyDefault: Intensity { .sharp }
 

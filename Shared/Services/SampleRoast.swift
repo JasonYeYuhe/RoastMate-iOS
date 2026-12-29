@@ -24,6 +24,16 @@ struct SampleRoast: Codable, Identifiable, Sendable {
     /// a single-shot roast.
     var isVentDemo: Bool { ventResponse != nil && sendableResponse != nil }
 
+    /// The style a tapped sample selects. A free user keeps their own free
+    /// style (else the default) when the sample's is Pro, so the tap leads to
+    /// an answer instead of the paywall.
+    @MainActor
+    func startingStyleId(current: String, isPro: Bool) -> String {
+        let catalog = StyleCatalog.shared
+        if isPro || catalog.style(id: styleId)?.tier != .pro { return styleId }
+        return catalog.style(id: current)?.tier == .free ? current : catalog.defaultStyleId
+    }
+
     /// Picks the situation text for the user's current language, falling
     /// back to English.
     func situation(for locale: Locale) -> String {

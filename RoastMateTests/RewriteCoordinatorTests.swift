@@ -7,10 +7,7 @@ import XCTest
 /// History must append the new sendable reply to the SAME session the
 /// vent draft lives in — never create a new session.
 ///
-/// These tests run on a simulator where Foundation Models is not
-/// available; `RoastEngine.rewriteAsSendable` therefore returns a
-/// curated fallback string. That's intentional — the test is about
-/// persistence shape, not LLM output quality.
+/// A fake model stands in for Apple's, so the texts are fixed.
 @MainActor
 final class RewriteCoordinatorTests: XCTestCase {
     func testRewriteAppendsToExistingSessionInsteadOfCreatingNew() async throws {
@@ -31,16 +28,17 @@ final class RewriteCoordinatorTests: XCTestCase {
         let beforeSessionCount = try context.fetch(FetchDescriptor<RoastSession>()).count
         XCTAssertEqual(beforeSessionCount, 1)
 
-        let reply = try await rewriteOrSkipOnLength(
+        let reply = try await RewriteCoordinator.rewriteAsSendable(
             draft: draft,
             session: session,
             context: context,
-            locale: Locale(identifier: "en_US")
+            locale: Locale(identifier: "en_US"),
+            engine: engine("Please tell me before you change my work.")
         )
 
         // The coordinator must return the newly-persisted sendable reply,
         // not nil — there was no prior pairing on this session.
-        let appended = try XCTUnwrap(reply?.row, "Rewrite should return the appended sendable reply.")
+        let appended = try XCTUnwrap(reply, "Rewrite should return the appended sendable reply.")
         XCTAssertEqual(appended.kind, .sendableReply)
         XCTAssertEqual(appended.sourceVentDraftId, draft.id,
                        "Sendable reply must link back to its source vent draft.")
@@ -54,32 +52,6 @@ final class RewriteCoordinatorTests: XCTestCase {
                        "Same session now has draft + sendable.")
     }
 
-
-    /// Runs a rewrite, treating a length rejection as an unmet precondition
-    /// rather than a failure.
-    ///
-    /// These tests exercise the real on-device Foundation Model, whose output
-    /// length is not deterministic. When it returns more than
-    /// `SafetyFilter.validateOutput`'s 1200-character cap, the filter correctly
-    /// rejects it — that is the safety system doing its job, not a defect in
-    /// the rewrite wiring these tests are actually about. Failing on it made
-    /// this suite flaky (observed twice on 2026-09-02/03), and a suite that
-    /// cries wolf is one people stop reading.
-    ///
-    /// Every OTHER error still fails the test.
-    private func rewriteOrSkipOnLength(
-        draft: GeneratedRoast,
-        session: RoastSession,
-        context: ModelContext,
-        locale: Locale
-    ) async throws -> RewriteCoordinator.Outcome? {
-        do {
-            return try await RewriteCoordinator.rewriteAsSendable(
-                draft: draft, session: session, context: context, locale: locale)
-        } catch RoastError.safety(SafetyError.outputBlocked(let reason)) where reason == "too_long" {
-            throw XCTSkip("on-device model returned an over-length draft; SafetyFilter correctly rejected it")
-        }
-    }
 
     func testRewriteWorksForFeralDraftToo() async throws {
         let context = try makeContext()
@@ -98,52 +70,65 @@ final class RewriteCoordinatorTests: XCTestCase {
                        "Feral still uses ventDraft kind (sourceIntensity differentiates).")
         XCTAssertEqual(draft.sourceIntensity, .feral)
 
-        let reply = try await rewriteOrSkipOnLength(
+        let reply = try await RewriteCoordinator.rewriteAsSendable(
             draft: draft,
             session: session,
             context: context,
-            locale: Locale(identifier: "en_US")
+            locale: Locale(identifier: "en_US"),
+            engine: engine("Please tell me before you change my work.")
         )
-        let appended = try XCTUnwrap(reply?.row)
+        let appended = try XCTUnwrap(reply)
         XCTAssertEqual(appended.kind, .sendableReply)
         XCTAssertEqual(appended.sourceVentDraftId, draft.id)
         XCTAssertEqual(session.results?.count, 2)
     }
 
-    func testRewriteIsIdempotentWhenPairAlreadyExists() async throws {
+    /// A reply the user does not like can be drawn again; the first one stays.
+    func testRewritingAgainAddsAnotherReply() async throws {
         let context = try makeContext()
-        let session = HistoryService.saveSession(
-            situation: "X",
-            mode: .roast,
-            styleId: "high_eq",
-            locale: Locale(identifier: "en_US"),
-            variants: ["vent text"],
-            context: context,
-            isPro: true,
-            intensity: .vent
-        )
-        let draft = try XCTUnwrap(session.results?.first)
-        _ = HistoryService.appendSendableReply(
-            toSession: session,
-            sourceVentDraft: draft,
-            rewrittenText: "already sendable",
-            context: context
-        )
-        XCTAssertEqual(session.results?.count, 2)
+        let (session, draft) = try ventSession(context)
+        for text in ["Please ask me first.", "Next time, ask me first."] {
+            let row = try await RewriteCoordinator.rewriteAsSendable(
+                draft: draft, session: session, context: context,
+                locale: Locale(identifier: "en_US"), engine: engine(text))
+            XCTAssertEqual(row?.text, text)
+        }
+        XCTAssertEqual((session.results ?? []).filter { $0.kind == .sendableReply }.count, 2)
+    }
 
-        // Calling the coordinator again must be a no-op — returns nil and
-        // does not duplicate the pairing. This is the guarantee that
-        // protects against double-taps on the "Make it sendable" button.
-        let secondAttempt = try await RewriteCoordinator.rewriteAsSendable(
-            draft: draft,
-            session: session,
-            context: context,
-            locale: Locale(identifier: "en_US")
-        )
-        XCTAssertNil(secondAttempt,
-                     "Coordinator must short-circuit when the draft is already paired.")
-        XCTAssertEqual(session.results?.count, 2,
-                       "No additional sendable reply should have been appended.")
+    /// A curated line never read the draft: show the message, save nothing.
+    func testNothingIsSavedWhenTheModelWroteNothing() async throws {
+        for engine in [RoastEngine(fm: nil), RoastEngine(fm: FakeFMBackend(fresh: [.languageModelLikeError]))] {
+            let context = try makeContext()
+            let (session, draft) = try ventSession(context)
+            do {
+                _ = try await RewriteCoordinator.rewriteAsSendable(
+                    draft: draft, session: session, context: context,
+                    locale: Locale(identifier: "en_US"), engine: engine)
+                XCTFail("a curated line was returned as a rewrite")
+            } catch {
+                XCTAssertTrue(error is RewriteCoordinator.NothingWritten, "got \(error)")
+            }
+            XCTAssertEqual(session.results?.count, 1)
+        }
+    }
+
+    /// Two taps, or the same draft open on two screens: one rewrite.
+    func testSecondTapWhileRunningIsIgnored() async throws {
+        let context = try makeContext()
+        let (session, draft) = try ventSession(context)
+        let engine = engine("Please ask me first.")
+        let locale = Locale(identifier: "en_US")
+        let taps = (0..<2).map { _ in
+            Task { @MainActor in
+                try await RewriteCoordinator.rewriteAsSendable(
+                    draft: draft, session: session, context: context, locale: locale, engine: engine) != nil
+            }
+        }
+        var written = 0
+        for tap in taps where try await tap.value { written += 1 }
+        XCTAssertEqual(written, 1)
+        XCTAssertEqual(session.results?.count, 2)
     }
 
     func testRewriteSkipsNonVentDraftKinds() async throws {
@@ -170,6 +155,24 @@ final class RewriteCoordinatorTests: XCTestCase {
         XCTAssertNil(outcome,
                      "Coordinator must not rewrite non-private-draft kinds.")
         XCTAssertEqual(session.results?.count, 1)
+    }
+
+    private func engine(_ text: String) -> RoastEngine {
+        RoastEngine(fm: FakeFMBackend(fresh: [.text(text), .text("SAFE")]))
+    }
+
+    private func ventSession(_ context: ModelContext) throws -> (RoastSession, GeneratedRoast) {
+        let session = HistoryService.saveSession(
+            situation: "They changed my slides again.",
+            mode: .roast,
+            styleId: "high_eq",
+            locale: Locale(identifier: "en_US"),
+            variants: ["Unbelievable. Again."],
+            context: context,
+            isPro: true,
+            intensity: .vent
+        )
+        return (session, try XCTUnwrap(session.results?.first))
     }
 
     private func makeContext() throws -> ModelContext {

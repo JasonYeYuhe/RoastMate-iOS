@@ -199,7 +199,7 @@ struct GeneratedRoastCard: View {
                     .controlSize(.small)
                 }
 
-                if result.kind == .ventDraft, !hasSendableReply, let onRewrite {
+                if result.kind == .ventDraft, RoastEngine.isOnDeviceModelAvailable, let onRewrite {
                     Button {
                         onRewrite()
                     } label: {
@@ -207,7 +207,8 @@ struct GeneratedRoastCard: View {
                             Label("output.rewrite.in_progress", systemImage: "hourglass")
                                 .font(.callout)
                         } else {
-                            Label("output.rewrite.button", systemImage: "wand.and.stars")
+                            Label(hasSendableReply ? "output.rewrite.again" : "output.rewrite.button",
+                                  systemImage: "wand.and.stars")
                                 .font(.callout)
                         }
                     }
@@ -272,7 +273,9 @@ struct GeneratedRoastCard: View {
     }
 
     private var disclosureKey: LocalizedStringKey {
-        result.sourceIntensity == .feral
+        // No rewrite button without Apple's model, so nothing to "tap below".
+        guard RoastEngine.isOnDeviceModelAvailable else { return "output.private.disclosure.no_model" }
+        return result.sourceIntensity == .feral
             ? "output.feral.disclosure"
             : "output.vent.disclosure"
     }

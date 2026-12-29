@@ -67,6 +67,14 @@ final class ThreadServiceTests: XCTestCase {
         XCTAssertTrue(summary.contains("Favorite answer."))
         XCTAssertTrue(summary.contains("Sendable answer."))
         XCTAssertFalse(summary.contains("Vent draft."))
+
+        // Rewritten again: the next round builds on the newest reply.
+        let newer = HistoryService.appendSendableReply(
+            toSession: second, sourceVentDraft: draft, rewrittenText: "Second answer.", context: context)
+        newer.generatedAt = Date().addingTimeInterval(5)
+        let updated = ThreadService.priorContextSummary(thread: thread)
+        XCTAssertTrue(updated.contains("Second answer."))
+        XCTAssertFalse(updated.contains("Sendable answer."))
     }
 
     private func makeContext() throws -> ModelContext {

@@ -7,6 +7,7 @@ struct SettingsView: View {
     @State private var languageManager = LanguageManager.shared
     @State private var showAbout = false
     @State private var showPaywall = false
+    @State private var restoreNotice: PurchaseNotice?
     @AppStorage(AgeGate.blockedKey, store: AgeGate.defaults) private var isAgeBlocked = false
     @State private var preparedTelemetryURL: URL?
 
@@ -164,9 +165,23 @@ struct SettingsView: View {
                         .foregroundStyle(.orange)
                         .disabled(isAgeBlocked)
                 }
-                Button("settings.subscription.restore") {
-                    Task { await StoreService.shared.restorePurchases() }
+                Button {
+                    Task {
+                        let outcome = await StoreService.shared.restorePurchases()
+                        restoreNotice = outcome == .restoredPro
+                            ? .proActive(onDeviceModelAvailable: RoastEngine.isOnDeviceModelAvailable)
+                            : .forRestore(outcome)
+                    }
+                } label: {
+                    HStack {
+                        Text("settings.subscription.restore")
+                        if StoreService.shared.activity == .restoring {
+                            Spacer()
+                            ProgressView().controlSize(.small)
+                        }
+                    }
                 }
+                .disabled(StoreService.shared.activity != nil)
             }
 
             Section(header: Text("settings.section.about")) {
@@ -217,6 +232,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(AppLocalization.string("settings.title"))
+        .purchaseNoticeAlert($restoreNotice)
         .sheet(isPresented: $showAbout) {
             AboutAIView(isPresented: $showAbout)
         }

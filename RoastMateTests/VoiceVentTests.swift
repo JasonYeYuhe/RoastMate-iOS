@@ -54,6 +54,13 @@ final class VoiceVentTests: XCTestCase {
         XCTAssertFalse(VoiceVentGate.localeUnsupported.showsAffordance)
     }
 
+    func testSpokenWordsFollowTextThatIsStillWaiting() {
+        XCTAssertEqual(VoiceTranscript.joined(existing: "He did it again.", spoken: "And then he lied.", existingIsPending: true),
+                       "He did it again.\nAnd then he lied.")
+        XCTAssertEqual(VoiceTranscript.joined(existing: "Old story.", spoken: "New story.", existingIsPending: false), "New story.")
+        XCTAssertEqual(VoiceTranscript.joined(existing: "", spoken: "New story.", existingIsPending: true), "New story.")
+    }
+
     // MARK: - Voice input inherits the safety net (parity with typed)
 
     /// Voice only pre-fills the vent box; the transcript then goes
