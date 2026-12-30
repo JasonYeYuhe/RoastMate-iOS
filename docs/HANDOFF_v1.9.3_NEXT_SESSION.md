@@ -7,8 +7,14 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 ## Progress, 2026-12-30
 - Step A3 to A6 and Step B are written, tested, independently reviewed and pushed: `docs/evidence/2026-12-30-v193/README.md`.
 - The daily watch `roastmate-192-review-watch` exists (read-only, log `review-192-log.tsv`).
-- Open: Jason's yes to the words page (`build/v1.9.3-words-to-approve.md`); then A1, A2 and the texts of B10. Then Step C,
-  only after 1.9.2 is live on both.
+- **Words: Jason said yes to the whole page on 12-30** ("文字可以"): website, README + GitHub description, the
+  recommended names, the seven screenshot deletions. A1 and A2 are published and read back the same day (website commit
+  `0417934`, README on both branches). Names, store texts and deletions go out with 1.9.3 (Step C).
+- **macOS 1.9.2 (32) is live since 12-30**, tag `v1.9.2-macos32`. **iOS 1.9.2 (33) was REJECTED on 12-30**; the reason
+  is only in the Resolution Center (sign-in needed) and was not read yet when this was written.
+- The live app info now carries both new age answers (Shared Location, Dating: No) and 18+, read from the API on 12-30.
+  So the 01-12 date no longer hangs on the iPhone version.
+- When the iPhone version is resubmitted, correct section 4 of its reviewer notes: it says iCloud sync is active.
 
 ## State on 2026-12-29
 | | |
@@ -57,5 +63,5 @@ Monday balance and readout tasks (read-only). The daily 1.9.2 review watch, whic
 `docs/HANDOFF_v1.8_NEXT_SESSION.md` clean and everything pushed.
 
 ## Jason's
-Approve the words page. Optional: say one sentence into the microphone of 1.9.2 once it is live; read the Apple
+The iPhone rejection text, if no signed-in browser is reachable. Optional: say one sentence into the microphone of 1.9.2 once it is live; read the Apple
 Developer renewal date. On his iPad three test apps can be deleted: RoastMate 33, `yyh.padprobe.host`, `yyh.padprobe.ui.xctrunner`.
