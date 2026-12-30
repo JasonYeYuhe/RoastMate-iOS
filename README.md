@@ -1,167 +1,91 @@
-# RoastMate (帮你骂)
+# RoastMate AI (帮你骂 / 幫你罵)
 
-An on-device AI **emotional expression** tool for iOS, macOS, and watchOS.
-Users describe a situation in plain language; RoastMate generates witty,
-safe, multi-style responses through Apple's Foundation Models framework.
-No third-party AI service, no network requests, no data collection.
+An app for iPhone and Mac. Write down what made you angry, and it writes
+a private draft to let it out, or a reply you can send.
 
-App Store name: **RoastMate**. Localized display name: **帮你骂 / 幫你罵**.
+[App Store](https://apps.apple.com/app/id6769317103) ·
+[Website](https://jasonyeyuhe.github.io/RoastMate/) ·
+[Privacy](https://jasonyeyuhe.github.io/RoastMate/privacy.html) ·
+[Support](https://jasonyeyuhe.github.io/RoastMate/support.html)
 
----
+**Which branch to read:** the current code is on
+[`feature/v1.4-track-b`](https://github.com/JasonYeYuhe/RoastMate-iOS/tree/feature/v1.4-track-b).
+`main` holds this page and old code from May 2026. Everything below is
+about the current code.
 
-## Status
+## Platforms
 
-W1–W9 of the 10-week plan in
-[`/Users/jason/.claude/plans/app-store-ios-watchos-pure-hare.md`](/Users/jason/.claude/plans/app-store-ios-watchos-pure-hare.md)
-are complete. Remaining: ASC dashboard config, screenshot capture run,
-GitHub Pages publish, TestFlight beta, final submit.
+- iPhone: iOS 18 or later. On an iPad it runs as an iPhone app.
+- Mac: macOS 14 or later.
+- Languages: English, Simplified Chinese, Traditional Chinese, Japanese.
+- For adults (18+). There is no Apple Watch app on the App Store.
 
-Run `scripts/preflight.sh` before any archive — it currently passes 71/71
-sanity checks.
+## What runs where
 
-| | Status |
+| In the app | What writes the text |
 |---|---|
-| iOS target | ✅ Builds |
-| macOS target | ✅ Builds |
-| watchOS target | ✅ Builds |
-| iOS Share Extension (`RoastMateShare`) | ✅ Builds, embedded in iOS app |
-| `RoastMateTests` (30 tests) | ✅ All pass |
-| App icons (iOS / macOS / watchOS) | ✅ Wired up from `~/Downloads/icon_sizes` |
-| 20+ styles in `StylePresets.json` | ✅ Wired up |
-| 15 curated samples in `SampleRoasts.json` | ✅ Seeded into History on first launch |
-| 4 locales (en / zh-Hans / zh-Hant / ja) | ✅ Strings tables complete |
-| Onboarding + age gate + privacy explainer | ✅ Sheet flow |
-| 5 generation modes (Roast / Reply / Translate / Argument / Social) | ✅ Plumbed through PromptBuilder + RoastEngine |
-| Multi-turn Argument Simulator (Pro) | ✅ Chat-style transcript, up to 12 turns |
-| Sample Gallery (15 entries, browse without typing) | ✅ Standalone view |
-| App Intent for Siri / Spotlight / Shortcuts | ✅ `GenerateRoastIntent` |
-| watchOS → iPhone Handoff | ✅ NSUserActivity round-trip |
-| StoreKit 2 paywall UI | ✅ Wired (products need ASC + scheme config) |
-| `Configuration.storekit` local sandbox file | ✅ Created; manual Xcode scheme step required (see below) |
-| Privacy / Terms / Support links in Settings | ✅ Real URLs (host needed before submission) |
-| Haptics (iOS generated/error, watchOS success) | ✅ Cross-platform helper |
-| ASC metadata text (4 locales, all required fields) | ✅ `metadata/{locale}/*.txt` |
-| App Store reviewer notes | ✅ `metadata/review_notes.txt` |
-| Static site for privacy/terms/support | ✅ `docs/site/` (deploy to GH Pages) |
-| Screenshot UI test target (XCUITest) | ✅ `RoastMateUITests/ScreenshotTests.swift` |
-| `scripts/screenshots.sh` + `extract-screenshots.sh` | ✅ Per-locale × per-device runner |
-| `scripts/preflight.sh` (71-check sanity gate) | ✅ Runs all builds + tests + structure |
-| App Store screenshots PNGs in metadata/screenshots/ | ⏳ Run `scripts/screenshots.sh` |
-| TestFlight + real-device QA | ⏳ W10 |
-| ASC product config + ASC app record | ⏳ User-handled |
+| Composed, Sharp, Savage, "Make it sendable", Argument Simulator | Apple's Foundation Models, on the device |
+| Vent, Feral | a cloud model, only after you allow it |
+| Roommate group (only in Simplified Chinese) | a cloud model, after a separate permission |
 
-### Manual setup before first run
+- Apple's model needs iOS 26 or macOS 26 with Apple Intelligence turned on.
+  Without it, Composed, Sharp and Savage show examples written in advance,
+  labelled as examples.
+- Cloud requests go to our Cloudflare Worker (`cloud-worker/`) and from there
+  to OpenRouter. If you don't allow the cloud, nothing you type is sent, and
+  Vent and Feral show labelled examples.
+- Voice input on iPhone is turned into text on the device.
 
-1. **StoreKit local config:** In Xcode, choose the **RoastMate** scheme →
-   *Edit Scheme* → *Run* → *Options* → *StoreKit Configuration:* select
-   `RoastMate/Configuration.storekit`. XcodeGen has no clean way to set
-   this on auto-generated schemes; one-time UI step.
-2. **App Store Connect:** Register the App ID `yyh.roastmate.app`, the
-   watch ID `yyh.roastmate.app.watchkitapp`, the share extension ID
-   `yyh.roastmate.app.share`, and the App Group `group.yyh.roastmate.app`.
-3. **Privacy / Terms hosting:** Create a public GitHub repo at
-   `JasonYeYuhe/RoastMate` (or push this whole project there), enable
-   GitHub Pages with `docs/site/` as the source. The site is served at
-   `https://jasonyeyuhe.github.io/RoastMate/`. The four pages (index,
-   privacy, terms, support) already exist; just deploy.
-4. **Screenshots:** Run `scripts/screenshots.sh` then
-   `scripts/extract-screenshots.sh`. PNGs land in
-   `metadata/screenshots/{locale}/{device}/`.
+## Your data
 
-### Pre-submission
+- History, settings and credits are stored on the device. They are not sent to
+  us, and the App Store app does not sync them between devices.
+- A cloud request carries what you typed, the mode, the style, the language and
+  a random ID used for the daily limit. For Pro subscribers the app also sends
+  the receipt signed by Apple, to get the higher limit.
+- The Worker does not store the text. It keeps short-lived counters for the
+  daily limits. Its logs go to Datadog and hold facts like result, time, model
+  and language, not the text or the ID. OpenRouter and the company that runs
+  the model handle the request under their own rules.
+- At launch the app downloads a small settings file from the website, which can
+  switch features off. The app puts no user data in that request.
+- The app contains no analytics, advertising or other third-party SDK. The usage
+  counts in Settings are off by default and leave the device only if you export them.
+
+## What is in this repo
+
+| Folder | What it is |
+|---|---|
+| `RoastMate/`, `RoastMateMac/` | the iPhone app, whose screens the Mac app also uses; the Mac menu bar item |
+| `RoastMateShare/`, `RoastMateControls/` | the iPhone share extension; the Quick Vent button |
+| `RoastMateWatch/` | a watch app that is not part of the App Store app |
+| `Shared/` | models, prompts, safety filter, services, app texts |
+| `RoastMateTests/`, `RoastMateUITests/` | unit tests (for `Shared/`); UI tests |
+| `cloud-worker/` | the Cloudflare Worker for the cloud modes |
+| `research/`, `evals/` | the settings file read at launch and an old user survey; text quality checks |
+| `metadata/`, `marketing/` | App Store texts, screenshots, images |
+| `docs/` | plans and test records; the older ones are out of date, and `docs/site/` is not the live website |
+
+## Build and test
+
+You need Xcode (the app is built with Xcode 27) and XcodeGen.
 
 ```bash
-scripts/preflight.sh    # 71-check sanity gate (builds + tests + structure)
-scripts/screenshots.sh  # capture App Store screenshots
-./upload.sh             # archive + export + altool upload
+git clone -b feature/v1.4-track-b https://github.com/JasonYeYuhe/RoastMate-iOS.git
+cd RoastMate-iOS
+xcodegen generate            # writes RoastMate.xcodeproj from project.yml
+open RoastMate.xcodeproj     # schemes: RoastMate (iPhone), RoastMateMac
+
+scripts/mac-unit-tests.sh    # unit tests on the Mac, no simulator
+scripts/preflight.sh         # before a release: files, all builds, unit and UI tests
+(cd cloud-worker && npm install && npm test)   # Worker tests
 ```
 
----
-
-## Build
-
-Requirements: Xcode 26, macOS 26, XcodeGen 2.45+.
-
-```bash
-# (re)generate the Xcode project from project.yml
-xcodegen generate
-
-# iOS — simulator build
-xcodebuild -project RoastMate.xcodeproj -scheme RoastMate \
-  -destination 'generic/platform=iOS Simulator' -sdk iphonesimulator build
-
-# macOS — debug build (skip signing for CI)
-xcodebuild -project RoastMate.xcodeproj -scheme RoastMateMac \
-  -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
-
-# watchOS — debug build
-xcodebuild -project RoastMate.xcodeproj -scheme RoastMateWatch \
-  -destination 'generic/platform=watchOS Simulator' -sdk watchsimulator \
-  CODE_SIGNING_ALLOWED=NO build
-
-# Unit tests
-xcodebuild -project RoastMate.xcodeproj -scheme RoastMateTests \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
-  CODE_SIGNING_ALLOWED=NO test
-```
-
-When `project.yml` changes, re-run `xcodegen generate`. **Do not edit
-`RoastMate.xcodeproj` directly** — it is regenerated from `project.yml`.
-
----
-
-## Architecture
-
-```
-RoastMate/
-├── project.yml                       XcodeGen entry — single source of truth
-├── RoastMate/                        iOS target sources, assets, PrivacyInfo
-├── RoastMateMac/                     macOS-only: MenuBarExtra, services
-├── RoastMateWatch/                   watchOS app
-├── RoastMateTests/                   Unit tests (XCTest)
-├── Shared/                           Cross-target sources, models, AI core
-│   ├── Models/                       SwiftData @Model classes
-│   ├── AI/                           RoastEngine + Foundation Models wrapper
-│   ├── Services/                     LanguageManager, HistoryService, StoreService
-│   ├── Resources/                    JSON catalogs (styles, samples, denylist)
-│   ├── SharedModelContainer.swift    App-Group-backed SwiftData container
-│   └── {en|zh-Hans|zh-Hant|ja}.lproj/Localizable.strings
-└── docs/                             Submission checklist + prompt design notes
-```
-
-**Key design decisions**
-
-1. **On-device only in V1.** All generation runs through
-   `LanguageModelSession` (Apple Foundation Models). No third-party AI
-   service is contacted. This directly addresses the App Store guideline
-   5.1.1 rejection pattern that hit Kinen.
-2. **App Group `group.yyh.roastmate.app`** shared between iOS, macOS,
-   and watchOS so history, settings, and Pro state stay in sync.
-3. **Single source of truth for styles.** `Shared/Resources/StylePresets.json`
-   defines all 20+ styles. Sessions reference styles by string id;
-   updating styles requires no SwiftData migration.
-4. **Three-layer safety filter.** Input denylist → Foundation Models
-   built-in guardrails → output denylist. See `Shared/AI/SafetyFilter.swift`.
-5. **App Store reviewer friendliness.** On first launch, 15 curated
-   samples are seeded into History (`isSampleData = true`). Reviewer can
-   browse the entire feature surface without typing. Cleanable via
-   Settings → "Clear sample data".
-
----
-
-## What's next (W10 — submission)
-
-- Register App ID + watch ID + share extension ID + App Group + IAP
-  products in App Store Connect.
-- Deploy `docs/site/` to GitHub Pages at
-  `https://jasonyeyuhe.github.io/RoastMate/`.
-- Run `scripts/screenshots.sh` then `scripts/extract-screenshots.sh`
-  on a Mac with the iPhone 17 Pro Max + 17 Pro simulators installed.
-- TestFlight to 10 external testers (zh / en / ja speakers).
-- `scripts/preflight.sh` must pass.
-- `./upload.sh` to push the IPA.
-
----
+- Change `project.yml`, not the Xcode project: `xcodegen generate` overwrites it.
+- `mac-unit-tests.sh` expects one test to fail on a Mac and still says "passed".
+- `preflight.sh` needs the iOS and watchOS simulators. It uses "iPhone 17 Pro";
+  set `ROASTMATE_TEST_DEVICE` to use another one.
+- Debug builds always act as Pro and call the live Worker.
 
 ## License
 
