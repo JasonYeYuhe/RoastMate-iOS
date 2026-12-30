@@ -13,12 +13,13 @@ RoastMate (幫你罵 / 帮你骂 / RoastMate AI): Swift 6, iOS 18+ and macOS 14+
 - **macOS 1.9.2 (32) is live since 12-30**, tag `v1.9.2-macos32`. **iOS 1.9.2 (33) was REJECTED on 12-30**: not a
   crash, only Guideline 2.1 "Information Needed" ("Does the app include any widgets?"). Answer: no widgets, one Control
   Center control, Quick Vent; it was added and tapped on iOS 27.0 simulators, iPhone (warm and cold start) and iPad.
-  **Save the corrected notes, then REPLY; do not resubmit:** Apple's review-status page says a resubmission is not needed
-  here, and it starts a new review and closes the conversation. Reply and notes: `build/v1.9.2-reply-to-apple.md`
-  (gitignored), waiting for Jason's OK. Apple wants the widget answer in the notes of EVERY later version.
+  **Notes saved and reply SENT 12-30 22:07 (Jason approved the text). Do not resubmit:** Apple's review-status page says a resubmission is not needed
+  here, and it starts a new review and closes the conversation. The state stays REJECTED until Apple goes on; a new
+  message from Apple shows only in the browser, not in the API. No answer by about 01-06: write again in the same
+  conversation (text to Jason first). Texts: `build/v1.9.2-reply-to-apple.md` (gitignored). Apple wants the widget answer in the notes of EVERY later version.
 - The live app info now carries both new age answers (Shared Location, Dating: No) and 18+, read from the API on 12-30.
   So the 01-12 date no longer hangs on the iPhone version.
-- Section 4 of the iPhone 1.9.2 reviewer notes says iCloud sync is active; the corrected notes are on the same page.
+- The iPhone 1.9.2 reviewer notes no longer say iCloud sync is active; the 1.9.3 notes on that page have the widget answer.
 
 ## State on 2026-12-29
 | | |
@@ -67,5 +68,5 @@ Monday balance and readout tasks (read-only). The daily 1.9.2 review watch, whic
 `docs/HANDOFF_v1.8_NEXT_SESSION.md` clean and everything pushed.
 
 ## Jason's
-His OK for the reply to Apple. Optional: say one sentence into the microphone of 1.9.2 once it is live; read the Apple
+Any new message from Apple about the iPhone version. Optional: say one sentence into the microphone of 1.9.2 once it is live; read the Apple
 Developer renewal date. On his iPad three test apps can be deleted: RoastMate 33, `yyh.padprobe.host`, `yyh.padprobe.ui.xctrunner`.
